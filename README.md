@@ -2,7 +2,7 @@
 
 A durable reactor for URI Bus: an event leads through policy, route and plan to one executor and a receipt.
 
-Status: experimental library. There is no service, and no real executor has been run through it.
+Status: experimental library. There is no service. A trial with URI Bus and Planfile is in [examples](examples/planfile_trial.py).
 
 It does not replace Planfile, URI Bus or an LLM, and it never repeats an effect whose result is unknown. An event is not a permission.
 
