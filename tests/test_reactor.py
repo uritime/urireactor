@@ -10,7 +10,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[0] / "src"))
-from urireactor import Limits, Reactor, ReactorError, binding_harness, bus_harness, instant, micros  # noqa: E402
+from urireactor import (Limits, Reactor, ReactorError, binding_harness, bus_harness, instant, micros,  # noqa: E402
+                        planfile_harness)
 
 SECOND = 1_000_000
 T0 = micros("urt:v1:instant:2026-12-25T10:00:00Z")
@@ -522,6 +523,34 @@ class AdapterTests(Base):
             self.step(route=lambda _, uri=uri: plan(uri=uri), harness=binding_harness(registry))
             self.assertEqual(self.state(number), state)
         self.assertEqual(seen, [{"mode": "execute", "on": True}])
+
+    PROPOSAL = {"schema": "planfile.ticket-proposal.v1", "proposal_id": "example/1", "dedupe_key": "example:light",
+                "name": "Check the light", "source": {"tool": "urireactor", "finding_id": "urn:example:event:1",
+                                                       "artifact_digest": "0" * 64}}
+
+    def test_read_grant_cannot_create_a_ticket(self):
+        harness = planfile_harness(None, lambda *_: self.calls.append(1))
+        self.assertEqual(harness(plan(mode="read", payload=self.PROPOSAL), "key")["status"], "failed")
+        self.assertEqual(self.calls, [])
+
+    @unittest.skipUnless(_has("planfile"), "planfile is not installed")
+    def test_real_planfile_gets_one_ticket_for_review(self):
+        from planfile import Planfile
+        from planfile.proposals import admit
+
+        store = Planfile(self.path + ".project")
+        harness = planfile_harness(store, admit)
+        for number in (1, 2):
+            self.reactor.accept(event(number))
+        results = [self.step(route=lambda _: plan(payload=self.PROPOSAL), harness=harness)["data"] for _ in range(2)]
+        self.assertEqual([(data["state"], data["result"]["created"]) for data in results], [("done", True), ("done", False)])
+        (ticket,) = store.list_tickets()
+        self.assertEqual({data["result"]["ticket"] for data in results}, {ticket.id})
+        self.assertIn("needs-human", ticket.labels)
+
+        self.reactor.accept(event(3))
+        self.step(route=lambda _: plan(payload={**self.PROPOSAL, "executor": "shell"}), harness=harness)
+        self.assertEqual((self.state(3), len(store.list_tickets())), ("unknown", 1))
 
 
 if __name__ == "__main__":
