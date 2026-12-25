@@ -38,7 +38,8 @@ Three harnesses are included:
   whose payload sets `mode` is refused, because that value would replace the granted mode.
 - `planfile_harness(planfile, admit)` hands the payload to Planfile as a ticket proposal with
   the label for review. Planfile and Koru then choose the queue and the executor, so the
-  reactor has no separate Koru adapter. Planfile finds duplicates only among open tickets.
+  reactor has no separate Koru adapter. It needs a Planfile that has
+  `planfile.proposals`; 0.1.123 does not. Planfile finds duplicates only among open tickets.
   In a project that is bound to GitHub, a new ticket can be published there as an issue.
 
 ## States

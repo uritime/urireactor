@@ -533,7 +533,7 @@ class AdapterTests(Base):
         self.assertEqual(harness(plan(mode="read", payload=self.PROPOSAL), "key")["status"], "failed")
         self.assertEqual(self.calls, [])
 
-    @unittest.skipUnless(_has("planfile"), "planfile is not installed")
+    @unittest.skipUnless(_has("planfile.proposals"), "this planfile takes no proposals")
     def test_real_planfile_gets_one_ticket_for_review(self):
         from planfile import Planfile
         from planfile.proposals import admit
