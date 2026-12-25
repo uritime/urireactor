@@ -3,8 +3,7 @@
 One event leads through policy, route and grant to at most one effect and a receipt.
 Everything is kept in one SQLite file, so a restart loses nothing.
 
-Status: experimental library. There is no service and no default policy. No real executor
-has been run through it.
+Status: experimental library. There is no service and no default policy.
 
 ## What the caller supplies
 
@@ -77,8 +76,24 @@ was not delivered. After a crash a record can arrive twice, so a reader drops re
 A gap is a [URG](https://github.com/wellmanifest/urg) gap record. The tests check it
 against a copy of `schemas/gap.schema.json` from revision `d0260e44`.
 
+## Trial with a real executor
+
+`examples/planfile_trial.py` sends three events through URI Bus to Planfile in a temporary
+folder. It kills the worker right after the second ticket was created, before the receipt.
+The policy, the grant and the events are made up; no model is called.
+
+Result on 2026-12-25 with uribus 0.2.0 and planfile 0.1.129:
+
+| Moment | Event 1 | Event 2 | Event 3 | Tickets |
+|---|---|---|---|---|
+| after the kill | `done` | `running` | `waiting` | 2 |
+| after a restart | `done` | `running` | `done` | 3 |
+| after the lease | `done` | `unknown` | `done` | 3 |
+| after evidence from Planfile | `done` | `done` | `done` | 3 |
+
+Each event was started once. A run that repeats an unclear effect would show four starts.
+
 ## Not done yet
 
-- A run with a real executor.
 - The benchmark router of `semcod/koru` (`bench-adopt-01`).
 - Choosing between several executors (`re-02`), and forecasts (`re-03`).
