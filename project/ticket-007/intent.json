@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-007",
+  "summary": "Add a trial with a real executor",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-007/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/**",
+    "examples/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "25618f168c4f9b4676bdc198656447fd02cf04ec",
+    "targetBranch": "main",
+    "outcome": "Anyone can repeat a trial with URI Bus, Planfile and a killed worker.",
+    "nonGoals": [
+      "Run a model or a service.",
+      "Close re-01 as a whole."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep the trial as an example in a temporary folder, because CI does not install Planfile.",
+      "components": [
+        {
+          "name": "reactor",
+          "paths": [
+            "docs/**",
+            "examples/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python examples/planfile_trial.py",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Three events lead to three tickets and three starts, although the worker is killed after the second effect."
+      }
+    ]
+  }
+}
