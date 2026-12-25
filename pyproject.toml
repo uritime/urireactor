@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urireactor"
+version = "0.1.0.dev0"
+description = "A durable reactor for URI Bus"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.wellmanifest]
+standard = "0.20.184"
+revision = "36ed84ec43a5a38a227d37d2340ff2ba533d8058"
+gate = "project/governance-check.sh"
+
+[tool.pytest.ini_options]
+addopts = "-p wellmanifest_governance"
+pythonpath = ["."]
+testpaths = ["tests"]
