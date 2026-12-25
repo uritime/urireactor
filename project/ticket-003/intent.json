@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-003",
+  "summary": "Add the durable reactor core",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-003/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/**",
+    "src/**",
+    "tests/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "9efca7be79af1beeb439c2c61e1090fb357c70d8",
+    "targetBranch": "main",
+    "outcome": "One event leads to at most one effect and a receipt, also after a restart and with several processes.",
+    "nonGoals": [
+      "Add a service or a default policy.",
+      "Add adapters for Koru and Planfile.",
+      "Close re-01 as a whole."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 60,
+    "budgets": {
+      "maxImplementationFiles": 9,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep all state in one SQLite file and let the caller supply policy, route, grant and harness, so that their owners do not change.",
+      "components": [
+        {
+          "name": "reactor",
+          "paths": [
+            "src/**",
+            "tests/**",
+            "docs/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python -m unittest discover -s tests",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "42 tests pass, including a killed executor, four processes at once and the released URI Bus 0.2.0."
+      }
+    ]
+  }
+}
