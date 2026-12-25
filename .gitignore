@@ -1,0 +1,10 @@
+/.worktrees/
+/.subactor/leases/
+/.subactor/sessions/
+/.subactor/recovery/
+/.subactor/receipts/
+/.subactor/cache/
+/.subactor/snapshots/
+__pycache__/
+*.py[cod]
+.venv/
