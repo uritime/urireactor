@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wellmanifest/urg/main/schemas/gap.schema.json",
+  "title": "URG gap record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "revision",
+    "previous",
+    "scope",
+    "target",
+    "property",
+    "unit",
+    "frame",
+    "phenomenon",
+    "region",
+    "conditions",
+    "recognized_at",
+    "recorded_at",
+    "hypothesis",
+    "expected_evidence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.urg/gap/v1alpha2"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:urn:uritime:gap:[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?)$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "previous": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:sha256:[0-9a-f]{64})$"
+        }
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^(?:scope://(?![a-z0-9.-]*\\.\\.)[a-z0-9](?:[a-z0-9.-]{0,61}[a-z0-9])?(?:/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){2,4})$"
+    },
+    "target": {
+      "$ref": "#/$defs/uri"
+    },
+    "property": {
+      "type": "string",
+      "pattern": "^(?:[a-z][a-z0-9_.-]{0,63})$"
+    },
+    "unit": {
+      "$ref": "#/$defs/text"
+    },
+    "frame": {
+      "$ref": "#/$defs/text"
+    },
+    "phenomenon": {
+      "$ref": "#/$defs/time"
+    },
+    "region": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,63})$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "pattern": "^(?:(?!-0$)-?(?:0|[1-9][0-9]{0,30})(?:\\.[0-9]{0,30}[1-9])?)$"
+            }
+          }
+        }
+      ]
+    },
+    "conditions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(?:[a-z][a-z0-9_.-]{0,63})$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
+    },
+    "recognized_at": {
+      "$ref": "#/$defs/instant"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/instant"
+    },
+    "hypothesis": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis"
+          ],
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "basis": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "expected_evidence": {
+      "$ref": "#/$defs/text"
+    }
+  },
+  "if": {
+    "properties": {
+      "revision": {
+        "const": 1
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "previous": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "previous": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "\\S"
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "decimal"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(?:(?!-0$)-?(?:0|[1-9][0-9]{0,30})(?:\\.[0-9]{0,30}[1-9])?)$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "value": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "uri": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^(?:[A-Za-z][A-Za-z0-9+.-]*:[!#-;=?-\\[\\]_a-z~]+)$"
+    },
+    "instant": {
+      "type": "string",
+      "pattern": "^(?:urt:v1:instant:([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{0,5}[1-9])?Z))$"
+    },
+    "time": {
+      "type": "string",
+      "anyOf": [
+        {
+          "pattern": "^(?:urt:v1:instant:([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{0,5}[1-9])?Z))$"
+        },
+        {
+          "pattern": "^(?:urt:v1:interval:([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{0,5}[1-9])?Z)/([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{0,5}[1-9])?Z))$"
+        }
+      ]
+    }
+  }
+}
