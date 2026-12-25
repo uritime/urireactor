@@ -29,13 +29,18 @@ Harness answers:
 Return `again` or `failed` only when the target proves that nothing happened. A timeout
 is not such a proof.
 
-Two harnesses are included:
+Three harnesses are included:
 
 - `bus_harness(bus, actor, roles)` calls a URI Bus handler. Only success is a clear answer.
   The bus reports `failed` also when a handler raised after its effect, and a refusal can
   come from a nested call.
 - `binding_harness(registry)` calls the capability binding of `tellmesh/uricontrol`. A plan
   whose payload sets `mode` is refused, because that value would replace the granted mode.
+- `planfile_harness(planfile, admit)` hands the payload to Planfile as a ticket proposal with
+  the label for review. Planfile and Koru then choose the queue and the executor, so the
+  reactor has no separate Koru adapter. It needs a Planfile that has
+  `planfile.proposals`; 0.1.123 does not. Planfile finds duplicates only among open tickets.
+  In a project that is bound to GitHub, a new ticket can be published there as an issue.
 
 ## States
 
@@ -74,6 +79,6 @@ against a copy of `schemas/gap.schema.json` from revision `d0260e44`.
 
 ## Not done yet
 
-- Adapters for Koru and Planfile.
+- A run with a real executor.
 - The benchmark router of `semcod/koru` (`bench-adopt-01`).
 - Choosing between several executors (`re-02`), and forecasts (`re-03`).

@@ -1,4 +1,4 @@
-"""Harnesses for URI Bus and for the capability binding of tellmesh/uricontrol (docs/SPEC.md)."""
+"""Harnesses for URI Bus, Planfile and the capability binding of tellmesh/uricontrol (docs/SPEC.md)."""
 
 
 def bus_harness(bus, actor, roles):
@@ -25,4 +25,17 @@ def binding_harness(registry):
         if receipt["executed"] is False:
             return {"status": "failed", "result": {"reason": receipt["reason"]}}
         return {"status": "unclear", "result": None}
+    return harness
+
+
+def planfile_harness(planfile, admit):
+    """Hand the payload to Planfile as one ``planfile.ticket-proposal.v1`` that waits for a review.
+
+    ``admit`` is ``planfile.proposals.admit``. Planfile and Koru choose the queue and the executor.
+    """
+    def harness(plan, _key):
+        if plan["mode"] != "execute":  # a new ticket is an effect
+            return {"status": "failed", "result": {"reason": "a proposal needs the mode execute"}}
+        (receipt,) = admit(planfile, [plan["payload"]])["receipts"]
+        return {"status": "done", "result": {"ticket": receipt["ticket_id"], "created": receipt["created"]}}
     return harness
