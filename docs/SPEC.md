@@ -16,6 +16,10 @@ Status: experimental library. There is no service and no default policy.
 
 To choose between several executors, build the route with [`matching_route`](MATCHING.md).
 
+If one operation can arrive under several delivery or plan IDs, use the
+[protected effect adapter](EFFECTS.md) with a stable owner-issued identity.
+Plain `accept` deduplicates only by event ID.
+
 An event is not a permission: a grant inside an event has no meaning. Policy, grants,
 the task queue and the executors keep their owners. The reactor calls no language model,
 and it needs no polling: sleep until `next_at()` or until a new event.
