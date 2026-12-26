@@ -1,8 +1,10 @@
 """Which executor can do this? One matrix of needs against confirmed facts (docs/MATCHING.md)."""
 
 import hashlib
+from copy import deepcopy
 
-from .reactor import _SCOPE, _URI, GAP, RECORD, ReactorError, micros
+from .reactor import _SCOPE, _URI, GAP, RECORD, ReactorError, _digest, micros
+from .reactor import _text as _json
 
 MATCH = "uritime.urireactor/match/v1alpha1"
 _NEED = {"goal", "type", "scope", "mode", "capabilities", "max_cost", "max_seconds"}
@@ -146,25 +148,68 @@ def match(need, executors, now, lessons=(), prefer=()):
             "missing": missing, "matrix": matrix}
 
 
-def lesson(receipt, need, executor):
+def _decision(event_digest, scope, need, identity, version, plan):
+    """Commit separately to the event scope and requested scope, without storing either body."""
+    return {"event": event_digest, "plan": "sha256:" + _digest(_json(plan)),
+            "choice": "sha256:" + _digest(_json([scope, need, identity, version]))}
+
+
+def _bound(receipt, need, executor, readback):
+    """Check a protected outbox read and all matching reports, including competing routes."""
+    data = receipt["data"]
+    stream, event, attempt = receipt["stream"], receipt["event"], data["attempt"]
+    if not (_uri(stream) and _uri(event) and _count(attempt) and attempt > 0):
+        return False
+    plan = data["plan"]
+    if data["state"] not in ("failed", "unknown") or (plan["uri"], plan["mode"]) != (executor["uri"], need["mode"]):
+        return False
+    if (receipt["schema"], receipt["type"]) != (RECORD, "reaction.receipt"):
+        return False
+    try:
+        proof = readback(stream, event, attempt)
+    except Exception:
+        raise _wrong("independent readback is unavailable") from None
+    if _json(proof["receipt"]) != _json(receipt):
+        return False
+    previous = 0
+    for kind in ("accepted", "started", "receipt"):
+        row = proof[kind]
+        seq = row["seq"]
+        if not _count(seq) or seq <= previous or row["id"] != f"{stream}:{seq}":
+            return False
+        if (row["schema"], row["type"], row["stream"], row["event"]) != (RECORD, f"reaction.{kind}", stream, event):
+            return False
+        previous = seq
+    start = proof["started"]["data"]
+    if not _count(start["attempt"]) or start["attempt"] != attempt or _json(start["plan"]) != _json(plan):
+        return False
+    # An event scoped elsewhere cannot establish a lesson for this need.
+    expected = _decision(proof["accepted"]["data"]["digest"], need["scope"], need,
+                         executor["id"], executor["version"], plan)
+    decisions = proof["decisions"]
+    return isinstance(decisions, list) and bool(decisions) and all(item == expected for item in decisions)
+
+
+def lesson(receipt, need, executor, *, readback=None):
     """Turn a ``failed`` or ``unknown`` receipt of the reactor into a URG gap with a hypothesis.
 
-    While this gap is in ``lessons``, the executor does not fit the same type and scope until somebody else
-    confirms a regression run. The same receipt always gives the same gap.
+    The caller must provide independent readback of the attempt and its decisions (docs/LESSONS.md).
+    The same receipt always gives the same gap. Only independent regression evidence restores a fit.
     """
     _check_need(need)
     _check_executors([executor])
+    if not callable(readback):
+        raise _wrong("a lesson needs independent readback")
     try:
-        data = receipt["data"]
-        right = (receipt["schema"], receipt["type"]) == (RECORD, "reaction.receipt")
-        state, target = data["state"], (data["plan"] or {}).get("uri")
+        right = _bound(receipt, need, executor, readback)
+        state = receipt["data"]["state"]
         micros(receipt["at"])
         source = receipt["id"]
         event = receipt["event"]
-    except (KeyError, TypeError, AttributeError):
-        raise _wrong("this is not a receipt") from None
-    if not right or state not in ("failed", "unknown") or target != executor["uri"]:
-        raise _wrong("a lesson needs a failed or unknown receipt of this executor")
+    except (KeyError, TypeError, AttributeError, ValueError):
+        raise _wrong("the attempt or its independent readback is unavailable or malformed") from None
+    if not right:
+        raise _wrong("a lesson needs a failed or unknown attempt with one confirmed choice")
     seed = hashlib.sha256(f"{source}|{executor['id']}".encode()).hexdigest()
     return {"schema": GAP, "id": f"urn:uritime:gap:lesson-{seed[:40]}", "revision": 1, "previous": None,
             "scope": need["scope"], "target": executor["id"], "property": "executor.fit", "unit": "1",
@@ -183,14 +228,20 @@ def matching_route(need, payload, executors, clock, lessons=lambda: (), prefer=(
 
     ``need(event)`` returns the need, ``payload(event, variant)`` the payload for the chosen executor.
     ``executors()`` and ``lessons()`` are read again for each event. ``report(event, result)`` gets the matrix
-    before anything starts, also when nobody fits. Without a choice the event becomes a gap ``reaction.route``.
+    before anything starts, also when nobody fits. Save its ``decision`` for a later lesson when there is a
+    choice. Without a choice the event becomes a gap ``reaction.route``.
     """
     def route(event):
-        wanted = need(event)
+        wanted = deepcopy(need(deepcopy(event)))
         result = match(wanted, executors(), clock(), lessons(), prefer)
-        report(event, result)
         chosen = result["chosen"]
         if chosen is None:
+            report(deepcopy(event), result)
             return None
-        return {"uri": chosen["uri"], "mode": wanted["mode"], "payload": payload(event, chosen), "cost": chosen["cost"]}
+        plan = {"uri": chosen["uri"], "mode": wanted["mode"],
+                "payload": payload(deepcopy(event), deepcopy(chosen)), "cost": chosen["cost"]}
+        result["decision"] = _decision("sha256:" + _digest(_json(event)), event["scope"], wanted,
+                                       chosen["executor"], chosen["version"], plan)
+        report(deepcopy(event), result)
+        return plan
     return route
