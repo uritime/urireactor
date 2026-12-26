@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 from urireactor.continuity import readback
 from urireactor.monitor import SECOND, _event, cycle
-from urireactor.scope_readback import Inventory, Task
+from urireactor.scope_readback import Inventory, Task, report
 
 PROJECT = "example/app"
 ID = PROJECT + "/first"
@@ -42,6 +42,42 @@ def wait(report):
 
 
 class ContinuityTests(unittest.TestCase):
+    def test_task_input_checks_match_only_confirmed_waits_in_the_owning_project(self):
+        def project(repo, state):
+            return {"repo": repo, "state": "READ", "alias": False, "bindings": {},
+                    "worker": {"state": state, "waiting_ticket": "PLF-001"},
+                    "board": {"state": "NOT_OBSERVED"}}
+
+        for case in ("exact", "alias", "duplicate", "revision", "weak", "STALE", "FAILED",
+                     "IDLE", "COMPLETED", "BLOCKED", "NOT_OBSERVED", "UNRECOGNIZED"):
+            with self.subTest(case=case):
+                local = project(PROJECT, case if case.isupper() else "WAITING_INPUT")
+                other = project("other/app", "WAITING_INPUT" if case == "exact" else "IDLE")
+                projects = {}
+                for row in (local, other):
+                    keys = [row["repo"] + "/first"]
+                    if row is local and case == "duplicate":
+                        keys.append(PROJECT + "/second")
+                    projects[row["repo"]] = tuple(Task(k, "stage", "P1", (), "b" * 64, ("Test",)) for k in keys)
+                    row["bindings"] = {k: native(k, same_register=True, same_proposal=True,
+                                                 same_criteria=True) for k in keys}
+                if case == "alias":
+                    local["alias"] = True
+                elif case == "revision":
+                    local["bindings"][ID]["revision"] = None
+                elif case == "weak":
+                    local["bindings"][ID]["binding"] = "IDENTITY_GAP"
+                result = examine(report(Inventory("a" * 64, projects, {"stage": ["CI"]}), [local, other]))
+                self.assertFalse(result["execution_allowed"])
+                hints = [t["id"] for t in result["tasks"] if "CHECK_WORKER_INPUT" in t["checks_needed"]]
+                waits = [g for g in result["continuity"]["items"] if g["kind"] == "worker-input"]
+                self.assertEqual(hints, [ID, "other/app/first"] if case == "exact" else [])
+                self.assertEqual(hints, [g["task"] for g in waits if g["task"]])
+                self.assertEqual([g["repo"] for g in waits],
+                                 [p["repo"] for p in (local, other) if p["worker"]["state"] == "WAITING_INPUT"])
+                if case == "COMPLETED":
+                    self.assertEqual(result["continuity"]["items"], [])
+
     def test_wait_is_stable_across_commits_and_distinct_samples(self):
         data = sample()
         first = examine(data)
@@ -60,7 +96,8 @@ class ContinuityTests(unittest.TestCase):
                                ({"cycle": 12}, "DISCONTINUITY"),
                                ({"cycle": 1, "saved_at": START + 1}, "DISCONTINUITY"),
                                ({"stagnation_streak": 0, "saved_at": START + 1}, "DISCONTINUITY"),
-                               ({"cycle": None}, "INCOMPLETE")]:
+                               ({"cycle": None}, "INCOMPLETE"),
+                               ({"stagnation_streak": None}, "INCOMPLETE")]:
             with self.subTest(fields=fields):
                 data = sample()
                 data["projects"][0]["worker"].update(fields)

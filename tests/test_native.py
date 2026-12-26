@@ -202,6 +202,22 @@ class SignalsTests(unittest.TestCase):
         path.write_text(json.dumps(dict(data, queue_status="idle", waiting_ticket="-")))
         self.assertIsNone(heartbeat(self.root, 42, 5)["waiting_ticket"])
 
+    def test_completed_checkpoint_preserves_last_wait_and_missing_counter(self):
+        path = self.root / ".planfile/.koru/autonomous-state.json"
+        path.parent.mkdir(parents=True)
+        data = {"saved_at": 40, "state": {}, "cycle": 10,
+                "queue_status": "completed", "waiting_ticket": "PLF-007"}
+        path.write_text(json.dumps(data))
+        observed = heartbeat(self.root, 42, 5)
+        self.assertEqual(observed["state"], "COMPLETED")
+        self.assertEqual(observed["waiting_ticket"], "PLF-007")
+        self.assertIsNone(observed["stagnation_streak"])
+        self.assertEqual(heartbeat(self.root, 48, 5)["state"], "STALE")
+        for invalid in (False, None, -1):
+            data["state"]["stagnation_streak"] = invalid
+            path.write_text(json.dumps(data))
+            self.assertEqual(heartbeat(self.root, 42, 5)["state"], "INVALID")
+
     def test_board_identity_age_and_minimization(self):
         path = self.root / ".subactor/cache/autonomy-board.json"
         path.parent.mkdir(parents=True)

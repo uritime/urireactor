@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from .reactor import _SCOPE, GAP
-from .scope_readback import digest
+from .scope_readback import digest, waiting_task
 
 _EXPECTED = {
     "worker-input": "Fresh worker state and a readback of the input needed for the exact native revision.",
@@ -63,13 +63,7 @@ def _conditions(project, tasks, seen):
     worker = project["worker"]
     state = worker["state"]
     if state == "WAITING_INPUT":
-        ticket = worker.get("waiting_ticket")
-        matches = [r for r in tasks if ticket and r.get("ticket") == ticket]
-        task = None
-        if (not project["alias"] and len(matches) == 1 and matches[0]["binding"] == "SINGLE"
-                and matches[0].get("revision")):
-            task = matches[0]
-        yield "worker-input", state, task
+        yield "worker-input", state, waiting_task(project, tasks)
     elif state == "NOT_OBSERVED":
         if project["repo"] in seen:
             yield "worker-lost", state, None

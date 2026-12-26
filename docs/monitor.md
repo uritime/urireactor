@@ -68,7 +68,18 @@ An unobserved optional worker, an idle worker and an empty activity query cause 
 
 Inspect `observations` for repeated sightings of the same condition and `consecutive` for uninterrupted slots. A missed slot resets the latter. The gap stays immutable for the episode. A changed condition or task revision starts a new record. Disappearance adds the old ID to `no_longer_observed` for one read and never establishes resolution.
 
-Only a non-aliased project with one matching native ticket, canonical task and revision can link an input wait to a task. On adjacent observations of that same wait, `wait_delta.sample` distinguishes an unchanged sample, a newer sample, a discontinuity or incomplete counters. Only `NEWER` includes the differences in worker cycles and stagnation count. Even advancing counters and a new Git head cannot establish task progress.
+The task check `CHECK_WORKER_INPUT` and the `worker-input` gap use the same binding.
+A fresh `WAITING_INPUT` signal must identify one native ticket, canonical task and
+revision in the owning project. An ambiguous wait or a checkout alias leaves the
+gap at project level with no task. Check the worker signal there and verify the
+owner before associating it with a task.
+
+Koru may retain the last waiting ticket after the queue changes state. A stale
+heartbeat or a different queue state cannot assign an input check. A current
+`COMPLETED` checkpoint records the worker's last outcome. Task progress still
+requires independent evidence.
+
+On adjacent observations of the same wait, `wait_delta.sample` distinguishes an unchanged sample, a newer sample, a discontinuity or incomplete counters. A missing stagnation count yields `INCOMPLETE`. Only `NEWER` includes the differences in worker cycles and stagnation count. Even advancing counters and a new Git head cannot establish task progress.
 
 Use `dependents` to see all downstream tasks in the pinned register. The list includes paths through completed work and counts each task once. `unfinished_dependents` excludes uniquely bound native tasks marked done. These are structural relationships. Check the actual blockers and evidence before deciding what can proceed.
 
