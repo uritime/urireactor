@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import time
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -84,6 +85,16 @@ def _digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def _busy(error):
+    """Only SQLITE_BUSY (including extended codes) can mean another writer is finishing."""
+    if not isinstance(error, sqlite3.OperationalError):
+        return False
+    code = getattr(error, "sqlite_errorcode", None)
+    if code is None:  # Python 3.10 has no SQLite result codes on exceptions.
+        return error.args == ("database is locked",)
+    return code & 0xFF == sqlite3.SQLITE_BUSY
+
+
 def _event(event):
     if not isinstance(event, dict) or set(event) != _FIELDS or event["schema"] != EVENT:
         raise ReactorError("REACTOR-EVENT", "wrong fields or schema")
@@ -117,16 +128,28 @@ class Reactor:
             if db.execute("SELECT uri FROM stream").fetchone()[0] != stream:
                 raise ReactorError("REACTOR-STREAM", "the file belongs to another stream")
 
-    def _open(self):
-        db = sqlite3.connect(self._path, timeout=10, isolation_level=None)
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA synchronous=FULL")
-        return db
+    def _open(self, *, write=False):
+        """Retry setup and lock acquisition only, before handing the connection to the caller."""
+        retries = 2
+        for attempt in range(retries + 1):
+            db = None
+            try:
+                db = sqlite3.connect(self._path, timeout=10, isolation_level=None)
+                db.row_factory = sqlite3.Row
+                db.execute("PRAGMA synchronous=FULL")
+                if write:
+                    db.execute("BEGIN IMMEDIATE")
+                return db
+            except BaseException as error:
+                if db is not None:
+                    db.close()
+                if attempt == retries or not _busy(error):
+                    raise
+                time.sleep(0.05 * (attempt + 1))
 
     def _write(self, change):
         """Run ``change`` in one transaction that excludes every other writer."""
-        with closing(self._open()) as db:
-            db.execute("BEGIN IMMEDIATE")
+        with closing(self._open(write=True)) as db:
             try:
                 value = change(db)
                 db.execute("COMMIT")
@@ -221,13 +244,14 @@ class Reactor:
     def _granted(self, event, plan, grant, now):
         found = self._ask("grant", grant, event, plan)
         try:
-            fits = (found["uri"], found["mode"]) == (plan["uri"], plan["mode"]) and micros(found["expires_at"]) > now
+            expires = micros(found["expires_at"])
+            fits = (found["uri"], found["mode"]) == (plan["uri"], plan["mode"]) and expires > now
             name = found["id"]
         except (KeyError, TypeError, ReactorError):
             fits = False
         if not fits or not isinstance(name, str) or not name:
             raise _Gap("grant", "the grant does not cover this plan now")
-        return name
+        return name, expires
 
     # Running
 
@@ -292,12 +316,13 @@ class Reactor:
                              "ORDER BY due, id LIMIT 1", (now, now)).fetchone()
         if row is None:
             return None
-        event, plan, name, gap = json.loads(row["body"]), None, None, None
+        event = json.loads(row["body"])
+        plan = name = grant_until = gap = None
         if row["expires"] > self._clock():
             try:
                 plan = self._decide(event, policy, route)
                 if plan:
-                    name = self._granted(event, plan, grant, self._clock())
+                    name, grant_until = self._granted(event, plan, grant, self._clock())
             except _Gap as found:
                 gap = found
 
@@ -307,9 +332,12 @@ class Reactor:
                 return None, "taken"
             if row["expires"] <= now:
                 return None, self._close(db, row, "expired", now, "the event is too old")
-            if gap:
-                return None, self._close(db, row, "gap", now, gap.reason, missing=(
-                    gap.what, f"A valid {gap.what} for this event from its owner."))
+            missing = gap
+            if grant_until is not None and grant_until <= now:
+                missing = _Gap("grant", "the grant expired before the start")
+            if missing:
+                return None, self._close(db, row, "gap", now, missing.reason, missing=(
+                    missing.what, f"A valid {missing.what} for this event from its owner."))
             if plan is None:
                 return None, self._close(db, row, "denied", now, "the policy says no")
             later = self._later(db, plan, now)
