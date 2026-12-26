@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-011",
+  "summary": "Add Taskinity agent transport harness (tc-07)",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-011/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/urireactor/__init__.py",
+    "src/urireactor/adapters.py",
+    "tests/test_taskinity_adapter.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "48251714df925c50c64b21ce853831c113d541d7",
+    "targetBranch": "main",
+    "outcome": "Add fail-closed taskinity_harness matching the five taskinity.agent_tools operations with CAS revision enforcement, redacted error classification, and sandbox regression tests.",
+    "nonGoals": [
+      "Modifying src/urireactor/reactor.py or tests/test_reactor.py (owned by ticket-009).",
+      "Adding external runtime dependencies or executing shell commands from cloud events."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow existing adapters.py callable-injection pattern with zero hard dependency on taskinity, strict mode-to-tool separation, required expected_revision for propose_priority, 429 retry, explicit refusal classification, and fail-closed unknown on unclear outcomes.",
+      "components": [
+        {
+          "name": "adapters",
+          "paths": [
+            "src/urireactor/adapters.py",
+            "src/urireactor/__init__.py",
+            "tests/test_taskinity_adapter.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Export taskinity_harness from urireactor and urireactor.adapters"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -v",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "All unit tests including Taskinity harness sandbox tests and repository governance checks pass."
+      }
+    ]
+  }
+}
