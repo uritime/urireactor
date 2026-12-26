@@ -3,8 +3,10 @@
 `urireactor.matching` answers one question: which executor can do this task? It compares the
 need with confirmed facts about each executor and returns the whole matrix, not only a winner.
 
-Status: experimental library, tested with made-up executors. There is no registry of real
-executors yet, and no model is called.
+The experimental library uses a caller-supplied registry. See
+[executor measurements](EXECUTORS.md) for read-only discovery and the separate API for
+reviewed samples. Recalculate measured facts for each need and exact target. No model is
+called here.
 
 ## Input
 
@@ -56,7 +58,9 @@ The lease of the reactor must be longer than `max_seconds`.
 
 ## After a failure
 
-1. `lesson(receipt, need, executor)` turns a `failed` or `unknown` receipt into a URG gap. Its
+1. `lesson(receipt, need, executor, readback=lookup)` needs an
+   [independent readback of the attempt and decision](LESSONS.md).
+   It turns a bound `failed` or `unknown` receipt into a URG gap. Its
    hypothesis says that the executor does not fit this type and scope. The cause stays unknown.
 2. The caller stores the lesson and returns it from `lessons()`. The executor then gets a
    `regression` row, also in newer versions, and does not fit.
@@ -67,5 +71,5 @@ An `unknown` effect is never repeated by this. The new choice applies only to ot
 
 ## Not done yet
 
-- A registry with real executors and their measured cost and time.
+- A deployed, protected registry and independent verification of real executor measurements.
 - Forecasts and a comparison of real executors (`re-03`).
