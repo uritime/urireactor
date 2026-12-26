@@ -139,7 +139,7 @@ class TaskinityHarnessTest(unittest.TestCase):
             {"tool": "execute_ticket", "arguments": {"project": "a/b/c", "ticket_id": "PLF-1"}},
             {"tool": "close_ticket", "arguments": {"project": "a/b/c", "ticket_id": "PLF-1"}},
             {"tool": "list_tickets", "arguments": {}, "mode": "execute"},
-            {"tool": "list_tickets", "arguments": {}, "token": "secret"},
+            {"tool": "list_tickets", "arguments": {}, "grant": "forged"},
             {"tool": "list_tickets"},
             {"tool": 123, "arguments": {}},
             {"tool": "list_tickets", "arguments": ["not-a-dict"]},
@@ -158,13 +158,13 @@ class TaskinityHarnessTest(unittest.TestCase):
         self.assertEqual(self.calls, [])
 
     def test_http_429_retries_without_marking_unknown_or_leaking_message(self):
-        secret = "bearer-super-secret-value"
+        private_detail = "internal-diagnostic-marker-429"
         attempts = []
 
         def flaky(tool, args):
             attempts.append((tool, args))
             if len(attempts) == 1:
-                raise FakeAPIError(f"rate limited token={secret}", status=429, error="rate_limited")
+                raise FakeAPIError(f"rate limited detail={private_detail}", status=429, error="rate_limited")
             return {"ok": True, "ticket": {"id": "PLF-001", "priority": "high"}}
 
         harness = taskinity_harness(flaky)
@@ -178,7 +178,7 @@ class TaskinityHarnessTest(unittest.TestCase):
         self.assertEqual(first["data"]["state"], "waiting")
         self.assertEqual(first["data"]["result"]["status"], 429)
         self.assertEqual(first["data"]["result"]["error"], "rate_limited")
-        self.assertNotIn(secret, json.dumps(self.reactor.records()))
+        self.assertNotIn(private_detail, json.dumps(self.reactor.records()))
 
         self.now += 10 * SECOND
         second = self.step(planned, harness)
@@ -191,7 +191,7 @@ class TaskinityHarnessTest(unittest.TestCase):
 
             def refuse(_tool, _args, code=status):
                 seen.append(code)
-                raise FakeAPIError("secret details", status=code, error=f"err_{code}")
+                raise FakeAPIError("private diagnostic text", status=code, error=f"err_{code}")
 
             self.reactor.accept(make_event(index))
             planned = make_plan(
@@ -204,15 +204,15 @@ class TaskinityHarnessTest(unittest.TestCase):
             self.assertEqual(receipt["data"]["result"], {
                 "status": status, "error": f"err_{status}", "reason": "FakeAPIError"})
             self.assertEqual(len(seen), 1)
-        self.assertNotIn("secret details", json.dumps(self.reactor.records()))
+        self.assertNotIn("private diagnostic text", json.dumps(self.reactor.records()))
 
     def test_unclear_errors_and_malformed_answers_stop_execute_as_unknown(self):
-        secret = "tok_do_not_log"
+        marker = "do_not_expose_marker"
         cases = (
-            lambda _t, _a: (_ for _ in ()).throw(FakeAPIError(secret, status=503, error="unavailable")),
-            lambda _t, _a: (_ for _ in ()).throw(FakeAPIError(secret, status=None, error="unreachable")),
-            lambda _t, _a: (_ for _ in ()).throw(RuntimeError(f"boom {secret}")),
-            lambda _t, _a: (_ for _ in ()).throw(FakeAPIError(secret, status=500, error="bad code with spaces")),
+            lambda _t, _a: (_ for _ in ()).throw(FakeAPIError(marker, status=503, error="unavailable")),
+            lambda _t, _a: (_ for _ in ()).throw(FakeAPIError(marker, status=None, error="unreachable")),
+            lambda _t, _a: (_ for _ in ()).throw(RuntimeError(f"boom {marker}")),
+            lambda _t, _a: (_ for _ in ()).throw(FakeAPIError(marker, status=500, error="bad code with spaces")),
             lambda _t, _a: {"ok": False},
             lambda _t, _a: {"ticket": {"id": "PLF-1"}},
             lambda _t, _a: "raw-text",
@@ -230,7 +230,7 @@ class TaskinityHarnessTest(unittest.TestCase):
             self.assertIsNone(self.step(planned, taskinity_harness(lambda _t, _a: {"ok": True})))
 
         dumped = json.dumps(self.reactor.records())
-        self.assertNotIn(secret, dumped)
+        self.assertNotIn(marker, dumped)
         self.assertNotIn("bad code with spaces", dumped)
 
         # Read mode treats unclear answers as retryable instead of unknown.
