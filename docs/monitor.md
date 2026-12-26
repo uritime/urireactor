@@ -42,7 +42,8 @@ Planfile must provide proposal validation, project routing, sprint signatures an
 Use a private state directory owned by the caller with permissions `0700`. Keep the entire directory together. It contains project identities, revisions and operational evidence. Exclude it from publication.
 
 - `monitor.sqlite` holds the Reactor ledger. `bus/` holds the local URI Bus log. `latest.json` is an atomically replaced projection of a committed receipt. A nonblocking lock excludes a second writer.
-- Restart with exactly the same arguments. A completed slot reuses its receipt, even if the projection was lost. A new slot compares against the last committed result. Inventory, source, SDK version, workspace, mapping, interval, port or freshness changes require a separate state directory. Retain the old evidence.
+- Restart with exactly the same arguments. Recovery reads SQLite in descending sequence order until it finds the most recent successful receipt. A completed slot reuses that receipt. A new slot compares against it. The monitor regenerates `latest.json` even if the file was lost, damaged or stale. Inventory, source, SDK version, workspace, mapping, interval, port or freshness changes require a separate state directory. Retain the old evidence.
+- The Reactor checks the start time again inside the transaction. If the clock moves back while resolving a valid grant, the event waits until both its slot and any retry delay permit a start. No attempt or budget is consumed. A missing grant still opens a gap.
 - Check `observed_at`, `expires_at`, `changes` and each project state before relying on the file. A rejected or unfinished read may leave an older file in place. The command exits nonzero after any expired cycle, inaccessible project, requested activity error or failed read. The other projects remain visible when one store fails.
 - The supported source is an existing local Planfile store read with mirroring disabled, including current and historical sprints. Operational stores and enabled ticket indexes require a separate read adapter. The observer never initializes, migrates or repairs them. A sprint change triggers one re-read.
 - `SINGLE` requires a unique native record with a revision, matching projection source, finding ID, proposal ID and deduplication label. Check `same_register`, `same_proposal` and `same_criteria` separately. `checks_needed` lists the remaining checks. Ambiguous and weak matches do not contribute to native status totals.
@@ -75,6 +76,14 @@ An embedding service may call `cycle` with the loaded `catalog`, pinned `policy_
 | Confirmed absence of effect with missing proof | `PROPOSE_RESIDUAL` for missing checks |
 | All checks verified and effect known | `NO_NEW_WORK` |
 
-A renewed receipt for the same contract, effect and conclusions retains its decision ID. The ledger records evidence digest changes separately. A previously confirmed effect remains protected through intervening unknowns and conflicting claims that it did not occur. A failure needs regression review and separate authorization. No result grants authority, dispatches work, closes a ticket or promotes a rollout stage.
+### Recover a decision
+
+The monitor keeps the latest authenticated issue time and observation digest for each task and logical effect in `review.effect_watermarks`. A missing collector response, a ticket revision change or an intervening observation of another effect preserves that history. The collector still owns authentication, freshness and revocation checks.
+
+- An earlier observation produces `STALE_READBACK`. Different conclusions at the same issue time produce `CONFLICTING_READBACK`. Replaying either side of the conflict holds the decision until a strictly newer observation arrives.
+- A confirmed effect stays protected even when confirmation arrives late. A later claim that the effect never happened produces `CONFLICTING_EFFECT`. These holds leave the criteria unknown and propose no new work.
+- The decision ID includes the final action and reason. A renewal with the same contract, effect, conclusions and final decision retains the ID. The ledger records evidence digest changes separately.
+
+A failure needs regression review and separate authorization. No result grants authority, dispatches work, closes a ticket or promotes a rollout stage.
 
 The tests exercise the real local bus, SQLite and an archived Planfile fixture. Positive verifier results are synthetic. A production collector, independently signed receipts, native compare-and-set admission and an observed 24-hour trial with concurrent workers remain separate deployment requirements.

@@ -101,19 +101,6 @@ def _run_read(reactor, state, event, collect):
                 return result
 
 
-def _last_receipt(reactor, latest):
-    # The projection is only a cursor hint. Return the committed record even if the file was lost.
-    try:
-        start = int(json.loads(latest.read_bytes())["receipt_seq"]) - 1
-    except (OSError, ValueError, TypeError, KeyError):
-        start = 0
-    for after in dict.fromkeys((start if 0 < start < 2**63 else 0, 0)):
-        for record in reversed(reactor.records(after)):
-            if record["type"] == "reaction.receipt" and record["data"]["state"] == "done":
-                return record
-    return None
-
-
 def _changes(prior, current, slot, interval):
     if prior is None:
         return {"baseline": True}
@@ -172,7 +159,7 @@ def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=cloc
         reactor = Reactor(state / "monitor.sqlite", "urn:urireactor:monitor:" + scope_hash, now,
                           Limits(lease=interval, window=interval, starts=3, attempts=2))
         latest = state / "latest.json"
-        prior = _last_receipt(reactor, latest)
+        prior = reactor.last_successful_receipt()
         if prior and prior["data"]["plan"]["payload"]["slot"] > slot:
             raise RuntimeError("clock regressed since the last observation")
         accepted = reactor.accept(event)
@@ -198,10 +185,11 @@ def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=cloc
         status = reactor.state(event["id"])
         if status != "done":
             raise RuntimeError(f"monitor read is {status}, no fresh projection")
-        receipt = _last_receipt(reactor, latest)
+        receipt = reactor.last_successful_receipt()
         if receipt is None or receipt["event"] != event["id"]:
             raise RuntimeError("no matching committed monitor receipt")
-        if collector is not None and (batch != collector.batch_sha256 or now() >= (slot + interval) * SECOND):
+        if collector is not None and (batch != collector.batch_sha256
+                                      or not slot * SECOND <= now() < (slot + interval) * SECOND):
             raise RuntimeError("stale evidence snapshot")
         output = dict(receipt["data"]["result"], receipt_seq=receipt["seq"], receipt_id=receipt["id"],
                       event_id=event["id"], slot=slot, expires_at=event["expires_at"])

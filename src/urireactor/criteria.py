@@ -143,7 +143,7 @@ def _evaluate(contract, verified, ids, now, deadline):
     result.update(effect=verified.effect, evidence_digest=verified.evidence_digest, valid_until=verified.expires_at,
                   issued_at=verified.issued_at, verifier=verified.verifier,
                   effect_key=digest([contract.subject.task_id, contract.effect_id]),
-                  decision_id=digest([asdict(contract), verified.effect, states]))
+                  observation_id=digest([asdict(contract), verified.effect, states]))
     for row, req in zip(result["criteria"], contract.requirements):
         row.update(stage=req.stage, state=states.get(row["id"], "UNKNOWN"))
     missing = [key for key in ids if states.get(key) != "VERIFIED"]
@@ -159,7 +159,7 @@ def _evaluate(contract, verified, ids, now, deadline):
     return result
 
 
-def decide(task, project, catalog, collector, policy, now, deadline):
+def _observe(task, project, catalog, collector, policy, now, deadline):
     """Propose no execution. A status, worker, PR check or incoming JSON cannot supply a verifier."""
     ids = catalog.ids[task["id"]]
     if (task["binding"] != "SINGLE" or not _text(task.get("revision")) or not _text(task.get("ticket"))
@@ -184,6 +184,49 @@ def decide(task, project, catalog, collector, policy, now, deadline):
         return _decision(ids, "COLLECTOR_ERROR")
 
 
+def _record_observation(watermarks, key, issued, observation):
+    """Keep the newest authenticated result per effect, even through gaps in collection."""
+    last = watermarks.get(key)
+    if last is None or issued > last["issued_at"]:
+        watermarks[key] = {"issued_at": issued, "observation_id": observation}
+    elif issued < last["issued_at"]:
+        return "STALE_READBACK"
+    elif observation != last["observation_id"]:
+        # Neither side of a tie wins on replay. Only a strictly newer observation
+        # can resolve it. Replace the entry without touching the previous receipt.
+        watermarks[key] = {"issued_at": issued, "observation_id": None}
+        return "CONFLICTING_READBACK"
+    return None
+
+
+def decide(task, project, catalog, collector, policy, now, deadline, *, previous=None):
+    """Apply the last committed review for this task before identifying the final decision."""
+    result = _observe(task, project, catalog, collector, policy, now, deadline)
+    previous = previous or {}
+    confirmed = set(previous.get("confirmed_effects", ()))
+    watermarks = dict(previous.get("effect_watermarks", {}))
+    if "effect_key" in result:
+        key = result["effect_key"]
+        observation = result.pop("observation_id")
+        hold = _record_observation(watermarks, key, result["issued_at"], observation)
+        if result["effect"] == "VERIFIED_EFFECT":
+            # Even a late confirmation rules out safely proposing a repeat.
+            confirmed.add(key)
+        elif result["effect"] == "NO_EFFECT" and key in confirmed:
+            hold = "CONFLICTING_EFFECT"
+        if hold:
+            result.update(action="HOLD_FOR_READBACK", reason=hold, effect="UNKNOWN", remaining=[])
+            for row in result["criteria"]:
+                row["state"] = "UNKNOWN"
+        result["decision_id"] = digest([observation, result["effect"], result["action"],
+                                        result["reason"], result["remaining"]])
+    if watermarks:
+        result["effect_watermarks"] = watermarks
+    if confirmed:
+        result["confirmed_effects"] = sorted(confirmed)
+    return result
+
+
 def annotate(report, catalog, collector, policy, now, deadline, previous=None):
     if (report["register_sha256"] != catalog.register
             or {t["id"] for t in report["tasks"]} != catalog.ids.keys()):
@@ -193,17 +236,7 @@ def annotate(report, catalog, collector, policy, now, deadline, previous=None):
     states, actions, reasons = Counter(), Counter(), Counter()
     for task in report["tasks"]:
         project = projects[task["id"].rsplit("/", 1)[0]]
-        decision = decide(task, project, catalog, collector, policy, now, deadline)
-        # A later missing or contradictory observation cannot erase a confirmed effect.
-        # Preserve its identity through intervening unknowns and ticket revisions.
-        confirmed = set(prior.get(task["id"], {}).get("confirmed_effects", ()))
-        if decision["effect"] == "VERIFIED_EFFECT":
-            confirmed.add(decision["effect_key"])
-        elif decision["effect"] == "NO_EFFECT" and decision["effect_key"] in confirmed:
-            decision.update(action="HOLD_FOR_READBACK", reason="CONFLICTING_EFFECT", effect="UNKNOWN",
-                            remaining=[])
-        if confirmed:
-            decision["confirmed_effects"] = sorted(confirmed)
+        decision = decide(task, project, catalog, collector, policy, now, deadline, previous=prior.get(task["id"]))
         task.update(effect=decision["effect"], action=decision["action"], review=decision)
         actions[decision["action"]] += 1
         reasons[decision["reason"]] += 1

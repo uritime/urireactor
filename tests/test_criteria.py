@@ -98,14 +98,62 @@ class DecisionTests(unittest.TestCase):
         self.source = Mock()
         self.source.resolve.return_value = self.contract
 
-    def check(self, **overrides):
+    def check(self, previous=None, **overrides):
         self.source.verified.return_value = replace(self.observation, **overrides)
-        result = decide(self.task, self.project, self.catalog, self.source, POLICY, 1000, 1200)
+        result = decide(self.task, self.project, self.catalog, self.source, POLICY, 1000, 1200, previous=previous)
         self.assertFalse(result["authority"])
         self.assertFalse(result["closes_ticket"])
         if result["action"] == "HOLD_FOR_READBACK":
             self.assertEqual(result["remaining"], [])
         return result
+
+    def test_decision_id_accounts_for_final_hold_but_not_renewal(self):
+        proposed = self.check(effect="NO_EFFECT")
+        renewed = self.check(proposed, effect="NO_EFFECT", issued_at=910, evidence_digest="1" * 64)
+        confirmed = self.check(renewed, issued_at=920, evidence_digest="2" * 64)
+        conflict = self.check(confirmed, effect="NO_EFFECT", issued_at=930, evidence_digest="3" * 64)
+        self.assertEqual(proposed["action"], "PROPOSE_RESIDUAL")
+        self.assertEqual(renewed["decision_id"], proposed["decision_id"])
+        self.assertEqual(conflict["reason"], "CONFLICTING_EFFECT")
+        self.assertNotEqual(proposed["decision_id"], conflict["decision_id"])
+        self.assertEqual(conflict["remaining"], [])
+
+    def test_equal_issue_time_disagreement_needs_a_strictly_newer_observation(self):
+        first = self.check(effect="NO_EFFECT")
+        held = self.check(first, effect="NO_EFFECT", conclusions=((ONE, "failure"),),
+                          evidence_digest="1" * 64)
+        same = self.check(held, effect="NO_EFFECT")
+        for result in (held, same):
+            self.assertEqual(result["action"], "HOLD_FOR_READBACK")
+            self.assertEqual(result["reason"], "CONFLICTING_READBACK")
+            self.assertEqual(result["remaining"], [])
+        fresh = self.check(same, effect="NO_EFFECT", issued_at=901, evidence_digest="2" * 64)
+        self.assertEqual(fresh["action"], "PROPOSE_RESIDUAL")
+
+    def test_another_effect_cannot_clear_the_first_effects_chronology(self):
+        first = self.check(effect="UNKNOWN_EFFECT", issued_at=950)
+        other = replace(self.contract, effect_id="unrelated")
+        self.source.resolve.return_value = other
+        independent = self.check(first, contract=other, effect="NO_EFFECT", issued_at=910)
+        self.assertEqual(independent["action"], "PROPOSE_RESIDUAL")
+        self.source.resolve.return_value = self.contract
+        stale = self.check(independent, effect="NO_EFFECT", issued_at=920)
+        self.assertEqual(stale["reason"], "STALE_READBACK")
+        self.assertEqual(stale["action"], "HOLD_FOR_READBACK")
+        self.assertEqual({row["state"] for row in stale["criteria"]}, {"UNKNOWN"})
+        self.assertEqual(stale["remaining"], [])
+
+    def test_late_confirmation_survives_ticket_revision_change(self):
+        first = self.check(effect="UNKNOWN_EFFECT", issued_at=950)
+        late = self.check(first, issued_at=930, evidence_digest="a" * 64)
+        self.assertEqual(late["reason"], "STALE_READBACK")
+        self.assertEqual(late["effect_watermarks"], first["effect_watermarks"])
+        self.task["revision"] = "rev-3"
+        changed = replace(self.contract, subject=replace(self.subject, revision="rev-3"))
+        self.source.resolve.return_value = changed
+        fresh = self.check(late, contract=changed, effect="NO_EFFECT", issued_at=970, evidence_digest="b" * 64)
+        self.assertEqual(fresh["action"], "HOLD_FOR_READBACK")
+        self.assertEqual(fresh["reason"], "CONFLICTING_EFFECT")
 
     def test_no_new_work_for_complete_proof_or_repeat_of_verified_effect(self):
         decision = self.check()

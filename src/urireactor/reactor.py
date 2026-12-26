@@ -201,8 +201,9 @@ class Reactor:
                 if old["digest"] != _digest(body):
                     raise ReactorError("REACTOR-CONFLICT", "the same id already has other content")
                 return "repeated"
+            due = max(now, micros(event["at"]))
             db.execute("INSERT INTO reactions (id, digest, body, state, expires, due) VALUES (?, ?, ?, 'waiting', ?, ?)",
-                       (event["id"], _digest(body), body, micros(event["expires_at"]), now))
+                       (event["id"], _digest(body), body, micros(event["expires_at"]), due))
             self._append(db, "reaction.accepted", event, now, {"digest": "sha256:" + _digest(body)})
             return "accepted"
         return self._write(add)
@@ -317,6 +318,7 @@ class Reactor:
         if row is None:
             return None
         event = json.loads(row["body"])
+        earliest = max(row["due"], micros(event["at"]))
         plan = name = grant_until = gap = None
         if row["expires"] > self._clock():
             try:
@@ -340,6 +342,10 @@ class Reactor:
                     missing.what, f"A valid {missing.what} for this event from its owner."))
             if plan is None:
                 return None, self._close(db, row, "denied", now, "the policy says no")
+            # The clock may have moved back during grant resolution. Preserve
+            # both the event boundary and any existing retry delay.
+            if now < earliest:
+                return None, self._close(db, row, "waiting", now, "the event is not due yet", due=earliest)
             later = self._later(db, plan, now)
             if later:
                 return None, self._close(db, row, "waiting", now, later[1], due=later[0])
@@ -413,6 +419,15 @@ class Reactor:
         with closing(self._open()) as db:
             return db.execute("SELECT MIN(CASE state WHEN 'waiting' THEN MIN(due, expires) ELSE lease END) "
                               "FROM reactions WHERE state IN ('waiting', 'running')").fetchone()[0]
+
+    def last_successful_receipt(self):
+        """Walk the stream backwards, decoding only the tail through its newest success."""
+        with closing(self._open()) as db:
+            for row in db.execute("SELECT body FROM outbox ORDER BY seq DESC"):
+                record = json.loads(row[0])
+                if record["type"] == "reaction.receipt" and record["data"]["state"] == "done":
+                    return record
+        return None
 
     def records(self, after=0):
         """Records with a higher ``seq``, in order."""

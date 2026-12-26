@@ -12,9 +12,9 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from urireactor import ReactorError
+from urireactor import Reactor, ReactorError
 from urireactor.criteria import Catalog, Contract, Readback, Requirement, Subject
-from urireactor.monitor import SECOND, _exclusive, cycle, main
+from urireactor.monitor import SECOND, _event, _exclusive, cycle, main
 from urireactor.native import bindings, store_api
 from urireactor.scope_readback import Inventory, Task, UnsupportedPlanfile
 
@@ -49,6 +49,58 @@ class MonitorTests(unittest.TestCase):
         # SDK packaging is tested separately. The bus and SQLite are real.
         with patch("urireactor.monitor.version", return_value="fixture"):
             return cycle(**dict(args, **overrides))
+
+    def test_clock_rollback_during_grant_preserves_slot_and_retry_boundaries(self):
+        event = _event("a" * 64, NOW // SECOND, 600)
+        path = self.root / "clock.sqlite"
+        stream = "urn:fixture:clock"
+        reactor = Reactor(path, stream, lambda: self.now)
+        plan = {"uri": "proc://fixture/read", "mode": "read", "payload": {}, "cost": 1}
+        grant = {"id": "test", "uri": plan["uri"], "mode": "read", "expires_at": event["expires_at"]}
+        harness = Mock(side_effect=[{"status": "again", "result": None}, {"status": "done", "result": {}}])
+
+        def step(authorize):
+            return reactor.step(lambda _: "allow", lambda _: plan, authorize, harness)
+
+        def rollback(*_):
+            self.now -= 1
+            return grant
+
+        reactor.accept(event)
+        for attempts in (0, 1):
+            due = reactor.next_at()
+            self.now = due
+            held = step(rollback)
+            self.assertEqual(held["data"]["state"], "waiting")
+            self.assertEqual(reactor.next_at(), due)
+            self.assertIsNone(step(rollback))
+            self.assertEqual(harness.call_count, attempts)
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM starts").fetchone()[0], attempts)
+            reactor = Reactor(path, stream, lambda: self.now)
+            self.now = due
+            step(lambda *_: grant)
+        self.assertEqual(reactor.state(event["id"]), "done")
+        self.assertEqual(harness.call_count, 2)
+
+    def test_future_slot_waits_and_missing_grant_still_opens_a_gap(self):
+        event = _event("a" * 64, NOW // SECOND, 600)
+        reactor = Reactor(self.root / "future.sqlite", "urn:fixture:future", lambda: self.now)
+        self.now = NOW - SECOND
+        reactor.accept(event)
+        self.assertEqual(reactor.next_at(), NOW)
+        self.assertIsNone(reactor.step(None, None, None, None))
+        self.now = NOW
+
+        def no_grant(*_):
+            self.now -= SECOND
+            return None
+
+        plan = {"uri": "proc://fixture/read", "mode": "read", "payload": {}, "cost": 1}
+        harness = Mock()
+        receipt = reactor.step(lambda _: "allow", lambda _: plan, no_grant, harness)
+        self.assertEqual(receipt["data"]["state"], "gap")
+        harness.assert_not_called()
 
     def test_locked_or_redirected_state_refused(self):
         (self.root / "alias").symlink_to(self.root)
@@ -99,11 +151,41 @@ class MonitorTests(unittest.TestCase):
         latest.write_text('{"receipt_seq": 123456789012345678901234, "execution_allowed":true}')
         self.assertEqual(self.check()[0], first)
         self.assertFalse(json.loads(latest.read_text())["execution_allowed"])
+        latest.write_text('{"receipt_seq": 1e309}')
+        self.assertEqual(self.check(), (first, "repeated"))
         with closing(sqlite3.connect(self.state / "monitor.sqlite")) as db:
             self.assertEqual(db.execute("SELECT state, attempts FROM reactions").fetchall(), [("done", 1)])
             self.assertEqual(db.execute("SELECT count(*) FROM outbox").fetchone()[0], 3)
         records = [json.loads(line) for line in (self.state / "bus/events.jsonl").read_text().splitlines()]
         self.assertEqual([r["status"] for r in records], ["planned", "succeeded"])
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_recovery_ignores_stale_projection_and_skips_an_unsuccessful_tail(self):
+        first, _ = self.check()
+        self.now += 600 * SECOND
+        second, _ = self.check()
+        self.now += 600 * SECOND
+        with self.assertRaises(RuntimeError):
+            self.check(reader=lambda *_: ())
+        db_path = self.state / "monitor.sqlite"
+        stream = second["receipt_id"].rsplit(":", 1)[0]
+        reactor = Reactor(db_path, stream, lambda: self.now)
+        with closing(sqlite3.connect(db_path)) as db:
+            tail = db.execute("SELECT COUNT(*) FROM outbox WHERE seq >= ?", (second["receipt_seq"],)).fetchone()[0]
+        self.assertGreater(tail, 1)
+        with patch("urireactor.reactor.json.loads", wraps=json.loads) as decode:
+            self.assertEqual(reactor.last_successful_receipt()["id"], second["receipt_id"])
+            self.assertEqual(decode.call_count, tail)
+        latest = self.state / "latest.json"
+        latest.write_text(json.dumps(first))
+        self.now += 600 * SECOND
+        with patch.object(Reactor, "records", side_effect=AssertionError("full outbox read")):
+            recovered, accepted = self.check()
+            self.assertEqual(accepted, "accepted")
+            self.assertEqual(recovered["changes"]["previous_receipt"], second["receipt_id"])
+            self.assertEqual(recovered["changes"]["missed_slots"], 1)
+            latest.unlink()
+            self.assertEqual(self.check(), (recovered, "repeated"))
 
     @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
     def test_crash_after_commit_and_missed_slot(self):
@@ -151,8 +233,7 @@ class MonitorTests(unittest.TestCase):
                 self.check(**kwargs)
         self.assertFalse(self.state.exists())
 
-    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
-    def test_repeated_event_and_new_read_cannot_repropose_confirmed_effect(self):
+    def collector_fixture(self):
         source = Mock(batch_sha256="b" * 64)
         subject = Subject(TASK.id, "PLF-001", "rev-2", f"{1:040x}", "a" * 64, TASK.proposal_hash, CATALOG.sha256)
         requirement = Requirement(CRITERION, "ci", "a" * 64, "b" * 64, "checks")
@@ -166,6 +247,57 @@ class MonitorTests(unittest.TestCase):
             yield dict(next(self.read(*args)), head=subject.candidate_sha)
 
         args = {"collector": source, "policy_sha256": POLICY, "catalog": CATALOG, "reader": fixed_reader}
+        return source, readback, args
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_receipt_replay_rechecks_both_slot_boundaries_before_projection(self):
+        source, _, args = self.collector_fixture()
+        first, _ = self.check(**args)
+        latest = self.state / "latest.json"
+        latest.unlink()
+        accept = Reactor.accept
+
+        def jump(reactor, event):
+            accepted = accept(reactor, event)
+            self.now = boundary
+            return accepted
+
+        for boundary in (NOW - 1, NOW + 600 * SECOND):
+            self.now = NOW
+            with self.subTest(boundary=boundary), patch.object(Reactor, "accept", jump):
+                with self.assertRaisesRegex(RuntimeError, "stale evidence"):
+                    self.check(**args)
+                self.assertFalse(latest.exists())
+        self.now = NOW
+        self.assertEqual(self.check(**args), (first, "repeated"))
+        source.verified.assert_called_once()
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_no_effect_cannot_rewind_a_newer_observation_after_a_gap_and_restart(self):
+        source, readback, args = self.collector_fixture()
+        source.verified.return_value = replace(readback, effect="UNKNOWN_EFFECT")
+        first, _ = self.check(**args)
+        self.assertEqual(first["tasks"][0]["action"], "HOLD_FOR_READBACK")
+        self.now += 600 * SECOND
+        source.verified.return_value = None
+        source.batch_sha256 = "c" * 64
+        gap, _ = self.check(**args)
+        self.assertEqual(gap["tasks"][0]["review"]["reason"], "UNCONFIRMED_READBACK")
+        (self.state / "latest.json").write_text("unreadable")
+        self.now += 600 * SECOND
+        source.verified.return_value = replace(readback, effect="NO_EFFECT", issued_at=readback.issued_at - 1,
+                                               evidence_digest="d" * 64)
+        source.batch_sha256 = "d" * 64
+        report, _ = self.check(**args)
+        result = report["tasks"][0]["review"]
+        self.assertEqual((result["action"], result["reason"]), ("HOLD_FOR_READBACK", "STALE_READBACK"))
+        self.assertFalse(result["remaining"])
+        self.assertEqual(self.check(**args), (report, "repeated"))
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_repeated_event_and_new_read_cannot_repropose_confirmed_effect(self):
+        source, readback, args = self.collector_fixture()
+        subject = readback.contract.subject
         first, _ = self.check(**args)
         self.assertEqual(first["summary"]["task_actions"], {"VERIFY_ONLY": 1})
         self.assertEqual(first["tasks"][0]["review"]["remaining"], [CRITERION])
