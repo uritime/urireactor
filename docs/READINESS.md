@@ -86,3 +86,6 @@ or causation. A null signal leaves that combination unproven.
 The view never changes a project, task, queue or lease. It makes no claim
 about URTLog completeness, worker progress or the outcome of an earlier
 effect. `execution_allowed` is always false.
+
+For the ready queue, [read the pinned Monag observation](QUEUE_READBACK.md)
+and retain the intermediate pending result when checking recovery.
