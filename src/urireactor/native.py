@@ -92,25 +92,36 @@ def activity(rows, port, until, max_age, get=_get):
         healthy = health["schema"] == "uritime.urtlog.rest/v1" and health["status"] == "ok"
     except errors:
         healthy = False
+
+    def query(row, path, timeout):
+        try:
+            page = get(port, path, timeout)
+            row["activity"] = _signals(page, row["checkout"], since, until)
+        except errors as exc:
+            row["activity"] = {"state": "READ_ERROR", "error": type(exc).__name__}
+            return isinstance(exc, (TimeoutError, ConnectionResetError))
+        return False
+
+    retry = []
     for row in rows:
-        remaining = deadline - time.monotonic()
         if row["state"] != "READ":
             row["activity"] = {"state": "NOT_QUERIED"}
-        elif not healthy or remaining <= 0:
-            row["activity"] = {"state": "UNAVAILABLE" if not healthy else "BUDGET_EXHAUSTED"}
+        elif not healthy:
+            row["activity"] = {"state": "UNAVAILABLE"}
         else:
             params = dict(bounds, repository=row["checkout"], stage="completed", limit=10)
             path = "/v1/events?" + urlencode(params)
-            for attempt in range(2):
-                try:
-                    page = get(port, path, min(2, remaining))
-                    row["activity"] = _signals(page, row["checkout"], since, until)
-                except errors as exc:
-                    remaining = deadline - time.monotonic()
-                    if not attempt and isinstance(exc, (TimeoutError, ConnectionResetError)) and remaining > 0:
-                        continue
-                    row["activity"] = {"state": "READ_ERROR", "error": type(exc).__name__}
-                break
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                row["activity"] = {"state": "BUDGET_EXHAUSTED"}
+            elif query(row, path, min(2, remaining)):
+                retry.append((row, path))
+
+    # Preserve the first failure if a full retry no longer fits after the sweep.
+    for row, path in retry:
+        if deadline - time.monotonic() < 2:
+            break
+        query(row, path, 2)
 
 
 def board(root, checkout, now, max_age):
