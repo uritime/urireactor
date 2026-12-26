@@ -157,10 +157,26 @@ class WithReactor(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.now, self.known, self.lessons, self.seen, self.calls = T0, [executor()], [], [], []
-        self.reactor = Reactor(Path(folder.name) / "reactor.sqlite", "urn:example:stream:1", lambda: self.now)
+        self.path = Path(folder.name) / "reactor.sqlite"
+        self.reactor = Reactor(self.path, "urn:example:stream:1", lambda: self.now)
+        self.reports = []
         self.route = matching_route(
             lambda event: need(), lambda event, variant: {"for": variant["executor"]}, lambda: self.known,
-            lambda: self.now, lambda: self.lessons, report=lambda event, result: self.seen.append(result["status"]))
+            lambda: self.now, lambda: self.lessons, report=self.report)
+
+    def report(self, event, result):
+        self.seen.append(result["status"])
+        self.reports.append((event, result))
+
+    def readback(self, stream, event, attempt):
+        records = [row for row in self.reactor.records() if row["stream"] == stream and row["event"] == event]
+        return {"accepted": next(row for row in records if row["type"] == "reaction.accepted"),
+                "started": next(row for row in records if row["type"] == "reaction.started"
+                                and row["data"]["attempt"] == attempt),
+                "receipt": next(row for row in reversed(records) if row["type"] == "reaction.receipt"
+                                and row["data"]["attempt"] == attempt),
+                "decisions": [report["decision"] for source, report in self.reports
+                              if source["id"] == event and report["status"] == "fit"]}
 
     def step(self, number, answer="done", granted=True):
         self.reactor.accept({
@@ -195,9 +211,9 @@ class WithReactor(unittest.TestCase):
             with self.subTest(answer):
                 self.known, self.lessons = [executor()], []
                 receipt = self.step(f"{number}-first", answer)
-                self.lessons = [lesson(receipt, need(), self.known[0])]
+                self.lessons = [lesson(receipt, need(), self.known[0], readback=self.readback)]
                 gap = self.lessons[0]["id"]
-                self.assertEqual(self.lessons[0], lesson(receipt, need(), self.known[0]))
+                self.assertEqual(self.lessons[0], lesson(receipt, need(), self.known[0], readback=self.readback))
                 self.assertEqual("gap", self.step(f"{number}-second")["data"]["state"])
                 self.known = [executor(more=[fact("regression", gap, True, by=A)])]
                 self.assertEqual("gap", self.step(f"{number}-third")["data"]["state"])
@@ -206,7 +222,7 @@ class WithReactor(unittest.TestCase):
         self.assertEqual("unknown", self.reactor.state("urn:example:event:1-first"))  # nobody repeated the effect
 
     def test_a_lesson_counts_only_for_its_executor_type_and_scope(self):
-        self.lessons = [lesson(self.step(1, "failed"), need(), self.known[0])]
+        self.lessons = [lesson(self.step(1, "failed"), need(), self.known[0], readback=self.readback)]
         self.assertEqual("fit", match(need(), [executor(B)], T0, self.lessons)["status"])
         other = executor(more=[fact("cost", "translate", 1), fact("seconds", "translate", 1)])
         self.assertEqual("fit", match(need(type="translate"), [other], T0, self.lessons)["status"])
@@ -224,13 +240,126 @@ class WithReactor(unittest.TestCase):
         failed = self.step(2, "failed")
         for receipt, who in ((done, executor()), (failed, executor(B)), ({}, executor()), (None, executor())):
             with self.subTest(receipt=receipt), self.assertRaises(ReactorError):
-                lesson(receipt, need(), who)
+                lesson(receipt, need(), who, readback=self.readback)
+
+    def test_a_shared_uri_does_not_identify_a_failure(self):
+        receipt = self.step(1, "failed")
+        for wanted, who in [(need(scope="scope://example.com/lab/door"), executor()),
+                            (need(type="translate"), executor()), (need(mode="read"), executor()),
+                            (need(goal="urn:example:goal:2"), executor()), (need(max_cost=11), executor()),
+                            (need(), executor(version="2.0")), (need(), executor(B, uri=executor()["uri"]))]:
+            with self.subTest(wanted=wanted, who=who["id"]), self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+                lesson(receipt, wanted, who, readback=self.readback)
+
+    def test_a_receipt_without_independent_decisions_is_not_a_lesson(self):
+        receipt = self.step(1, "failed")
+        with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+            lesson(receipt, need(), executor())
+        self.reports.clear()
+        with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+            lesson(receipt, need(), executor(), readback=self.readback)
+
+    def test_resolved_unknown_receipt_is_no_longer_current(self):
+        unknown = self.step(1, "unclear")
+        self.reactor.resolve(unknown["event"], True, "urn:example:evidence:happened")
+        with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+            lesson(unknown, need(), executor(), readback=self.readback)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_outbox_and_decision_must_describe_the_same_attempt(self):
+        receipt = self.step(1, "unclear")
+        self.step(2, "failed")
+        for field in ("accepted", "started", "receipt", "decisions"):
+            def mixed(stream, event, attempt):
+                result = self.readback(stream, event, attempt)
+                result[field] = self.readback(stream, "urn:example:event:2", attempt)[field]
+                return result
+            with self.subTest(field), self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+                lesson(receipt, need(), executor(), readback=mixed)
+        for key, value in (("id", "urn:example:fake"), ("stream", "urn:example:other"),
+                           ("event", "urn:example:event:2"), ("seq", True)):
+            with self.subTest(key), self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+                lesson({**receipt, key: value}, need(), executor(), readback=self.readback)
+        for key, value in (("attempt", True), ("attempt", 2), ("state", "failed"),
+                           ("plan", {**receipt["data"]["plan"], "payload": {"for": B}})):
+            changed = {**receipt, "data": {**receipt["data"], key: value}}
+            with self.subTest(key), self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+                lesson(changed, need(), executor(), readback=self.readback)
+
+    def test_identical_plans_with_different_choices_are_ambiguous_even_after_restart(self):
+        receipt = self.step(1, "failed")
+        self.reactor = Reactor(self.path, self.reactor.stream, lambda: self.now)
+        first = lesson(receipt, need(), executor(), readback=self.readback)
+        self.reports = json.loads(json.dumps(self.reports * 2))
+        self.assertEqual(first, lesson(receipt, need(), executor(), readback=self.readback))
+        other = executor(version="2.0")
+        other["facts"] = [{**item, "version": "2.0"} for item in other["facts"]]
+        self.known = [other]
+        self.assertEqual(receipt["data"]["plan"], self.route(self.reports[0][0]))
+        for who in (executor(), other):
+            with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+                lesson(receipt, need(), who, readback=self.readback)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_partial_or_unavailable_evidence_cannot_create_a_lesson(self):
+        receipt = self.step(1, "failed")
+
+        def unavailable(*_):
+            raise OSError("the observer is unavailable")
+
+        with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+            lesson(receipt, need(), executor(), readback=unavailable)
+        for field, corrupt in (
+            ("accepted", lambda row: row["data"].update(digest="sha256:" + "0" * 64)),
+            ("started", lambda row: row["data"].update(attempt=True)),
+            ("started", lambda row: row["data"]["plan"].update(payload={"for": B})),
+            ("started", lambda row: row.update(seq=1, id=row["stream"] + ":1")),
+            ("decisions", lambda rows: rows[0].update(plan="sha256:" + "0" * 64)),
+            ("decisions", lambda rows: rows.append(None)),
+        ):
+            def damaged(*key):
+                result = copy.deepcopy(self.readback(*key))
+                corrupt(result[field])
+                return result
+            with self.subTest(field), self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+                lesson(receipt, need(), executor(), readback=damaged)
+
+    def test_report_and_payload_callbacks_do_not_rewrite_the_selected_route(self):
+        def payload(event, chosen):
+            event["scope"] = "scope://example.com/lab/door"
+            chosen["version"] = "2.0"
+            return {"decision": {"choice": B}}
+
+        def record(event, result):
+            self.report(copy.deepcopy(event), copy.deepcopy(result))
+            event["id"] = "urn:example:event:other"
+            result["chosen"]["uri"] = executor(B)["uri"]
+
+        self.route = matching_route(lambda _: need(), payload, lambda: self.known, lambda: self.now, report=record)
+        receipt = self.step(1, "failed")
+        self.assertEqual((self.calls[0]["uri"], receipt["event"]), (executor()["uri"], "urn:example:event:1"))
+        confirmed = lesson(receipt, need(), executor(), readback=self.readback)
+        self.assertEqual(confirmed["conditions"]["version"]["value"], "1.0")
+        self.reports.clear()
+        with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+            lesson(receipt, need(), executor(), readback=self.readback)
+
+    def test_a_different_event_scope_cannot_establish_a_lesson(self):
+        door = "scope://example.com/lab/door"
+        self.known = [executor(more=[fact("permission", door, ["execute"])])]
+        self.route = matching_route(lambda _: need(scope=door), lambda *_: {}, lambda: self.known,
+                                    lambda: self.now, report=self.report)
+        receipt = self.step(1, "failed")
+        self.assertEqual(receipt["data"]["state"], "failed")
+        with self.assertRaisesRegex(ReactorError, "REACTOR-MATCH"):
+            lesson(receipt, need(scope=door), self.known[0], readback=self.readback)
 
     @unittest.skipUnless(importlib.util.find_spec("jsonschema"), "jsonschema is not installed")
     def test_a_lesson_is_a_urg_gap(self):
         import jsonschema
         schema = json.loads((HERE / "fixtures/urg-gap.schema.json").read_text())
-        jsonschema.Draft202012Validator(schema).validate(lesson(self.step(1, "failed"), need(), self.known[0]))
+        gap = lesson(self.step(1, "failed"), need(), self.known[0], readback=self.readback)
+        jsonschema.Draft202012Validator(schema).validate(gap)
 
 
 if __name__ == "__main__":
