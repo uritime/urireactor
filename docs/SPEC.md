@@ -14,6 +14,8 @@ Status: experimental library. There is no service and no default policy.
 | `grant(event, plan)` | a grant: `id`, `uri`, `mode`, `expires_at` | gap `reaction.grant` |
 | `harness(plan, key)` | `{"status": ..., "result": ...}` | see below |
 
+To choose between several executors, build the route with [`matching_route`](MATCHING.md).
+
 An event is not a permission: a grant inside an event has no meaning. Policy, grants,
 the task queue and the executors keep their owners. The reactor calls no language model,
 and it needs no polling: sleep until `next_at()` or until a new event.
@@ -96,4 +98,4 @@ Each event was started once. A run that repeats an unclear effect would show fou
 ## Not done yet
 
 - The benchmark router of `semcod/koru` (`bench-adopt-01`).
-- Choosing between several executors (`re-02`), and forecasts (`re-03`).
+- A registry of real executors for [matching](MATCHING.md) (`re-02`), and forecasts (`re-03`).
