@@ -19,7 +19,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
-      - run: python -m pip install jsonschema==4.26.0 uribus==0.2.0 planfile==0.1.129
+      - run: python -m pip install jsonschema==4.26.0 uribus==0.3.0 planfile==0.1.130 procache==0.2.0
+      - run: python -m pip check
       # Local tests may skip unavailable integrations. CI requires their SDKs.
       - name: Check integration test imports
         run: |
@@ -29,6 +30,16 @@ jobs:
           from planfile.core.store import Store
           from planfile.project_paths import is_operational_store_enabled, project_repository
           from planfile.proposals import admit, validate_bundle
-          from uribus import InMemoryUriTransport, UriBus, UrtLogStore
+          from procache import SQLiteResponseCache
+          from uribus import (
+              InMemoryUriTransport,
+              UriBus,
+              UrtLogStore,
+              benchmark_correlation,
+              enterprise_events,
+              plan_events,
+              reference_contract,
+              urt_window_fetch,
+          )
           PY
       - run: python -m unittest discover -s tests -v
