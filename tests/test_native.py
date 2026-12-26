@@ -157,14 +157,89 @@ class ActivityTests(unittest.TestCase):
 
     def test_timeouts_are_bounded_and_other_owners_still_read(self):
         self.rows.append({"state": "READ", "checkout": "other/project"})
-        get = Mock(side_effect=[self.health, TimeoutError("private"), TimeoutError("private"),
-                                {"count": 0, "events": []}])
+        get = Mock(side_effect=[self.health, TimeoutError("private"), {"count": 0, "events": []},
+                                TimeoutError("private")])
         activity(self.rows, 8765, 42, 5, get)
+        self.assertEqual(get.call_count, 4)
+        self.assertEqual(get.call_args_list[1], get.call_args_list[3])
         self.assertEqual([r["activity"]["state"] for r in self.rows], ["READ_ERROR", "NOT_QUERIED", "EMPTY"])
         self.assertNotIn("private", json.dumps(self.rows))
         with patch("urireactor.native.time.monotonic", side_effect=[10, 90, 90, 90]):
             activity(self.rows, 8765, 42, 5, Mock(return_value=self.health))
         self.assertEqual(self.rows[0]["activity"]["state"], "BUDGET_EXHAUSTED")
+
+    def test_slow_projects_do_not_spend_retry_time_before_the_first_sweep(self):
+        for recover in (False, True):
+            with self.subTest(recover=recover):
+                self._run_slow_sweep(recover)
+
+    def _run_slow_sweep(self, recover):
+        projects = [f"example/p{i}" for i in range(98)]
+        slow = projects[:7] + [projects[76]]
+        rows = [{"state": "READ", "checkout": project} for project in projects]
+        calls = []
+        clock = 0.0
+
+        def get(port, path, timeout):
+            nonlocal clock
+            self.assertLess(clock, 45)
+            self.assertGreater(timeout, 0)
+            self.assertLessEqual(timeout, min(2, 45 - clock))
+            if path == "/health":
+                clock += 0.1
+                return self.health
+            project = parse_qs(urlsplit(path).query)["repository"][0]
+            calls.append(project)
+            if (project in slow and (not recover or calls.count(project) == 1)) or timeout < 0.187:
+                clock += timeout
+                raise TimeoutError("private")
+            clock += 0.187
+            return {"count": 0, "events": []}
+
+        with patch("urireactor.native.time.monotonic", side_effect=lambda: clock):
+            activity(rows, 8765, 42, 5, get)
+        self.assertEqual(calls[:98], projects)
+        self.assertEqual(calls[98:], slow if recover else slow[:6])
+        self.assertLessEqual(clock, 45)
+        for row in rows:
+            failed = row["checkout"] in slow and not recover
+            self.assertEqual(row["activity"]["state"], "READ_ERROR" if failed else "EMPTY")
+        self.assertNotIn("private", json.dumps(rows))
+
+    def test_reset_retried_after_other_owners_with_identical_scope_and_validation(self):
+        self.rows.extend([{"state": "READ", "checkout": "other/first"},
+                          {"state": "READ", "checkout": "other/last"}])
+        wrong = {"count": 1, "events": [dict(self.event, repository="other/last")]}
+        get = Mock(side_effect=[self.health, ConnectionResetError, {"count": 1, "events": []},
+                                {"count": 0, "events": []}, wrong])
+        activity(iter(self.rows), 8765, 42, 5, get)
+        self.assertEqual(get.call_count, 5)
+        self.assertEqual(get.call_args_list[1], get.call_args_list[-1])
+        self.assertEqual([r["activity"]["state"] for r in self.rows],
+                         ["READ_ERROR", "NOT_QUERIED", "READ_ERROR", "EMPTY"])
+        self.assertEqual(self.rows[0]["activity"]["error"], "ValueError")
+
+    def test_deadline_preserves_attempted_errors_and_distinguishes_unattempted_owners(self):
+        self.rows.extend([{"state": "READ", "checkout": "other/first"},
+                          {"state": "READ", "checkout": "other/last"}])
+        clock = 0
+
+        def get(port, path, timeout):
+            nonlocal clock
+            if path == "/health":
+                return self.health
+            if clock == 0:
+                clock = 44.75
+                raise ConnectionResetError
+            self.assertEqual(timeout, 0.25)
+            clock = 45
+            return {"count": 0, "events": []}
+
+        with patch("urireactor.native.time.monotonic", side_effect=lambda: clock):
+            activity(self.rows, 8765, 42, 5, get)
+        self.assertEqual(self.rows[0]["activity"], {"state": "READ_ERROR", "error": "ConnectionResetError"})
+        self.assertEqual([r["activity"]["state"] for r in self.rows[1:]],
+                         ["NOT_QUERIED", "EMPTY", "BUDGET_EXHAUSTED"])
 
     def test_no_project_query_without_local_urtlog(self):
         for health in (TimeoutError, {"schema": "unrecognized", "status": "ok"}):
