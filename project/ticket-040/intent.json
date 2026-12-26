@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-040",
+  "summary": "Bump CI pins to planfile 0.1.130, uribus 0.3.0, and procache 0.2.0",
+  "workstream": "infrastructure",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-040/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".github/workflows/tests.yml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b4eb79fe54d8125b57096b9321f3343d7fcdc035",
+    "targetBranch": "main",
+    "outcome": "CI workflow tests.yml pins published PyPI releases planfile==0.1.130, uribus==0.3.0, and procache==0.2.0, runs pip check, and checks procache plus all 5 new uribus modules before executing the full unittest suite.",
+    "nonGoals": [
+      "Modifying application source code, Scope Atlas archives, or production worker environments",
+      "Relaxing any existing test or governance gate"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update pinned integration test dependencies in .github/workflows/tests.yml to the published PyPI releases planfile==0.1.130, uribus==0.3.0, and procache==0.2.0, and add pip check plus explicit import assertions for procache and the five new uribus modules.",
+      "components": [
+        {
+          "name": "ci",
+          "paths": [
+            ".github/workflows/tests.yml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert this commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "uv run --isolated --no-project --with pip --with jsonschema==4.26.0 --with uribus==0.3.0 --with planfile==0.1.130 --with procache==0.2.0 python -m pip check"
+        ],
+        "evidence": "Isolated environment with planfile==0.1.130, uribus==0.3.0, procache==0.2.0, uritime-urtlog==0.4.3, and jsonschema==4.26.0 reports No broken requirements found."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python -m unittest discover -s tests -v"
+        ],
+        "evidence": "All 349 unittest cases pass (348 passed, 1 skipped) against planfile==0.1.130, uribus==0.3.0, and procache==0.2.0."
+      }
+    ]
+  }
+}
