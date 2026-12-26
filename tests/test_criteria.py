@@ -12,6 +12,7 @@ from unittest.mock import Mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from urireactor.criteria import (
     CATALOG,
+    CATALOG_DECLARATION,
     Catalog,
     Contract,
     Readback,
@@ -19,6 +20,7 @@ from urireactor.criteria import (
     Subject,
     decide,
     load_catalog,
+    resolve_catalog_path,
 )
 from urireactor.scope_readback import Inventory, Task
 
@@ -80,6 +82,41 @@ class InventoryTests(unittest.TestCase):
         self.path.symlink_to(self.root / "other")
         with self.assertRaises(ValueError):
             load_catalog(self.root, self.inventory, pin)
+
+    def test_persistent_priorities_selects_active_catalog_without_r64(self):
+        rel = "walidacja/r69/criterion-inventory.json"
+        target = self.root / rel
+        target.parent.mkdir(parents=True)
+        model = {"schema": "scope.criterion-inventory/v1-proposal", "task_count": 1,
+                 "task_register_sha256": REGISTER, "criteria": [FIRST, SECOND]}
+        raw = json.dumps(model).encode()
+        target.write_bytes(raw)
+        sha = hashlib.sha256(raw).hexdigest()
+        decl = self.root / CATALOG_DECLARATION
+        decl.write_text(json.dumps({"criterion_inventory": rel}), encoding="utf-8")
+        self.assertEqual(resolve_catalog_path(self.root), rel)
+        catalog = load_catalog(self.root, self.inventory, sha)
+        self.assertEqual(catalog.ids, {KEY: (ONE, TWO)})
+        self.assertEqual(catalog.sha256, sha)
+        with self.assertRaises(ValueError):
+            load_catalog(self.root, self.inventory, "0" * 64)
+        for bad in ("../escape.json", "/etc/passwd", "walidacja/r69/../r64/a.json",
+                    "other/criterion-inventory.json", 123):
+            with self.subTest(bad=bad):
+                decl.write_text(json.dumps({"criterion_inventory": bad}), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    resolve_catalog_path(self.root)
+        # Explicit override still validates path and pin.
+        self.assertEqual(resolve_catalog_path(self.root, catalog_path=rel), rel)
+        with self.assertRaises(ValueError):
+            load_catalog(self.root, self.inventory, sha, catalog_path="walidacja/r69/../x.json")
+        # Symlinked declaration is refused.
+        other = self.root / "decl-other.json"
+        other.write_text(json.dumps({"criterion_inventory": rel}), encoding="utf-8")
+        decl.unlink()
+        decl.symlink_to(other)
+        with self.assertRaises(ValueError):
+            resolve_catalog_path(self.root)
 
 
 class DecisionTests(unittest.TestCase):
