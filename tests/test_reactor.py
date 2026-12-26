@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+import warnings
 from contextlib import closing
 from pathlib import Path
 
@@ -166,6 +167,14 @@ class EventTests(Base):
     def test_time_survives_a_round_trip(self):
         for at in (T0, T0 + 1, T0 + 500_000):
             self.assertEqual(micros(instant(at)), at)
+
+    def test_step_emits_no_sqlite_deprecation_warning(self):
+        self.reactor.accept(event())
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", DeprecationWarning)
+            receipt = self.step()
+        self.assertEqual(receipt["data"]["state"], "done")
+        self.assertEqual([w for w in caught if issubclass(w.category, DeprecationWarning)], [])
 
 
 class DecisionTests(Base):
