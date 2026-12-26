@@ -92,9 +92,8 @@ class MonitorTests(unittest.TestCase):
         self.assertIsNone(reactor.step(None, None, None, None))
         self.now = NOW
 
-        def no_grant(*_):
+        def no_grant(*_) -> None:
             self.now -= SECOND
-            return None
 
         plan = {"uri": "proc://fixture/read", "mode": "read", "payload": {}, "cost": 1}
         harness = Mock()
@@ -248,6 +247,64 @@ class MonitorTests(unittest.TestCase):
 
         args = {"collector": source, "policy_sha256": POLICY, "catalog": CATALOG, "reader": fixed_reader}
         return source, readback, args
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_committed_criterion_transition_survives_restart_without_a_second_signal(self):
+        source, readback, args = self.collector_fixture()
+
+        def run(value, marker):
+            source.batch_sha256 = marker * 64
+            source.verified.return_value = replace(readback, issued_at=self.now // SECOND,
+                                                   conclusions=((CRITERION, value),), evidence_digest=marker * 64)
+            result, acceptance = self.check(**args)
+            self.assertEqual(acceptance, "accepted")
+            self.assertFalse(result["execution_allowed"])
+            return result
+
+        baseline = run("success", "1")
+        self.assertTrue(baseline["changes"]["baseline"])
+        (self.state / "latest.json").write_text("missing")
+        self.now += 600 * SECOND
+        failure = run("failure", "2")
+        signal, = failure["changes"]["regressions"]
+        self.assertEqual(signal["criterion_id"], CRITERION)
+        self.assertEqual(signal["before"]["evidence_digest"], "1" * 64)
+        self.assertEqual(signal["after"]["evidence_digest"], "2" * 64)
+        self.assertFalse(signal["interrupted"] or signal["authority"] or signal["execution_allowed"])
+        self.assertEqual(failure["summary"]["reasons"], {"RECHECK_REGRESSION": 1})
+        self.assertEqual(failure["summary"]["task_actions"], {"HOLD_FOR_READBACK": 1})
+        self.assertEqual(failure["continuity"]["items"], [])
+        (self.state / "latest.json").unlink()
+        self.assertEqual(self.check(**args), (failure, "repeated"))
+        self.assertEqual(source.verified.call_count, 2)
+        for marker, value in (("3", "failure"), ("4", "unknown"), ("5", "failure"), ("6", "success")):
+            self.now += 600 * SECOND
+            self.assertFalse(run(value, marker)["changes"]["regressions"])
+        self.now += 1200 * SECOND
+        readback = replace(readback, expires_at=self.now // SECOND + 3600)
+        after = run("failure", "7")
+        later, = after["changes"]["regressions"]
+        self.assertEqual(after["changes"]["missed_slots"], 1)
+        self.assertTrue(later["interrupted"])
+        self.assertNotEqual(signal["id"], later["id"])
+        with closing(sqlite3.connect(self.state / "monitor.sqlite")) as db:
+            self.assertEqual(db.execute("SELECT state, attempts FROM reactions").fetchall(), [("done", 1)] * 7)
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_criterion_expiry_and_initial_failure_do_not_signal_regression(self):
+        source, readback, args = self.collector_fixture()
+        source.verified.return_value = replace(readback, conclusions=((CRITERION, "failure"),),
+                                               expires_at=self.now // SECOND + 600)
+        first, _ = self.check(**args)
+        self.assertEqual(first["summary"]["reasons"], {"RECHECK_FAILURE": 1})
+        self.now += 600 * SECOND
+        source.verified.return_value = None
+        source.batch_sha256 = "d" * 64
+        gap, _ = self.check(**args)
+        self.assertFalse(gap["changes"]["regressions"])
+        self.assertEqual(gap["tasks"][0]["review"]["criteria"],
+                         [{"id": CRITERION, "state": "UNKNOWN", "prior_evidence": "EXPIRED"}])
+        self.assertEqual(gap["summary"]["task_actions"], {"HOLD_FOR_READBACK": 1})
 
     @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
     def test_receipt_replay_rechecks_both_slot_boundaries_before_projection(self):

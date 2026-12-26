@@ -153,6 +153,16 @@ The monitor keeps the latest authenticated issue time and observation digest for
 - A confirmed effect stays protected even when confirmation arrives late. A later claim that the effect never happened produces `CONFLICTING_EFFECT`. These holds leave the criteria unknown and propose no new work.
 - The decision ID includes the final action and reason. A renewal with the same contract, effect, conclusions and final decision retains the ID. The ledger records evidence digest changes separately.
 
-A failure needs regression review and separate authorization. No result grants authority, dispatches work, closes a ticket or promotes a rollout stage.
+### Check a change in a criterion
+
+A verified negative result without a previous success yields `RECHECK_FAILURE`. This includes the first failed read of a new contract. `RECHECK_REGRESSION` means a specific criterion failed after a strictly earlier verified success under the same contract. Both reasons hold the task for independent readback with no remaining work proposed.
+
+- Only the latest committed monitor receipt in the same stream supplies history. The contract digest covers the complete subject, effect, policy, roles and ordered requirements. A changed or unresolved contract drops this comparison history. The effect safeguards above continue independently.
+- For each continuously resolved contract, `review.evidence_receipts` binds each evidence digest to the digest of the complete verified envelope. A renewal requires a new digest. Reuse with altered content yields a hold. A tie or conflicting effect cannot establish a regression baseline. The collector must check historical replay across contracts and streams. Size storage for these additional digest pairs per distinct receipt.
+- An omitted, unconfirmed or skipped conclusion stays unknown. When a previous confirmed observation is available for that criterion, `prior_evidence` can report `EXPIRED` or `SHORT_WINDOW` for the previous evidence alone. An expired observation cannot prove a new failure.
+- `review.criterion_history` retains the last conclusive observation for each criterion and the original evidence pair for an unresolved regression. After the baseline, `changes.regressions` lists newly observed transitions. Repeated failures do not produce a new signal. Slot replay reproduces the committed output. Deduplicate deliveries by signal ID. Another verified success must precede another regression.
+- A missed slot, an intervening unknown observation or a gap in validity marks the comparison as interrupted. The previous observation was valid at its own read. No claim is made about the intervening period.
+
+Use the evidence references for an independent review. An actual reopening under [URG section 7](https://github.com/wellmanifest/urg/blob/main/docs/SPEC.md) also requires a previously recorded closure and qualifying new evidence for that same gap in the native event history. This signal cannot create, resolve or reopen a gap. A failure needs regression review and separate authorization. No result grants authority, dispatches work, closes a ticket or promotes a rollout stage.
 
 The tests exercise the real local bus, SQLite and an archived Planfile fixture. Positive verifier results are synthetic. A production collector, independently signed receipts, native compare-and-set admission and an observed 24-hour trial with concurrent workers remain separate deployment requirements.
