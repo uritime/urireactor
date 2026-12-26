@@ -13,6 +13,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from . import Limits, Reactor, bus_harness, instant
+from .agents import agent_checks
 from .continuity import readback
 from .criteria import HASH, annotate, load_catalog
 from .native import activity, observe, store_api
@@ -23,7 +24,7 @@ URI = "proc://urireactor/portfolio/read"
 SCOPE = "scope://github.com/uritime/urireactor"
 SECOND = 1_000_000
 SOURCE = {name: hashlib.sha256(Path(__file__).with_name(name + ".py").read_bytes()).hexdigest()
-          for name in ("monitor", "continuity", "criteria", "native", "scope_readback", "reactor", "adapters")}
+          for name in ("monitor", "agents", "continuity", "criteria", "native", "scope_readback", "reactor", "adapters")}
 
 
 def clock():
@@ -177,10 +178,13 @@ def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=cloc
                 annotate(current, catalog, collector, policy_sha256, now() // SECOND, slot + interval, previous)
                 if collector is not None and batch != collector.batch_sha256:
                     raise ValueError("observation batch changed during read")
-            observed_at = instant(now())
+            finished = now()
+            observed_at = instant(finished)
             changes = _changes(prior, current, slot, interval)
             continuity = readback(current, previous, event, observed_at, changes.get("missed_slots"))
             current["summary"]["continuity_gaps"] = len(continuity["items"])
+            current["agents"] = agent_checks(current, previous, finished / SECOND, max_age)
+            current["summary"]["agent_checks"] = current["agents"]["checks"]
             return dict(current, profile_sha256=profile, max_age=max_age, started_at=instant(start),
                         observed_at=observed_at, changes=changes, continuity=continuity)
 

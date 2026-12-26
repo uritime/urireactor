@@ -55,6 +55,39 @@ Use a private state directory owned by the caller with permissions `0700`. Keep 
 
 A successful CLI read can report blocked tickets and failed checks. All task effects and rollout evidence remain `UNKNOWN` with `execution_allowed` set to `false`. A native `done` status still needs independent evidence for each acceptance criterion, including an authenticated read of any deployment target. Preserve unknown effects for readback. Never replay a write to discover its result.
 
+## Review agent worktrees
+
+Use `agents.items` to see one check per canonical Git registration. The totals
+in `agents.bindings` and `summary.agent_checks` count registrations. A ticket
+number belongs to its repository and does not identify a Planfile task. A
+registration alone says nothing about a live agent.
+
+The monitor reads existing local autonomy boards as data. It never refreshes
+them, imports code from other projects or queries a lease controller. A
+`MATCH` requires a single registration and recent board entry, matching
+project, branch, worktree and lease paths, plus a supported local layout.
+The receipt omits paths, branch titles, actors, session IDs, process IDs and
+lease credentials. The local head identifies the observed Git registration.
+The board does not attest that head or establish current lease ownership.
+
+| Check | Next observation |
+| --- | --- |
+| `KEEP_OWNER` | The board reports activity or a live lease. Preserve the current writer. |
+| `RECHECK_HANDOFF` | Independently check the remote branch, PR, exact head, scope, processes and current lease. Only the owning controller can confirm or perform a fenced transfer under its policy. |
+| `CHECK_PUBLICATION`, `CHECK_INTEGRATION` | Follow the protected publication or verify the exact merge and settlement before any cleanup. |
+| `REFRESH_BOARD` | A board or ticket entry is absent, invalid, stale or inconsistent over time. Obtain a fresh observation through the trusted owner. |
+| `CHECK_REGISTRATION`, `CHECK_PROJECT`, `CONFIRM_OWNER` | Reconcile conflicting or missing registration details, project state or checkout alias. |
+| `CHECK_POLICY`, `CHECK_LEASE` | Consult the controller about disabled policy, invalid leases or unknown states. |
+
+`agents.changed_projects` reports changes to registrations, bindings, phases,
+states and checks between committed observations. The monitor compares
+samples for the same repository and ticket, including the local head and
+a digest of the matching branch. A repeated observation adds no evidence
+of progress. A regressing time or different readings at the same time cause
+`CONFLICT` until a newer observation arrives. The last timestamp and sample
+digest survive missing and ambiguous registrations within the freshness window. Check
+`changes.missed_slots` separately. No check grants authority to act.
+
 ## Inspect continuity gaps
 
 Read `summary.continuity_gaps` and `continuity.items` in the committed projection. Each item includes one local URG gap with a stable first observation, the affected project and the evidence to seek. These observations stay inside the receipt. The observer never creates issues, emits external alerts or grants a worker permission to act.

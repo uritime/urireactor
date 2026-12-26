@@ -14,7 +14,8 @@ from inspect import signature
 from pathlib import Path
 from urllib.parse import urlencode
 
-from .scope_readback import CHECKOUT, UnsupportedPlanfile, digest
+from .agents import board_binding
+from .scope_readback import CHECKOUT, UnsupportedPlanfile, _unique, digest
 
 _TICKET = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}")
 _PREFIX = "dedupe:scope:"
@@ -124,15 +125,17 @@ def activity(rows, port, until, max_age, get=_get):
         query(row, path, 2)
 
 
-def board(root, checkout, now, max_age):
+def board(root, checkout, now, max_age, links=None):
     """Consume only an existing managed projection, never run scripts from the observed checkout."""
     path = root / ".subactor/cache/autonomy-board.json"
     try:
         if path.resolve() != path or path.stat().st_size > 4 * 1024 * 1024:
             raise ValueError
-        data = json.loads(path.read_bytes())
+        data = json.loads(path.read_bytes(), object_pairs_hook=_unique)
         if (data["schema"] != "new-project.autonomy-board/v1" or data["grantsAuthority"] is not False
                 or data["primaryCheckout"] != str(root)
+                or data.get("worktreesRoot", str(root / ".worktrees")) != str(root / ".worktrees")
+                or data.get("leaseRoot", str(root / ".subactor/leases")) != str(root / ".subactor/leases")
                 or data["project"].lower() != "https://github.com/" + checkout.lower()):
             raise ValueError
         at = datetime.fromisoformat(data["observedAt"].replace("Z", "+00:00"))
@@ -140,17 +143,22 @@ def board(root, checkout, now, max_age):
             raise ValueError
         if now - at.timestamp() > max_age:
             return {"state": "STALE", "observed_at": int(at.timestamp())}
+        if not isinstance(data["tickets"], list):
+            raise TypeError
         tickets = []
         for ticket in data["tickets"]:
             if (not re.fullmatch(r"ticket-[0-9]{3,}", ticket["ticket"])
                     or not re.fullmatch(r"[A-Z_]{1,60}", ticket["state"])
                     or not re.fullmatch(r"[a-z_-]{1,60}", ticket["phase"])):
                 raise ValueError
-            tickets.append({key: ticket[key] for key in ("ticket", "state", "phase")})
-        return {"state": "RECENT", "observed_at": int(at.timestamp()), "tickets": tickets}
+            selected = {key: ticket[key] for key in ("ticket", "state", "phase")}
+            if links is not None:
+                selected.update(board_binding(root, ticket, links, data.get("policy")))
+            tickets.append(selected)
+        return {"state": "RECENT", "observed_at": at.timestamp(), "tickets": tickets}
     except FileNotFoundError:
         return {"state": "NOT_OBSERVED"}
-    except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError):
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError, RecursionError):
         return {"state": "INVALID"}
 
 
@@ -242,20 +250,35 @@ def _head(root):
                           check=True, capture_output=True, timeout=5, text=True).stdout.strip()
 
 
-def registered(root):
+def registered(root, links=None):
     """Local Git facts only. A registration says nothing about a live writer or completed work."""
     data = subprocess.run(["git", "--no-optional-locks", "-C", str(root), "worktree", "list", "--porcelain", "-z"],
                           check=True, capture_output=True, timeout=10).stdout
     result = []
     for record in data.split(b"\0\0"):
         fields = dict(item.split(b" ", 1) for item in record.split(b"\0") if b" " in item)
-        match = re.fullmatch(rb"refs/heads/ticket/([0-9]{3,})-([a-z0-9-]+)", fields.get(b"branch", b""))
+        branch = fields.get(b"branch", b"")
+        match = re.fullmatch(rb"refs/heads/ticket/([0-9]{3,})-([a-z0-9-]+)", branch)
         if not match or not re.fullmatch(rb"[a-f0-9]{40}(?:[a-f0-9]{24})?", fields.get(b"HEAD", b"")):
+            number = re.match(rb"refs/heads/ticket/([0-9]{3,})(?:-|$)", branch)
+            if number and links is not None:
+                links.setdefault("ticket-" + number[1].decode(), []).append(None)
             continue
         ticket = "ticket-" + match[1].decode()
         canonical = root / ".worktrees" / (ticket + "--" + match[2].decode())
         if fields.get(b"worktree") == os.fsencode(canonical):
             result.append({"ticket": ticket, "head": fields[b"HEAD"].decode()})
+            if links is not None:
+                meta = canonical / ".git"
+                flags = {part.split(b" ", 1)[0] for part in record.split(b"\0")}
+                usable = (not flags.intersection({b"prunable", b"locked"})
+                          and re.fullmatch(rb"[a-z0-9]+(?:-[a-z0-9]+)*", match[2])
+                          and not (root / ".worktrees").is_symlink() and not canonical.is_symlink()
+                          and not meta.is_symlink() and meta.is_file())
+                links.setdefault(ticket, []).append((branch.decode(), canonical) if usable else None)
+        elif links is not None:
+            # A second registration outside the supported layout still creates ambiguity.
+            links.setdefault(ticket, []).append(None)
     return sorted(result, key=lambda row: row["ticket"])
 
 
@@ -314,9 +337,10 @@ def read_project(workspace, repo, checkout, tasks, register, max_age):
     if (project_repository(root) or "").lower() != checkout.lower():
         return dict(row, state="OWNER_MISMATCH")
     row["head"] = _head(root)
-    row["registered"] = registered(root)
+    links = {}
+    row["registered"] = registered(root, links)
     row["worker"] = heartbeat(root, time.time(), max_age)
-    row["board"] = board(root, checkout, time.time(), max_age)
+    row["board"] = board(root, checkout, time.time(), max_age, links)
     # Constructing Planfile or an operational Store may initialize or migrate files.
     if is_operational_store_enabled(root):
         return dict(row, state="OPERATIONAL_STORE")
