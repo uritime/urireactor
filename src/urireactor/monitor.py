@@ -109,7 +109,7 @@ def _changes(prior, current, slot, interval):
     old = prior["data"]["result"]
     tasks = {row["id"]: row for row in old["tasks"]}
     projects = {row["repo"]: row for row in old["projects"]}
-    changed = []
+    changed, regressions = [], []
     for task in current["tasks"]:
         before = tasks[task["id"]]
         fields = {k: [before.get(k), task.get(k)] for k in ("binding", "ticket", "status", "revision",
@@ -120,12 +120,17 @@ def _changes(prior, current, slot, interval):
         for key in ("reason", "decision_id", "evidence_digest"):
             if first.get(key) != last.get(key):
                 fields[key] = [first.get(key), last.get(key)]
+        prior_history = first.get("criterion_history", {})
+        for key, entry in last.get("criterion_history", {}).items():
+            signal = entry.get("regression")
+            if signal and signal != prior_history.get(key, {}).get("regression"):
+                regressions.append(signal)
         if fields:
             changed.append({"id": task["id"], "fields": fields})
     return {
         "baseline": False, "previous_receipt": prior["id"],
         "missed_slots": (slot - prior["data"]["plan"]["payload"]["slot"]) // interval - 1,
-        "changed_tasks": changed,
+        "changed_tasks": changed, "regressions": regressions,
         "changed_heads": [r["repo"] for r in current["projects"]
                           if r.get("head") != projects[r["repo"]].get("head")],
         "changed_registrations": [r["repo"] for r in current["projects"]
@@ -175,7 +180,9 @@ def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=cloc
             current = report(inventory, rows)
             previous = prior["data"]["result"] if prior else None
             if catalog is not None:
-                annotate(current, catalog, collector, policy_sha256, now() // SECOND, slot + interval, previous)
+                missed = prior is not None and prior["data"]["plan"]["payload"]["slot"] + interval != slot
+                annotate(current, catalog, collector, policy_sha256, now() // SECOND, slot + interval, previous,
+                         missed=missed)
                 if collector is not None and batch != collector.batch_sha256:
                     raise ValueError("observation batch changed during read")
             finished = now()

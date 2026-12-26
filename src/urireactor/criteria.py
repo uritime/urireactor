@@ -148,7 +148,7 @@ def _evaluate(contract, verified, ids, now, deadline):
         row.update(stage=req.stage, state=states.get(row["id"], "UNKNOWN"))
     missing = [key for key in ids if states.get(key) != "VERIFIED"]
     if "FAILED" in states.values():
-        result.update(reason="RECHECK_REGRESSION")
+        result.update(reason="RECHECK_FAILURE")
     elif verified.effect != "UNKNOWN_EFFECT":
         if not missing:
             result.update(action="NO_NEW_WORK", reason="COMPLETE_EVIDENCE")
@@ -159,7 +159,7 @@ def _evaluate(contract, verified, ids, now, deadline):
     return result
 
 
-def _observe(task, project, catalog, collector, policy, now, deadline):
+def _observe(task, project, catalog, collector, policy, now, deadline, previous=None):
     """Propose no execution. A status, worker, PR check or incoming JSON cannot supply a verifier."""
     ids = catalog.ids[task["id"]]
     if (task["binding"] != "SINGLE" or not _text(task.get("revision")) or not _text(task.get("ticket"))
@@ -179,7 +179,22 @@ def _observe(task, project, catalog, collector, policy, now, deadline):
         contract = collector.resolve(subject)
         if not _qualified(contract, subject, ids, policy):
             return _decision(ids, "UNQUALIFIED")
-        return _evaluate(contract, collector.verified(subject), ids, now, deadline)
+        binding = digest(asdict(contract))
+        if previous is not None and previous.get("contract_sha256") == binding:
+            known = dict(previous.get("evidence_receipts", {}))
+        else:
+            known = {}
+        try:
+            verified = collector.verified(subject)
+            result = _evaluate(contract, verified, ids, now, deadline)
+            if "effect_key" in result:
+                result["readback_sha256"] = digest(asdict(verified))
+        except Exception:  # noqa: BLE001 - a missing observation does not revoke an independently resolved binding.
+            result = _decision(ids, "COLLECTOR_ERROR")
+        result["contract_sha256"] = binding
+        if known:
+            result["evidence_receipts"] = known
+        return result
     except Exception:  # noqa: BLE001 - never emit private verifier details or stop unrelated project reads.
         return _decision(ids, "COLLECTOR_ERROR")
 
@@ -199,16 +214,78 @@ def _record_observation(watermarks, key, issued, observation):
     return None
 
 
-def decide(task, project, catalog, collector, policy, now, deadline, *, previous=None):
+def _compare_criteria(result, previous, now, deadline, missed):
+    """Use only the last committed review for the exact contract, never a caller's event."""
+    contract = result.get("contract_sha256")
+    if not contract:
+        return
+    same = previous.get("contract_sha256") == contract
+    baseline = previous.get("criterion_history", {}) if same else {}
+    if result["reason"] in ("CONFLICTING_READBACK", "CONFLICTING_EFFECT", "CONFLICTING_EVIDENCE"):
+        return
+    history = {}
+    for row in result["criteria"]:
+        key, state = row["id"], row["state"]
+        old = baseline.get(key)
+        if old:
+            # Even a late conflict can invalidate the evidence for one earlier criterion.
+            event = old.get("regression")
+            refs = [old, event["before"], event["after"]] if event else [old]
+            receipts = result.get("evidence_receipts", {})
+            if any(not receipts.get(ref["evidence_digest"]) for ref in refs):
+                old = None
+        if state == "UNKNOWN":
+            if old:
+                history[key] = dict(old, interrupted=True)
+                if old["valid_until"] <= now:
+                    row["prior_evidence"] = "EXPIRED"
+                elif old["valid_until"] < deadline:
+                    row["prior_evidence"] = "SHORT_WINDOW"
+            continue
+
+        current = {name: result[name] for name in ("issued_at", "valid_until", "evidence_digest")}
+        if (old and current["issued_at"] == old["issued_at"]
+                and (missed or old.get("interrupted", False))):
+            current["interrupted"] = True
+        if state == "FAILED" and old:
+            if old["state"] == "VERIFIED" and current["issued_at"] > old["issued_at"]:
+                interrupted = missed or old.get("interrupted", False) or old["valid_until"] <= now
+                incident = digest([contract, key, old["evidence_digest"], current["evidence_digest"]])
+                current["regression"] = {
+                    "id": incident, "contract_sha256": contract, "criterion_id": key,
+                    "before": {k: old[k] for k in ("issued_at", "valid_until", "evidence_digest")},
+                    "after": dict(current), "interrupted": interrupted, "authority": False,
+                    "execution_allowed": False,
+                }
+            elif old["state"] == "FAILED" and "regression" in old:
+                current["regression"] = old["regression"]
+            if "regression" in current:
+                row["regression_id"] = current["regression"]["id"]
+                result["reason"] = "RECHECK_REGRESSION"
+        history[key] = dict(current, state=state)
+    if history:
+        result["criterion_history"] = history
+
+
+def decide(task, project, catalog, collector, policy, now, deadline, *, previous=None, missed=False):
     """Apply the last committed review for this task before identifying the final decision."""
-    result = _observe(task, project, catalog, collector, policy, now, deadline)
+    result = _observe(task, project, catalog, collector, policy, now, deadline, previous)
     previous = previous or {}
     confirmed = set(previous.get("confirmed_effects", ()))
     watermarks = dict(previous.get("effect_watermarks", {}))
     if "effect_key" in result:
         key = result["effect_key"]
         observation = result.pop("observation_id")
-        hold = _record_observation(watermarks, key, result["issued_at"], observation)
+        issued, evidence = result["issued_at"], result["evidence_digest"]
+        hold = _record_observation(watermarks, key, issued, observation)
+        # One evidence digest binds one immutable envelope throughout the current contract.
+        receipts = result.setdefault("evidence_receipts", {})
+        envelope = result["readback_sha256"]
+        if receipts.setdefault(evidence, envelope) != envelope:
+            receipts[evidence] = None
+            if not hold:
+                hold = "CONFLICTING_EVIDENCE"
+                watermarks[key] = {"issued_at": issued, "observation_id": None}
         if result["effect"] == "VERIFIED_EFFECT":
             # Even a late confirmation rules out safely proposing a repeat.
             confirmed.add(key)
@@ -218,6 +295,8 @@ def decide(task, project, catalog, collector, policy, now, deadline, *, previous
             result.update(action="HOLD_FOR_READBACK", reason=hold, effect="UNKNOWN", remaining=[])
             for row in result["criteria"]:
                 row["state"] = "UNKNOWN"
+    _compare_criteria(result, previous, now, deadline, missed)
+    if "effect_key" in result:
         result["decision_id"] = digest([observation, result["effect"], result["action"],
                                         result["reason"], result["remaining"]])
     if watermarks:
@@ -227,7 +306,7 @@ def decide(task, project, catalog, collector, policy, now, deadline, *, previous
     return result
 
 
-def annotate(report, catalog, collector, policy, now, deadline, previous=None):
+def annotate(report, catalog, collector, policy, now, deadline, previous=None, *, missed=False):
     if (report["register_sha256"] != catalog.register
             or {t["id"] for t in report["tasks"]} != catalog.ids.keys()):
         raise ValueError("wrong criteria for this observation")
@@ -236,7 +315,8 @@ def annotate(report, catalog, collector, policy, now, deadline, previous=None):
     states, actions, reasons = Counter(), Counter(), Counter()
     for task in report["tasks"]:
         project = projects[task["id"].rsplit("/", 1)[0]]
-        decision = decide(task, project, catalog, collector, policy, now, deadline, previous=prior.get(task["id"]))
+        decision = decide(task, project, catalog, collector, policy, now, deadline, previous=prior.get(task["id"]),
+                          missed=missed)
         task.update(effect=decision["effect"], action=decision["action"], review=decision)
         actions[decision["action"]] += 1
         reasons[decision["reason"]] += 1

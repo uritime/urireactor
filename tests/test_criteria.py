@@ -165,7 +165,169 @@ class DecisionTests(unittest.TestCase):
         missing = self.check(effect="NO_EFFECT", conclusions=((ONE, "success"),))
         self.assertEqual((missing["action"], missing["remaining"]), ("PROPOSE_RESIDUAL", [TWO]))
         self.assertEqual(self.check(effect="UNKNOWN_EFFECT")["action"], "HOLD_FOR_READBACK")
-        self.assertEqual(self.check(conclusions=((TWO, "failure"),))["reason"], "RECHECK_REGRESSION")
+        self.assertEqual(self.check(conclusions=((TWO, "failure"),))["reason"], "RECHECK_FAILURE")
+
+    def test_only_a_previously_verified_criterion_can_regress(self):
+        first = self.check()
+        original = json.dumps(first, sort_keys=True)
+        failed = ((ONE, "failure"), (TWO, "failure"))
+        initial = self.check(conclusions=failed)
+        self.assertEqual(initial["reason"], "RECHECK_FAILURE")
+        self.assertFalse(any("regression_id" in row for row in initial["criteria"]))
+        changed = self.check(first, conclusions=failed, issued_at=910, evidence_digest="1" * 64)
+        self.assertEqual(json.dumps(first, sort_keys=True), original)
+        self.assertEqual(changed["reason"], "RECHECK_REGRESSION")
+        self.assertEqual(changed["action"], "HOLD_FOR_READBACK")
+        info = changed["criterion_history"][ONE]["regression"]
+        self.assertEqual(info["id"], changed["criteria"][0]["regression_id"])
+        self.assertEqual(info["before"]["evidence_digest"], first["evidence_digest"])
+        self.assertEqual(info["after"]["evidence_digest"], changed["evidence_digest"])
+        self.assertEqual(info["contract_sha256"], changed["contract_sha256"])
+        self.assertFalse(info["interrupted"] or info["authority"] or info["execution_allowed"])
+        self.assertNotIn("regression_id", changed["criteria"][1])
+        self.assertNotIn("regression", changed["criterion_history"][TWO])
+
+    def test_repeated_failure_renewal_and_new_incident(self):
+        verified = self.check()
+        failed = ((ONE, "failure"),)
+        first = self.check(verified, conclusions=failed, issued_at=910, evidence_digest="1" * 64)
+        again = self.check(first, conclusions=failed, issued_at=920, evidence_digest="2" * 64)
+        self.assertEqual(first["decision_id"], again["decision_id"])
+        self.assertEqual(first["criterion_history"][ONE]["regression"],
+                         again["criterion_history"][ONE]["regression"])
+        recovered = self.check(again, issued_at=930, evidence_digest="3" * 64)
+        self.assertNotIn("regression", recovered["criterion_history"][ONE])
+        later = self.check(recovered, conclusions=failed, issued_at=940, evidence_digest="4" * 64)
+        self.assertNotEqual(first["criteria"][0]["regression_id"], later["criteria"][0]["regression_id"])
+
+    def test_same_commit_different_policy_inputs_reset_the_baseline(self):
+        first = self.check()
+        original, second = self.contract.requirements
+        for changes in ({"effect_id": "unrelated"}, {"implementers": ("worker", "other")},
+                        {"allowed_verifiers": ("observer", "second")},
+                        *({"requirements": (replace(original, **change), second)}
+                          for change in ({"profile_digest": "0" * 64}, {"artifact_digest": "1" * 64},
+                                         {"target_binding": "other"}, {"stage": "release"}))):
+            contract = replace(self.contract, **changes)
+            self.source.resolve.return_value = contract
+            with self.subTest(changes=changes):
+                result = self.check(first, contract=contract, conclusions=((ONE, "failure"),),
+                                    issued_at=910, evidence_digest="1" * 64)
+                self.assertNotEqual(result["contract_sha256"], first["contract_sha256"])
+                self.assertEqual(result["reason"], "RECHECK_FAILURE")
+                self.assertNotIn("regression_id", result["criteria"][0])
+                self.source.resolve.return_value = self.contract
+                restored = self.check(result, conclusions=((ONE, "failure"),),
+                                      issued_at=920, evidence_digest="2" * 64)
+                self.assertEqual(restored["reason"], "RECHECK_FAILURE")
+
+    def test_conflicts_and_delayed_results_never_introduce_a_regression(self):
+        first = self.check()
+        for when, evidence, reason in ((899, "0", "STALE_READBACK"), (900, "1", "CONFLICTING_READBACK"),
+                                       (901, "f", "CONFLICTING_EVIDENCE")):
+            with self.subTest(reason=reason):
+                held = self.check(first, issued_at=when, evidence_digest=evidence * 64,
+                                  conclusions=((ONE, "failure"),))
+                self.assertEqual(held["reason"], reason)
+                self.assertEqual(held["criteria"][0]["state"], "UNKNOWN")
+                self.assertNotIn("regression_id", held["criteria"][0])
+                if reason != "STALE_READBACK":
+                    later = self.check(held, issued_at=920, evidence_digest="3" * 64,
+                                       conclusions=((ONE, "failure"),))
+                    self.assertEqual(later["reason"], "RECHECK_FAILURE")
+
+    def test_unknown_does_not_refute_and_cannot_mask_reused_evidence(self):
+        first = self.check()
+        unknown = self.check(first, issued_at=910, evidence_digest="1" * 64, conclusions=((ONE, "unknown"),))
+        self.assertEqual(unknown["criteria"][0]["state"], "UNKNOWN")
+        self.assertTrue(unknown["criterion_history"][ONE]["interrupted"])
+        held = self.check(unknown, issued_at=920, conclusions=((ONE, "failure"),))
+        self.assertEqual(held["reason"], "CONFLICTING_EVIDENCE")
+        later = self.check(unknown, issued_at=920, evidence_digest="2" * 64, conclusions=((ONE, "failure"),))
+        self.assertTrue(later["criterion_history"][ONE]["regression"]["interrupted"])
+
+    def test_expiry_annotation_comes_only_from_the_committed_review(self):
+        first = self.check()
+        self.source.verified.return_value = None
+        for now, expected in ((1800, None), (1801, "SHORT_WINDOW"), (2000, "EXPIRED")):
+            with self.subTest(now=now):
+                result = decide(self.task, self.project, self.catalog, self.source, POLICY, now, now + 200,
+                                previous=first)
+                self.assertEqual(result["criteria"][0].get("prior_evidence"), expected)
+                self.assertEqual(result["criteria"][0]["state"], "UNKNOWN")
+                self.assertNotIn("prior_evidence", result["criteria"][1])
+                self.assertNotIn("regression_id", result["criteria"][0])
+        unbound = self.check(expires_at=999)
+        self.assertNotIn("prior_evidence", unbound["criteria"][0])
+
+    def test_one_digest_cannot_describe_a_second_envelope_after_renewal(self):
+        first = self.check()
+        renewed = self.check(first, issued_at=910, evidence_digest="1" * 64)
+        self.assertEqual(len(first["evidence_receipts"]), 1)
+        self.assertEqual(len(renewed["evidence_receipts"]), 2)
+        for previous, change in ((first, {"issued_at": 910}), (first, {"expires_at": 1900}),
+                                 (renewed, {"issued_at": 920, "conclusions": ((ONE, "failure"),)})):
+            with self.subTest(change=change):
+                held = self.check(previous, **change)
+                self.assertEqual(held["reason"], "CONFLICTING_EVIDENCE")
+                self.assertEqual(held["action"], "HOLD_FOR_READBACK")
+                self.assertIsNone(held["evidence_receipts"]["f" * 64])
+                self.assertNotIn("criterion_history", held)
+                self.assertEqual(held["criteria"][0]["state"], "UNKNOWN")
+                newer = self.check(held, issued_at=940, evidence_digest="2" * 64,
+                                   conclusions=((ONE, "failure"),))
+                self.assertEqual(newer["reason"], "RECHECK_FAILURE")
+
+    def test_late_conflict_removes_only_the_disputed_basis_for_regression(self):
+        both = self.check(conclusions=((ONE, "success"), (TWO, "success")))
+        two = self.check(both, issued_at=950, evidence_digest="2" * 64, conclusions=((TWO, "success"),))
+        stale = self.check(two, issued_at=899, conclusions=((ONE, "failure"),))
+        self.assertEqual(stale["reason"], "STALE_READBACK")
+        self.assertIsNone(stale["evidence_receipts"]["f" * 64])
+        self.assertEqual(set(stale["criterion_history"]), {TWO})
+        fresh = self.check(stale, issued_at=970, evidence_digest="3" * 64,
+                           conclusions=((ONE, "failure"), (TWO, "failure")))
+        self.assertNotIn("regression_id", fresh["criteria"][0])
+        self.assertIn("regression_id", fresh["criteria"][1])
+
+    def test_a_late_conflict_clears_an_existing_incident_reference(self):
+        first = self.check()
+        failed = self.check(first, issued_at=930, evidence_digest="2" * 64, conclusions=((ONE, "failure"),))
+        again = self.check(failed, issued_at=950, evidence_digest="3" * 64, conclusions=((ONE, "failure"),))
+        for marker in ("f", "2", "3"):
+            stale = self.check(again, issued_at=899, evidence_digest=marker * 64)
+            self.assertEqual(stale["reason"], "STALE_READBACK")
+            self.assertNotIn("criterion_history", stale)
+            later = self.check(stale, issued_at=970, evidence_digest="4" * 64, conclusions=((ONE, "failure"),))
+            self.assertEqual(later["reason"], "RECHECK_FAILURE")
+
+    def test_only_a_fresh_verification_can_clear_an_interruption(self):
+        first = self.check()
+        self.source.verified.side_effect = ValueError("private collector detail")
+        lost = self.check(first)
+        self.assertEqual(lost["reason"], "COLLECTOR_ERROR")
+        self.assertNotIn("private", json.dumps(lost))
+        self.source.verified.side_effect = None
+        replay = self.check(lost)
+        self.assertTrue(replay["criterion_history"][ONE]["interrupted"])
+        later = self.check(replay, evidence_digest="1" * 64, issued_at=910, conclusions=((ONE, "failure"),))
+        self.assertTrue(later["criterion_history"][ONE]["regression"]["interrupted"])
+        fresh = self.check(replay, evidence_digest="2" * 64, issued_at=930)
+        later = self.check(fresh, evidence_digest="3" * 64, issued_at=940, conclusions=((ONE, "failure"),))
+        self.assertFalse(later["criterion_history"][ONE]["regression"]["interrupted"])
+
+    def test_unresolved_contract_removes_history_and_retains_effect_fence(self):
+        first = self.check()
+        self.source.resolve.return_value = None
+        unqualified = self.check(first)
+        self.assertEqual(unqualified["reason"], "UNQUALIFIED")
+        self.assertNotIn("criterion_history", unqualified)
+        self.assertNotIn("evidence_receipts", unqualified)
+        self.source.resolve.return_value = self.contract
+        later = self.check(unqualified, evidence_digest="3" * 64, issued_at=940, conclusions=((ONE, "failure"),))
+        self.assertEqual(later["reason"], "RECHECK_FAILURE")
+        conflict = self.check(unqualified, effect="NO_EFFECT", evidence_digest="4" * 64, issued_at=950)
+        self.assertEqual(conflict["reason"], "CONFLICTING_EFFECT")
 
     def test_unqualified_binding_or_event_flags_never_invoke_verifier(self):
         for change in ({"same_proposal": False}, {"same_criteria": False}, {"same_register": False},
