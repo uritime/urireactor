@@ -150,7 +150,21 @@ def counts(rows, key):
     return dict(sorted(Counter(row[key] for row in rows).items()))
 
 
-def checks_needed(project, native):
+def waiting_task(project, tasks):
+    """Bind the latest wait only within its confirmed project and native revision."""
+    worker = project["worker"]
+    ticket = worker.get("waiting_ticket")
+    if (project["state"] != "READ" or project["alias"]
+            or worker["state"] != "WAITING_INPUT" or not ticket):
+        return None
+    matches = [row for row in tasks if row["id"].rsplit("/", 1)[0] == project["repo"]
+               and row.get("ticket") == ticket]
+    if len(matches) != 1 or matches[0]["binding"] != "SINGLE" or not matches[0].get("revision"):
+        return None
+    return matches[0]
+
+
+def checks_needed(project, native, *, waiting):
     """Reasons for human or independent readback, never executor instructions."""
     reasons = []
     if project["alias"]:
@@ -161,7 +175,7 @@ def checks_needed(project, native):
         reasons.append("COMPARE_CRITERIA")
     if not native["same_register"] or not native["same_proposal"]:
         reasons.append("RECONCILE_REVISION")
-    if project["worker"].get("waiting_ticket") == native["ticket"]:
+    if waiting:
         reasons.append("CHECK_WORKER_INPUT")
     reasons.append({"done": "VERIFY_EVIDENCE", "blocked": "CHECK_BLOCKER", "review": "CHECK_REVIEW",
                     "in_progress": "CHECK_PROGRESS"}.get(native["status"], "CHECK_ELIGIBILITY"))
@@ -172,12 +186,17 @@ def report(inventory, projects):
     """Keep local task state and runtime evidence separate, even when every ticket says done."""
     rows = []
     for project in projects:
+        local = []
         for task in inventory.projects[project["repo"]]:
             native = project["bindings"].get(task.id, {"binding": project["state"]})
-            rows.append({"id": task.id, "stage": task.stage, "priority": task.priority,
-                         "dependencies": task.dependencies, "expected_proposal_hash": task.proposal_hash,
-                         "expected_criteria_sha256": digest(task.criteria), "effect": "UNKNOWN",
-                         "action": "HOLD_FOR_READBACK", "checks_needed": checks_needed(project, native), **native})
+            local.append({"id": task.id, "stage": task.stage, "priority": task.priority,
+                          "dependencies": task.dependencies, "expected_proposal_hash": task.proposal_hash,
+                          "expected_criteria_sha256": digest(task.criteria), "effect": "UNKNOWN",
+                          "action": "HOLD_FOR_READBACK", **native})
+        waiting = waiting_task(project, local)
+        for row in local:
+            row["checks_needed"] = checks_needed(project, row, waiting=row is waiting)
+        rows.extend(local)
     linked = [row for row in rows if row["binding"] == "SINGLE"]
     return {
         "schema": "uritime.urireactor/project-readback/v1",

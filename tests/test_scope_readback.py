@@ -43,7 +43,8 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["summary"]["done_criteria_changed"], 1)
         self.assertEqual(result["gates"][0]["evidence"], "UNKNOWN")
         self.assertEqual(task["checks_needed"], ["CONFIRM_OWNER", "COMPARE_CRITERIA", "RECONCILE_REVISION",
-                                                 "CHECK_WORKER_INPUT", "VERIFY_EVIDENCE"])
+                                                 "VERIFY_EVIDENCE"])
+        self.assertEqual(result["projects"][0]["worker"]["state"], "WAITING_INPUT")
 
     def test_aliases_are_explicit_and_unambiguous(self):
         projects = {REPO, "other/repo"}

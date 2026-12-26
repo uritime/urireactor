@@ -151,16 +151,18 @@ def heartbeat(root, now, max_age):
             raise ValueError
         data = json.loads(path.read_bytes())
         saved, cycle = data["saved_at"], data["cycle"]
-        streak = data["state"].get("stagnation_streak", 0)
+        streak = data["state"].get("stagnation_streak")
         waiting = data.get("waiting_ticket")
         if waiting == "-":
             waiting = None
         if (type(saved) not in (int, float) or not math.isfinite(saved) or not 0 < saved <= now
-                or type(cycle) is not int or cycle < 0 or type(streak) is not int or streak < 0
+                or type(cycle) is not int or cycle < 0
+                or ("stagnation_streak" in data["state"] and (type(streak) is not int or streak < 0))
                 or (waiting and not _TICKET.fullmatch(waiting))):
             raise ValueError
         queue = data["queue_status"]
-        if queue not in ("waiting_input", "idle", "active", "running", "blocked", "paused", "failed", "busy"):
+        if queue not in ("waiting_input", "idle", "active", "running", "blocked", "paused", "failed",
+                         "busy", "completed"):
             queue = "unrecognized"
         return {"state": "STALE" if now - saved > max_age else queue.upper(), "queue": queue,
                 "saved_at": saved, "cycle": cycle, "stagnation_streak": streak, "waiting_ticket": waiting or None}
