@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-013",
+  "summary": "Match an event to confirmed executors (re-02)",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-013/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/MATCHING.md",
+    "src/urireactor/matching.py",
+    "tests/test_matching.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "85af5fee4a7e14e9d1fc6cbc9fede2f7ef0cb8fb",
+    "targetBranch": "main",
+    "outcome": "Compare a need with confirmed facts about each executor, return the whole matrix, choose only an unambiguous fit, and turn failures into URG gaps that need a checked regression run.",
+    "nonGoals": [
+      "A registry of real executors, real measurements, model calls or a deployment.",
+      "Changes to src/urireactor/reactor.py (ticket-012), adapters.py or the monitor files (ticket-010)."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "One separate module of pure functions plus a route builder for Reactor.step. Facts come from the caller with version, checker, evidence and expiry; everything missing is an explicit unknown. The reactor core stays unchanged.",
+      "components": [
+        {
+          "name": "matching",
+          "paths": [
+            "src/urireactor/matching.py",
+            "tests/test_matching.py",
+            "docs/MATCHING.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add the module urireactor.matching with match, lesson and matching_route"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -v",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "All tests and the repository governance check pass."
+      }
+    ]
+  }
+}
