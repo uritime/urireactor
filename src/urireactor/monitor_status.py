@@ -47,23 +47,39 @@ def _locked(state):
         yield root
 
 
+@contextmanager
+def _ledger(state):
+    with _locked(state) as root:
+        snapshot = _read(root / "latest.json", _LIMIT)
+        uri = (root / "monitor.sqlite").as_uri() + "?mode=ro&immutable=1"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            db.execute("PRAGMA query_only=ON")
+            db.execute("PRAGMA trusted_schema=OFF")
+            yield db, snapshot
+
+
+def _record(row, stream):
+    _check(row is not None and 0 < row[0] and len(row[1]) <= _LIMIT)
+    item = json.loads(row[1], object_pairs_hook=_unique)
+    _check(item["schema"] == RECORD and item["stream"] == stream
+           and type(item["seq"]) is int and item["seq"] == row[0] and item["id"] == f"{stream}:{row[0]}"
+           and isinstance(item["data"], dict))
+    return item
+
+
 def _receipt(db, stream, seq=None):
     if seq is None:
         row = db.execute("SELECT seq,body FROM outbox ORDER BY seq DESC LIMIT 1").fetchone()
     else:
         row = db.execute("SELECT seq,body FROM outbox WHERE seq=?", (seq,)).fetchone()
-    _check(row is not None and 0 < row[0] and len(row[1]) <= _LIMIT)
-    item = json.loads(row[1], object_pairs_hook=_unique)
-    _check(item["schema"] == RECORD and item["type"] == "reaction.receipt" and item["stream"] == stream
-           and type(item["seq"]) is int and item["seq"] == row[0] and item["id"] == f"{stream}:{row[0]}"
-           and item["data"]["state"] == "done")
+    item = _record(row, stream)
+    _check(item["type"] == "reaction.receipt" and item["data"]["state"] == "done")
     return item
 
 
-def _bind(db, stream, snapshot):
+def _observation(db, stream, receipt):
     match = _STREAM.fullmatch(stream)
     _check(match and db.execute("SELECT uri FROM stream").fetchall() == [(stream,)])
-    receipt = _receipt(db, stream)
     data = receipt["data"]
     row = db.execute("SELECT state,body,digest,expires,plan FROM reactions WHERE id=?",
                      (receipt["event"],)).fetchone()
@@ -81,8 +97,7 @@ def _bind(db, stream, snapshot):
     envelope = {"receipt_seq": receipt["seq"], "receipt_id": receipt["id"], "event_id": event["id"],
                 "slot": slot, "expires_at": event["expires_at"]}
     _check(result.keys().isdisjoint(envelope))
-    pin = digest({**result, **envelope})
-    _check(digest(snapshot) == pin and micros(result["observed_at"]) <= micros(receipt["at"]))
+    _check(micros(result["observed_at"]) <= micros(receipt["at"]))
     changes = result["changes"]
     if changes["baseline"] is True:
         _check(set(changes) == {"baseline"})
@@ -93,28 +108,37 @@ def _bind(db, stream, snapshot):
         _check(changes["baseline"] is False and type(missed) is int and missed >= 0)
         prefix, _, suffix = previous.rpartition(":")
         _check(prefix == stream and 0 < int(suffix) < receipt["seq"])
-        prior = _receipt(db, stream, int(suffix))
-        earlier = slot - interval * (missed + 1)
+        _check(previous == f"{stream}:{int(suffix)}")
+    return {**result, **envelope}, interval, missed, micros(receipt["at"])
+
+
+def _bind(db, stream, snapshot):
+    stored, interval, missed, committed = _observation(db, stream, _receipt(db, stream))
+    pin = digest(stored)
+    _check(digest(snapshot) == pin)
+    if missed is not None:
+        previous = stored["changes"]["previous_receipt"]
+        prior = _receipt(db, stream, int(previous.rpartition(":")[2]))
+        earlier = stored["slot"] - interval * (missed + 1)
         _check(prior["id"] == previous and prior["event"] == f"{stream}:{earlier}"
                and earlier >= 0 and prior["data"]["plan"]["payload"]["slot"] == earlier)
-    return pin, interval, missed, micros(receipt["at"])
+    return pin, interval, missed, committed
+
+
+def _activity_failures(snapshot):
+    counts = Counter(p["activity"]["state"] for p in snapshot["projects"] if "activity" in p)
+    _check(digest(dict(counts)) == digest(snapshot["summary"]["activity_states"]))
+    return sum(p.get("activity", {}).get("state") not in {"OBSERVED", "EMPTY"}
+               for p in snapshot["projects"] if counts and p["state"] == "READ")
 
 
 def inspect_monitor(state, *, stream, now=clock):
     """Report one point-in-time comparison. The clock returns UTC microseconds."""
     absent = {"authority": False, "execution_allowed": False}
     try:
-        with _locked(state) as root:
-            snapshot = _read(root / "latest.json", _LIMIT)
-            uri = (root / "monitor.sqlite").as_uri() + "?mode=ro&immutable=1"
-            with closing(sqlite3.connect(uri, uri=True)) as db:
-                db.execute("PRAGMA query_only=ON")
-                db.execute("PRAGMA trusted_schema=OFF")
-                pin, interval, missed, committed = _bind(db, stream, snapshot)
-            counts = Counter(p["activity"]["state"] for p in snapshot["projects"] if "activity" in p)
-            _check(digest(dict(counts)) == digest(snapshot["summary"]["activity_states"]))
-            incomplete = sum(p.get("activity", {}).get("state") not in {"OBSERVED", "EMPTY"}
-                             for p in snapshot["projects"] if counts and p["state"] == "READ")
+        with _ledger(state) as (db, snapshot):
+            pin, interval, missed, committed = _bind(db, stream, snapshot)
+            incomplete = _activity_failures(snapshot)
             at = now()
             checked = readiness(snapshot, expected_sha256=pin, now=at)
             local = checked["local"]
