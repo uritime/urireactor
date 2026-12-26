@@ -51,6 +51,27 @@ Use a private state directory owned by the caller with permissions `0700`. Keep 
 
 A successful CLI read can report blocked tickets and failed checks. All task effects and rollout evidence remain `UNKNOWN` with `execution_allowed` set to `false`. A native `done` status still needs independent evidence for each acceptance criterion, including an authenticated read of any deployment target. Preserve unknown effects for readback. Never replay a write to discover its result.
 
+## Inspect continuity gaps
+
+Read `summary.continuity_gaps` and `continuity.items` in the committed projection. Each item includes one local URG gap with a stable first observation, the affected project and the evidence to seek. These observations stay inside the receipt. The observer never creates issues, emits external alerts or grants a worker permission to act.
+
+| Kind | Observation |
+| --- | --- |
+| `worker-input` | A fresh worker reports a wait for input. A reported ticket number alone cannot identify the task. |
+| `worker-state` | A worker reports failure or a block, or the heartbeat is stale, invalid or unrecognized. |
+| `worker-lost` | A previously visible signal is missing on a successful project read. The monitor remembers the project through an outage. |
+| `task-binding` | A task lacks a unique native record and revision. |
+| `task-blocked` | A uniquely identified native task reports a blocker. |
+| `project-read`, `activity-read` | A project or requested activity source cannot be read. An unreadable project produces a single project gap. |
+
+An unobserved optional worker, an idle worker and an empty activity query cause no alert on their own. `NO_TASKS` projects are excluded. When a project name cannot form a URG scope, the record belongs to the monitor. Its target digest and the item retain the project identity.
+
+Inspect `observations` for repeated sightings of the same condition and `consecutive` for uninterrupted slots. A missed slot resets the latter. The gap stays immutable for the episode. A changed condition or task revision starts a new record. Disappearance adds the old ID to `no_longer_observed` for one read and never establishes resolution.
+
+Only a non-aliased project with one matching native ticket, canonical task and revision can link an input wait to a task. On adjacent observations of that same wait, `wait_delta.sample` distinguishes an unchanged sample, a newer sample, a discontinuity or incomplete counters. Only `NEWER` includes the differences in worker cycles and stagnation count. Even advancing counters and a new Git head cannot establish task progress.
+
+Use `dependents` to see all downstream tasks in the pinned register. The list includes paths through completed work and counts each task once. `unfinished_dependents` excludes uniquely bound native tasks marked done. These are structural relationships. Check the actual blockers and evidence before deciding what can proceed.
+
 ## Inspect the acceptance criteria
 
 Add `--criteria-sha256 "$CRITERIA_SHA256"` with a separate trusted pin for `walidacja/r64/contract/criterion-inventory.json`. Use a new private state directory for this profile. The observer checks the register digest, complete ordered criteria per task, exact UTF-8 text and hashes. The inventory can contain only unqualified proposals with no profile or authority. A missing, extra or altered criterion stops the read.
