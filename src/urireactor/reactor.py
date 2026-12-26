@@ -287,8 +287,9 @@ class Reactor:
         """
         self.recover()
         with closing(self._open()) as db:
-            row = db.execute("SELECT * FROM reactions WHERE state = 'waiting' AND (due <= ?1 OR expires <= ?1) "
-                             "ORDER BY due, id LIMIT 1", (self._clock(),)).fetchone()
+            now = self._clock()
+            row = db.execute("SELECT * FROM reactions WHERE state = 'waiting' AND (due <= ? OR expires <= ?) "
+                             "ORDER BY due, id LIMIT 1", (now, now)).fetchone()
         if row is None:
             return None
         event, plan, name, gap = json.loads(row["body"]), None, None, None
