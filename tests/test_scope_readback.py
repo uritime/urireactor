@@ -5,12 +5,15 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from urireactor.scope_readback import (
     GATES,
     Inventory,
     Task,
+    UnsupportedPlanfile,
     checkout_map,
     load_inventory,
     report,
@@ -51,7 +54,12 @@ class ReportTests(unittest.TestCase):
                 checkout_map(projects, [value])
 
 
-@unittest.skipUnless(importlib.util.find_spec("planfile"), "requires Planfile SDK")
+native_proposals = unittest.skipUnless(
+    importlib.util.find_spec("planfile") and importlib.util.find_spec("planfile.proposals"),
+    "requires Planfile with proposal validation",
+)
+
+
 class InventoryTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -83,6 +91,28 @@ class InventoryTests(unittest.TestCase):
     def load(self):
         return load_inventory(self.root, self.pin)
 
+    def test_no_sdk_cannot_bypass_native_proposal_validation(self):
+        with patch.dict(sys.modules, {"planfile.proposals": None}), self.assertRaises(UnsupportedPlanfile):
+            self.load()
+
+    def test_binding_of_validated_model_still_requires_exact_provenance(self):
+        proposal = SimpleNamespace(proposal_id=KEY, dedupe_key="scope:" + KEY, proposal_hash=TASK.proposal_hash,
+                                   source=SimpleNamespace(**self.proposal["source"]),
+                                   acceptance_criteria=("Test me", "Extra"))
+        with patch("urireactor.scope_readback._validated_bundle", return_value=[proposal]) as validate:
+            inventory = self.load()
+            validate.assert_called_once_with([self.proposal])
+            self.assertEqual(inventory.projects["org/docs"], ())
+            self.assertEqual(inventory.projects[REPO][0].criteria, proposal.acceptance_criteria)
+            proposal.source.artifact_digest = "0" * 64
+            with self.assertRaisesRegex(ValueError, "unbound"):
+                self.load()
+            proposal.source.artifact_digest = self.pin
+            proposal.acceptance_criteria = ("Test me",)
+            with self.assertRaisesRegex(ValueError, "criteria differ"):
+                self.load()
+
+    @native_proposals
     def test_native_model_and_zero_task_owners(self):
         inventory = self.load()
         self.assertEqual(inventory.projects["org/docs"], ())
@@ -119,6 +149,7 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.load()
 
+    @native_proposals
     def test_mismatched_malformed_and_duplicate_proposals(self):
         for k, v in (("proposal_id", "other/repo/change"), ("dedupe_key", "forged"),
                      ("source", {**self.proposal["source"], "artifact_digest": "0" * 64}),

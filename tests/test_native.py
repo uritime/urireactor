@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -17,8 +18,9 @@ from urireactor.native import (
     observe,
     read_project,
     registered,
+    store_api,
 )
-from urireactor.scope_readback import Inventory, Task
+from urireactor.scope_readback import Inventory, Task, UnsupportedPlanfile
 
 REPO = "example/app"
 KEY = REPO + "/change"
@@ -216,48 +218,61 @@ class SignalsTests(unittest.TestCase):
         path.write_text(json.dumps(dict(data, grantsAuthority=True)))
         self.assertEqual(board(self.root, REPO, 42, 5)["state"], "INVALID")
 
-    @unittest.skipUnless(importlib.util.find_spec("planfile"), "requires Planfile SDK")
+    def test_incomplete_sdk_is_rejected_without_opening_a_store(self):
+        constructor = Mock(side_effect=AssertionError)
+        paths = SimpleNamespace(is_operational_store_enabled=Mock(), project_repository=Mock())
+        with patch.dict(sys.modules, {"planfile.project_paths": paths,
+                                      "planfile.core.store": SimpleNamespace(Store=constructor)}), \
+                self.assertRaises(UnsupportedPlanfile):
+            store_api()
+        constructor.assert_not_called()
+        with patch.dict(sys.modules, {"planfile.project_paths": None}), self.assertRaises(UnsupportedPlanfile):
+            store_api()
+
     def test_no_project_initialization_or_operational_migration(self):
         self.assertEqual(read_project(self.root, REPO, REPO, [TASK], PIN, 60)["state"], "NO_LOCAL_GIT")
         self.assertFalse((self.root / REPO).exists())
         root = self.root / REPO
         (root / ".git").mkdir(parents=True)
         (root / ".planfile/sprints").mkdir(parents=True)
-        with patch("planfile.project_paths.project_repository", return_value="example/other"):
-            self.assertEqual(read_project(self.root, REPO, REPO, [TASK], PIN, 60)["state"], "OWNER_MISMATCH")
-        with patch("planfile.project_paths.project_repository", return_value=REPO), \
+        constructor = Mock(side_effect=AssertionError)
+        identity = Mock(return_value="example/other")
+        operational = Mock(return_value=True)
+        with patch("urireactor.native.store_api", return_value=(constructor, operational, identity)), \
                 patch("urireactor.native._head", return_value="a" * 40), \
-                patch("urireactor.native.registered", return_value=[]), \
-                patch.dict(os.environ, PLANFILE_OPERATIONAL_STORE="true"), \
-                patch("planfile.core.store.Store", side_effect=AssertionError):
+                patch("urireactor.native.registered", return_value=[]):
+            self.assertEqual(read_project(self.root, REPO, REPO, [TASK], PIN, 60)["state"], "OWNER_MISMATCH")
+            identity.return_value = REPO
             self.assertEqual(read_project(self.root, REPO, REPO, [TASK], PIN, 60)["state"], "OPERATIONAL_STORE")
+        operational.assert_called_once_with(root)
+        constructor.assert_not_called()
 
-    @unittest.skipUnless(importlib.util.find_spec("planfile"), "requires Planfile SDK")
     def test_workspace_owner_alias_preserves_git_binding_and_real_path(self):
         root = self.root / "physical/app"
         (root / ".git").mkdir(parents=True)
         (root / ".planfile/sprints").mkdir(parents=True)
         (self.root / "example").symlink_to(root.parent)
-        with patch("planfile.project_paths.project_repository", return_value="physical/app") as repo:
+        repo = Mock(return_value="physical/app")
+        with patch("urireactor.native.store_api", return_value=(None, None, repo)):
             row = read_project(self.root, REPO, REPO, [TASK], PIN, 60)
         repo.assert_called_once_with(root)
         self.assertEqual(row["state"], "OWNER_MISMATCH")
         self.assertEqual(row["physical"], "physical/app")
         self.assertTrue(row["alias"])
 
-    @unittest.skipUnless(importlib.util.find_spec("planfile"), "requires Planfile SDK")
     def test_redirected_native_store_refused_before_read(self):
         root = self.root / REPO
         (root / ".git").mkdir(parents=True)
         sprints = root / ".planfile/sprints"
         sprints.mkdir(parents=True)
         (sprints / "current.yaml").symlink_to(self.root / "other-owner.yaml")
-        with patch("planfile.core.store.Store", side_effect=AssertionError):
+        with patch("urireactor.native.store_api", side_effect=AssertionError):
             self.assertEqual(read_project(self.root, REPO, REPO, [TASK], PIN, 60)["state"], "UNSAFE_STORE")
 
-    @unittest.skipUnless(importlib.util.find_spec("planfile"), "requires Planfile SDK")
+    @unittest.skipUnless(importlib.util.find_spec("planfile") and importlib.util.find_spec("planfile.project_paths"),
+                         "requires Planfile with project routing")
     def test_native_archived_ticket_without_writes(self):
-        from planfile.core.store import Store
+        Store, operational, _ = store_api()
 
         root = self.root / REPO
         sprints = root / ".planfile/sprints"
@@ -268,6 +283,8 @@ class SignalsTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
 
         before = tree()
+        with patch.dict(os.environ, PLANFILE_OPERATIONAL_STORE="true"):
+            self.assertTrue(operational(root))
         with patch.dict(os.environ, PLANFILE_MIRROR_WRITE="0"):
             result = bindings(Store(root, operational=False), [TASK], PIN)[KEY]
         self.assertEqual(tree(), before)

@@ -12,7 +12,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from urireactor import ReactorError
 from urireactor.monitor import SECOND, _exclusive, cycle, main
-from urireactor.scope_readback import Inventory, Task
+from urireactor.scope_readback import Inventory, Task, UnsupportedPlanfile
 
 REPO = "example/app"
 TASK = Task(REPO + "/change", "first", "P1", (), "b" * 64, ("Test me",))
@@ -66,6 +66,17 @@ class MonitorTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
         with self.assertRaises(ValueError):
             self.check(interval=0)
+
+    def test_legacy_planfile_refuses_to_open_monitor_or_claim_success(self):
+        args = ["--workspace", str(self.root), "--inventory", str(self.root),
+                "--state-dir", str(self.state), "--register-sha256", "0" * 64]
+        stdout = io.StringIO()
+        with patch("urireactor.monitor.load_inventory", return_value=self.inventory), \
+                patch("urireactor.monitor.store_api", side_effect=UnsupportedPlanfile), \
+                redirect_stdout(stdout), patch.dict("os.environ"):
+            self.assertEqual(main(args), 1)
+        self.assertEqual(json.loads(stdout.getvalue())["error"], "UnsupportedPlanfile")
+        self.assertFalse(self.state.exists())
 
     @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
     def test_replay_recovers_lost_and_damaged_projection_without_new_reads(self):

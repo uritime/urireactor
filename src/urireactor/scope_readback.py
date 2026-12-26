@@ -75,9 +75,19 @@ def checkout_map(projects, pairs):
     return result
 
 
-def load_inventory(directory, expected_sha256):
-    from planfile.proposals import validate_bundle
+class UnsupportedPlanfile(RuntimeError):
+    """The optional SDK lacks an API required for a safe read."""
 
+
+def _validated_bundle(bundle):
+    try:
+        from planfile.proposals import validate_bundle
+    except ImportError as exc:
+        raise UnsupportedPlanfile("Planfile proposal validation is unavailable") from exc
+    return validate_bundle(bundle)
+
+
+def load_inventory(directory, expected_sha256):
     root = Path(directory).resolve(strict=True)
     raw = _bytes(root, "task-register.json")
     sha = hashlib.sha256(raw).hexdigest()
@@ -112,7 +122,7 @@ def load_inventory(directory, expected_sha256):
         rows = []
         if entry["task_count"]:
             bundle = _load(root, f"github.com/{repo}/docs/planfile/proposals.json")
-            for proposal in validate_bundle(bundle):
+            for proposal in _validated_bundle(bundle):
                 key = proposal.proposal_id
                 task = tasks.get(key)
                 if (not task or key in found or task["repo"] != repo or not key.startswith(repo + "/")

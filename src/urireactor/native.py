@@ -10,10 +10,11 @@ import subprocess
 import time
 from datetime import datetime, timezone
 from http.client import HTTPConnection, HTTPException
+from inspect import signature
 from pathlib import Path
 from urllib.parse import urlencode
 
-from .scope_readback import CHECKOUT, digest
+from .scope_readback import CHECKOUT, UnsupportedPlanfile, digest
 
 _TICKET = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}")
 _PREFIX = "dedupe:scope:"
@@ -258,10 +259,25 @@ def _redirected(root):
     return False
 
 
-def read_project(workspace, repo, checkout, tasks, register, max_age):
-    from planfile.core.store import Store
-    from planfile.project_paths import is_operational_store_enabled, project_repository
+def store_api():
+    """Require the read-only interface before constructing any Store, including on legacy SDKs."""
+    try:
+        from planfile.core.store import Store
+        from planfile.project_paths import (
+            is_operational_store_enabled,
+            project_repository,
+        )
+    except ImportError as exc:
+        raise UnsupportedPlanfile("Project routing is unavailable") from exc
+    methods = ("get_ticket", "sprint_signature", "ticket_records", "ticket_index_enabled")
+    if (not all(callable(getattr(Store, name, None)) for name in methods)
+            or "operational" not in signature(Store).parameters
+            or "repair_index" not in signature(Store.get_ticket).parameters):
+        raise UnsupportedPlanfile("Read-only store capabilities are unavailable")
+    return Store, is_operational_store_enabled, project_repository
 
+
+def read_project(workspace, repo, checkout, tasks, register, max_age):
     row = {"repo": repo, "checkout": checkout, "alias": checkout.lower() != repo, "bindings": {},
            "worker": {"state": "NOT_OBSERVED"}, "state": "NO_TASKS"}
     if not tasks:
@@ -281,6 +297,7 @@ def read_project(workspace, repo, checkout, tasks, register, max_age):
         return dict(row, state="NO_STORE")
     if _redirected(root):
         return dict(row, state="UNSAFE_STORE")
+    Store, is_operational_store_enabled, project_repository = store_api()
     if (project_repository(root) or "").lower() != checkout.lower():
         return dict(row, state="OWNER_MISMATCH")
     row["head"] = _head(root)

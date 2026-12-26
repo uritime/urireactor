@@ -35,6 +35,8 @@ Optionally pass `--urtlog-port PORT` for a trusted loopback URTLog REST service.
 
 URTLog selects overlapping time ranges. The monitor excludes events whose occurrence time falls outside the window, records their count in `outside_cutoff` and retains valid observations on the same page. A completed stage may still carry an unknown or started status.
 
+Planfile must provide proposal validation, project routing, sprint signatures and non-operational reads with index repair disabled. Older clients such as 0.1.123 cannot supply these capabilities. The command reports `UnsupportedPlanfile` before opening the ledger. Install the tested SDK through the project's environment manager. Incompatible environments can run the contract and refusal tests but cannot verify the native integrations.
+
 ## Read the result and recover
 
 Use a private state directory owned by the caller with permissions `0700`. Keep the entire directory together. It contains project identities, revisions and operational evidence. Exclude it from publication.

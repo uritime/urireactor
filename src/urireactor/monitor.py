@@ -13,7 +13,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from . import Limits, Reactor, bus_harness, instant
-from .native import activity, observe
+from .native import activity, observe, store_api
 from .reactor import EVENT
 from .scope_readback import checkout_map, digest, load_inventory, report
 
@@ -202,6 +202,7 @@ def main(argv=None):
         try:
             inventory = load_inventory(args.inventory, args.register_sha256)
             checkouts = checkout_map(inventory.projects, args.checkout)
+            store_api()
             output, accepted = cycle(args.state_dir, inventory, args.workspace, checkouts,
                                      interval=args.interval, max_age=args.max_age, urtlog_port=args.urtlog_port)
             expired = clock() >= (output["slot"] + args.interval) * SECOND
