@@ -1,0 +1,81 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-039",
+  "summary": "Resolve criterion inventory path from persistent-priorities.json",
+  "workstream": "application",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P0",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-039/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/urireactor/criteria.py",
+    "tests/test_criteria.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c626382c319d1a91ed31ed5d1f88d17aaec20ee3",
+    "targetBranch": "main",
+    "outcome": "load_catalog resolves criterion_inventory dynamically from persistent-priorities.json (supporting r6.8.1 and r6.9) with strict path/symlink validation and retains the r6.4 fallback when absent.",
+    "nonGoals": [
+      "Relaxing expected_sha256 pin verification or symlink checks",
+      "Modifying Scope Atlas input archives or granting execution authority"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add resolve_catalog_path() in src/urireactor/criteria.py reading persistent-priorities.json via existing _bytes() and strict regex validation, with fallback to CATALOG (r6.4) and optional catalog_path keyword override on load_catalog().",
+      "components": [
+        {
+          "name": "criteria",
+          "paths": [
+            "src/urireactor/criteria.py",
+            "tests/test_criteria.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert this commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -p test_criteria.py"
+        ],
+        "evidence": "All criteria unit tests pass including dynamic resolution from persistent-priorities.json, invalid path/symlink rejection, explicit override, and r6.4 fallback."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest discover -s tests"
+        ],
+        "evidence": "Full unittest suite passes and load_catalog loads real r6.8.1 (462 criteria) and r6.9 (491 criteria) catalogs read-only."
+      }
+    ]
+  }
+}

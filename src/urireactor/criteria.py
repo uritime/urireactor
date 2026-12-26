@@ -12,6 +12,8 @@ from pathlib import Path
 from .scope_readback import _bytes, _unique, digest
 
 CATALOG = "walidacja/r64/contract/criterion-inventory.json"
+CATALOG_DECLARATION = "persistent-priorities.json"
+CATALOG_PATH = re.compile(r"walidacja/r[0-9a-z.-]+(?:/[a-z0-9-]+)*\.json")
 HASH = re.compile(r"[a-f0-9]{64}")
 REVISION = re.compile(r"[a-f0-9]{40}(?:[a-f0-9]{24})?")
 FIELDS = {"task_id", "criterion_id", "criterion_text", "criterion_sha256", "authority", "state", "profile_binding"}
@@ -24,9 +26,34 @@ class Catalog:
     ids: dict[str, tuple[str, ...]]
 
 
-def load_catalog(root, inventory, expected_sha256):
+def _validate_catalog_path(value):
+    if (not isinstance(value, str) or not CATALOG_PATH.fullmatch(value)
+            or ".." in Path(value).parts):
+        raise ValueError("invalid criterion inventory path")
+    return value
+
+
+def resolve_catalog_path(root, *, catalog_path=None):
+    """Resolve the active criterion inventory path from persistent-priorities.json, falling back to r6.4."""
+    root_path = Path(root).resolve(strict=True)
+    if catalog_path is not None:
+        return _validate_catalog_path(catalog_path)
+    declaration = root_path / CATALOG_DECLARATION
+    if declaration.exists() or declaration.is_symlink():
+        document = json.loads(_bytes(root_path, CATALOG_DECLARATION), object_pairs_hook=_unique)
+        if not isinstance(document, dict):
+            raise ValueError("invalid persistent-priorities declaration")
+        declared = document.get("criterion_inventory")
+        if declared is not None:
+            return _validate_catalog_path(declared)
+    return CATALOG
+
+
+def load_catalog(root, inventory, expected_sha256, *, catalog_path=None):
     """Match every candidate, in task order, against the register and the native proposal model."""
-    raw = _bytes(Path(root).resolve(strict=True), CATALOG)
+    root_path = Path(root).resolve(strict=True)
+    selected = resolve_catalog_path(root_path, catalog_path=catalog_path)
+    raw = _bytes(root_path, selected)
     document = json.loads(raw, object_pairs_hook=_unique)
     if (hashlib.sha256(raw).hexdigest() != expected_sha256
             or document["schema"] != "scope.criterion-inventory/v1-proposal"
