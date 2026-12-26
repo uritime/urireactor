@@ -140,7 +140,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(result["central"]["planfile/ready"]["state"], "MISSING")
         self.assertIsNone(result["signal"])
         for bad in (dict(ready, status="PENDING_CONFIRMED"), dict(ready, status="success"),
-                    dict(ready, evidence_sha256=""), dict(ready, token="private")):
+                    dict(ready, evidence_sha256=""), dict(ready, note="private")):
             result = self.read(central=[bad])
             self.assertEqual(result["central"]["coding-agent/ready"]["state"], "INVALID")
             self.assertNotIn("private", json.dumps(result))
