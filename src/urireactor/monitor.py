@@ -13,6 +13,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from . import Limits, Reactor, bus_harness, instant
+from .criteria import HASH, annotate, load_catalog
 from .native import activity, observe, store_api
 from .reactor import EVENT
 from .scope_readback import checkout_map, digest, load_inventory, report
@@ -21,7 +22,7 @@ URI = "proc://urireactor/portfolio/read"
 SCOPE = "scope://github.com/uritime/urireactor"
 SECOND = 1_000_000
 SOURCE = {name: hashlib.sha256(Path(__file__).with_name(name + ".py").read_bytes()).hexdigest()
-          for name in ("monitor", "native", "scope_readback", "reactor", "adapters")}
+          for name in ("monitor", "criteria", "native", "scope_readback", "reactor", "adapters")}
 
 
 def clock():
@@ -61,12 +62,16 @@ def _atomic(path, value):
             Path(handle.name).unlink(missing_ok=True)
 
 
-def _event(scope_hash, slot, interval):
+def _event(scope_hash, slot, interval, batch=None):
+    data = {"inventory": scope_hash, "slot": slot}
+    if batch is not None:
+        # A different batch in a completed slot conflicts with the original event.
+        data["batch_sha256"] = batch
     return {"schema": EVENT, "id": f"urn:urireactor:monitor:{scope_hash}:{slot}",
             "source": "urn:urireactor:local:monitor", "type": "monitor.read",
             "scope": SCOPE, "subject": f"urn:urireactor:inventory:{scope_hash}",
             "at": instant(slot * SECOND), "expires_at": instant((slot + interval) * SECOND),
-            "data": {"inventory": scope_hash, "slot": slot}}
+            "data": data}
 
 
 def _run_read(reactor, state, event, collect):
@@ -119,8 +124,13 @@ def _changes(prior, current, slot, interval):
     for task in current["tasks"]:
         before = tasks[task["id"]]
         fields = {k: [before.get(k), task.get(k)] for k in ("binding", "ticket", "status", "revision",
-                                                           "criteria_sha256", "same_proposal")
+                                                           "criteria_sha256", "same_proposal", "same_register",
+                                                           "effect", "action")
                   if before.get(k) != task.get(k)}
+        first, last = before.get("review", {}), task.get("review", {})
+        for key in ("reason", "decision_id", "evidence_digest"):
+            if first.get(key) != last.get(key):
+                fields[key] = [first.get(key), last.get(key)]
         if fields:
             changed.append({"id": task["id"], "fields": fields})
     return {
@@ -136,17 +146,29 @@ def _changes(prior, current, slot, interval):
     }
 
 
-def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=clock, reader=observe, urtlog_port=None):
+def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=clock, reader=observe, urtlog_port=None,
+          catalog=None, collector=None, policy_sha256=None):
     """One read per input set and UTC slot, including across restart or a lost projection."""
     if interval < 60 or max_age < 1:
         raise ValueError("invalid monitoring period or heartbeat age")
+    if catalog is not None and catalog.register != inventory.register:
+        raise ValueError("wrong criterion register")
+    if (collector is None) != (policy_sha256 is None):
+        raise ValueError("pin the collector policy")
+    batch = None
+    if collector is not None:
+        batch = getattr(collector, "batch_sha256", None)
+        if (catalog is None or not isinstance(policy_sha256, str) or not HASH.fullmatch(policy_sha256)
+                or not isinstance(batch, str) or not HASH.fullmatch(batch)):
+            raise ValueError("missing criterion catalog, policy or observation batch")
     workspace = Path(workspace).resolve(strict=True)
     profile = digest([SOURCE, version("planfile"), version("uribus"), version("uritime-urtlog")])
-    scope_hash = digest([profile, inventory.fingerprint(), str(workspace), checkouts, interval, max_age, urtlog_port])
+    scope_hash = digest([profile, inventory.fingerprint(), str(workspace), checkouts, interval, max_age,
+                         urtlog_port, catalog.sha256 if catalog else None, policy_sha256])
     with _exclusive(state):
         start = now()
         slot = (start // SECOND // interval) * interval
-        event = _event(scope_hash, slot, interval)
+        event = _event(scope_hash, slot, interval, batch)
         reactor = Reactor(state / "monitor.sqlite", "urn:urireactor:monitor:" + scope_hash, now,
                           Limits(lease=interval, window=interval, starts=3, attempts=2))
         latest = state / "latest.json"
@@ -162,6 +184,11 @@ def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=cloc
             if urtlog_port is not None:
                 activity(rows, urtlog_port, start // SECOND, max_age)
             current = report(inventory, rows)
+            if catalog is not None:
+                previous = prior["data"]["result"] if prior else None
+                annotate(current, catalog, collector, policy_sha256, now() // SECOND, slot + interval, previous)
+                if collector is not None and batch != collector.batch_sha256:
+                    raise ValueError("observation batch changed during read")
             return dict(current, profile_sha256=profile, max_age=max_age,
                         started_at=instant(start), observed_at=instant(now()),
                         changes=_changes(prior, current, slot, interval))
@@ -174,6 +201,8 @@ def cycle(state, inventory, workspace, checkouts, *, interval, max_age, now=cloc
         receipt = _last_receipt(reactor, latest)
         if receipt is None or receipt["event"] != event["id"]:
             raise RuntimeError("no matching committed monitor receipt")
+        if collector is not None and (batch != collector.batch_sha256 or now() >= (slot + interval) * SECOND):
+            raise RuntimeError("stale evidence snapshot")
         output = dict(receipt["data"]["result"], receipt_seq=receipt["seq"], receipt_id=receipt["id"],
                       event_id=event["id"], slot=slot, expires_at=event["expires_at"])
         _atomic(latest, output)
@@ -184,6 +213,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", required=True, type=Path)
     parser.add_argument("--register-sha256", required=True)
+    parser.add_argument("--criteria-sha256", help="pin and read the complete proposal criterion inventory")
     parser.add_argument("--workspace", required=True, type=Path)
     parser.add_argument("--state-dir", required=True, type=Path)
     parser.add_argument("--checkout", action="append", default=[], metavar="ORG/PROJECT=LOCAL/NAME")
@@ -201,10 +231,13 @@ def main(argv=None):
     for index in range(args.cycles):
         try:
             inventory = load_inventory(args.inventory, args.register_sha256)
+            catalog = (load_catalog(args.inventory, inventory, args.criteria_sha256)
+                       if args.criteria_sha256 is not None else None)
             checkouts = checkout_map(inventory.projects, args.checkout)
             store_api()
             output, accepted = cycle(args.state_dir, inventory, args.workspace, checkouts,
-                                     interval=args.interval, max_age=args.max_age, urtlog_port=args.urtlog_port)
+                                     interval=args.interval, max_age=args.max_age, urtlog_port=args.urtlog_port,
+                                     catalog=catalog)
             expired = clock() >= (output["slot"] + args.interval) * SECOND
             print(json.dumps({"accept": accepted, "receipt": output["receipt_id"], "expired": expired,
                               "observed_at": output["observed_at"], "summary": output["summary"],
