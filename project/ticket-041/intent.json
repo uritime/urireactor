@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-041",
+  "summary": "Update monitor.md tested SDK versions to match CI pins (#40)",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-041/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/monitor.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "bdd878df5739f30343a89d2a22c6025abc65e103",
+    "targetBranch": "main",
+    "outcome": "docs/monitor.md lists the exact optional SDK versions verified together in CI after PR #40: planfile==0.1.130, uribus==0.3.0, procache==0.2.0, and uritime-urtlog==0.4.3.",
+    "nonGoals": [
+      "Modifying historical dated entries in docs/SPEC.md",
+      "Changing runtime code, CI workflows, or worker environments"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update the single tested-versions sentence in docs/monitor.md to align documentation with .github/workflows/tests.yml after PR #40.",
+      "components": [
+        {
+          "name": "docs",
+          "paths": [
+            "docs/monitor.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert this commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Documentation matches .github/workflows/tests.yml pins from PR #40 (run 52022848828: 349 tests, OK (skipped=1)) and governance passes with 0 errors."
+      }
+    ]
+  }
+}

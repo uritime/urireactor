@@ -10,7 +10,7 @@ Each UTC slot uses one read through the [Reactor](SPEC.md) and a private, local 
 
 ## Run a bounded observation
 
-Use a trusted Linux workspace with Git and an approved project environment. The optional packages tested together are `planfile==0.1.129`, `uribus==0.2.0` and `uritime-urtlog==0.4.3`. Run from the checked-out Reactor source with the approved Wellman launcher. Set the following values in the calling environment.
+Use a trusted Linux workspace with Git and an approved project environment. The optional packages tested together in CI are `planfile==0.1.130`, `uribus==0.3.0`, `procache==0.2.0` and `uritime-urtlog==0.4.3`. Run from the checked-out Reactor source with the approved Wellman launcher. Set the following values in the calling environment.
 
 | Variable | Meaning |
 | --- | --- |
