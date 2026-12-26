@@ -1,6 +1,8 @@
 """Trial with a real executor: event -> reactor -> URI Bus -> Planfile, with a killed worker.
 
 Needs the packages uribus and planfile. Everything happens in a temporary folder.
+Workers run in real processes. Each gets the trial clock for its phase, so
+process startup time cannot move a check across the five-second lease.
 Run it from the repository root: python examples/planfile_trial.py
 """
 
@@ -17,14 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from urireactor import Limits, Reactor, bus_harness, instant, planfile_harness  # noqa: E402
 
 URI, STREAM = "proc://example/planfile/propose", "urn:example:stream:trial"
+LIMITS = Limits(lease=5)
 
 
-def now():
-    return time.time_ns() // 1000
-
-
-def event(number):
-    at = now()
+def event(number, at):
     return {"schema": "uritime.urireactor/event/v1alpha1", "id": f"urn:example:event:{number}",
             "source": "urn:example:monitor:1", "type": "service.failed", "scope": "scope://example.com/lab/service",
             "subject": f"urn:example:service:{number}", "at": instant(at), "expires_at": instant(at + 60_000_000),
@@ -39,16 +37,18 @@ def route(event):
         "source": {"tool": "urireactor", "finding_id": event["id"]}}}
 
 
-def grant(_event, plan):
-    return {"id": "urn:example:grant:1", "uri": plan["uri"], "mode": plan["mode"],
-            "expires_at": instant(now() + 60_000_000)}
+def grant_at(at):
+    def grant(_event, plan):
+        return {"id": "urn:example:grant:1", "uri": plan["uri"], "mode": plan["mode"],
+                "expires_at": instant(at + 60_000_000)}
+    return grant
 
 
-def reactor(folder):
-    return Reactor(folder / "reactor.sqlite", STREAM, now, Limits(lease=5))
+def reactor(folder, at):
+    return Reactor(folder / "reactor.sqlite", STREAM, lambda: at, LIMITS)
 
 
-def worker(folder, die_after):
+def worker(folder, die_after, at):
     """React until nothing is due. End the process after the given effect, before its receipt."""
     from planfile import Planfile
     from planfile.proposals import admit
@@ -66,37 +66,48 @@ def worker(folder, die_after):
             if count == die_after:
                 os._exit(9)
             return answer
-        while reactor(folder).step(lambda _: "allow", route, grant, harness):
+        engine, grant = reactor(folder, at), grant_at(at)
+        while engine.step(lambda _: "allow", route, grant, harness):
             pass
 
 
-def main():
+def run_trial(folder, start):
+    """Run the same sequence of restarts with a clock measured in microseconds."""
     from planfile import Planfile
 
+    engine = reactor(folder, start)
+    for number in (1, 2, 3):
+        engine.accept(event(number, start))
+
+    def run(at, die_after=0):
+        command = [sys.executable, __file__, "worker", str(folder), str(die_after), str(at)]
+        return subprocess.run(command, timeout=60).returncode
+
+    def tickets():
+        found = Planfile(str(folder / "project")).list_tickets()
+        return [(ticket.source.context["finding_id"], ticket.id) for ticket in found]
+
+    def states():
+        return [engine.state(f"urn:example:event:{number}") for number in (1, 2, 3)]
+
+    report = {"first exit": run(start, die_after=2), "after the kill": states(),
+              "tickets after the kill": len(tickets())}
+    deadline = start + LIMITS.lease * 1_000_000
+    report["second exit"], report["after a restart"] = run(deadline - 1), states()
+    report["third exit"], report["after the lease"] = run(deadline), states()
+    engine = reactor(folder, deadline)
+    for key, ticket in tickets():  # the evidence comes from Planfile, not from the worker
+        if engine.state(key) == "unknown":
+            engine.resolve(key, True, f"urn:example:ticket:{ticket.lower()}")
+    report["fourth exit"], report["after the evidence"] = run(deadline), states()
+    report["tickets"] = len(tickets())
+    report["starts"] = sum(record["type"] == "reaction.started" for record in engine.records())
+    return report
+
+
+def main():
     with tempfile.TemporaryDirectory() as name:
-        folder = Path(name)
-        for number in (1, 2, 3):
-            reactor(folder).accept(event(number))
-
-        def run(die_after=0):
-            return subprocess.run([sys.executable, __file__, "worker", name, str(die_after)], timeout=60).returncode
-
-        def tickets():
-            found = Planfile(str(folder / "project")).list_tickets()
-            return {ticket.source.context["finding_id"]: ticket.id for ticket in found}
-
-        def states():
-            return [reactor(folder).state(f"urn:example:event:{number}") for number in (1, 2, 3)]
-        report = {"first exit": run(die_after=2), "after the kill": states(), "tickets after the kill": len(tickets())}
-        report["second exit"], report["after a restart"] = run(), states()
-        time.sleep(5.1)  # the lease of the killed worker ends
-        report["third exit"], report["after the lease"] = run(), states()
-        for key, ticket in tickets().items():  # the evidence comes from Planfile, not from the worker
-            if reactor(folder).state(key) == "unknown":
-                reactor(folder).resolve(key, True, f"urn:example:ticket:{ticket.lower()}")
-        report["fourth exit"], report["after the evidence"] = run(), states()
-        report["tickets"] = len(tickets())
-        report["starts"] = sum(record["type"] == "reaction.started" for record in reactor(folder).records())
+        report = run_trial(Path(name), time.time_ns() // 1000)
         print(json.dumps(report, indent=1))
         expected = {"first exit": 9, "after the kill": ["done", "running", "waiting"], "tickets after the kill": 2,
                     "second exit": 0, "after a restart": ["done", "running", "done"],
@@ -109,6 +120,6 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
-        worker(Path(sys.argv[2]), int(sys.argv[3]))
+        worker(Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
     else:
         main()
