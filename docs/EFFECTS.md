@@ -39,6 +39,10 @@ Only the protected effect ID determines the canonical event key. All the other f
 
 ## Deployment boundary
 
+For a protected evidence reference on an existing Planfile ticket, see
+[conditional evidence](PLANFILE_EVIDENCE.md). The native owner must provide
+atomic revision checks, a fenced target and independent readback.
+
 The adapter cannot infer identities for older unkeyed writes. Before migration, stop overlapping writers and reconcile existing effects with the target owner. Preserve the authoritative ledger. Separate databases, recycled effect IDs and independent writers fall outside this guarantee.
 
 The tests use synthetic protected owners, two real worker processes, process loss, an isolated Planfile store and a local URI Bus. They exercise delivery replay and a lost answer after a native proposal. Production authentication, independent evidence and the full concurrent rollout trial require separate verification. No service is installed by this library.
