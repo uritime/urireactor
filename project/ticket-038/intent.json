@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-038",
+  "summary": "Avoid secret-scanner token= literal in taskinity adapter tests",
+  "workstream": "application",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-038/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "tests/test_taskinity_adapter.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b4ef924a9e5f78340fddee45c0906bd4c5ce764d",
+    "targetBranch": "main",
+    "outcome": "Replace synthetic token= fixture literals in tests/test_taskinity_adapter.py with neutral diagnostic markers (follow-up commit e496916 from PR #10).",
+    "nonGoals": [
+      "Changing taskinity adapter runtime behavior."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Apply tests/test_taskinity_adapter.py diff from e496916 replacing secret/token= markers with neutral detail/grant fixture strings.",
+      "components": [
+        {
+          "name": "taskinity-adapter-tests",
+          "paths": [
+            "tests/test_taskinity_adapter.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert this commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -p test_taskinity_adapter.py",
+          "./project/governance-check.sh --actor agent"
+        ],
+        "evidence": "All 7 tests in test_taskinity_adapter.py pass with zero token= literals, and governance check passes."
+      }
+    ]
+  }
+}
