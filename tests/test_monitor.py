@@ -1,22 +1,29 @@
 import importlib.util
 import io
 import json
+import os
 import sqlite3
 import sys
 import tempfile
 import unittest
 from contextlib import closing, redirect_stdout
+from dataclasses import replace
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from urireactor import ReactorError
+from urireactor.criteria import Catalog, Contract, Readback, Requirement, Subject
 from urireactor.monitor import SECOND, _exclusive, cycle, main
+from urireactor.native import bindings, store_api
 from urireactor.scope_readback import Inventory, Task, UnsupportedPlanfile
 
 REPO = "example/app"
 TASK = Task(REPO + "/change", "first", "P1", (), "b" * 64, ("Test me",))
 NOW = 1_800_000_000 * SECOND
+CRITERION = TASK.id + "#primary:synthetic"
+CATALOG = Catalog("a" * 64, "d" * 64, {TASK.id: (CRITERION,)})
+POLICY = "e" * 64
 
 
 class MonitorTests(unittest.TestCase):
@@ -29,9 +36,10 @@ class MonitorTests(unittest.TestCase):
 
     def read(self, *args):
         self.reads += 1
-        yield {"repo": REPO, "checkout": REPO, "alias": False, "state": "READ", "head": str(self.reads),
+        yield {"repo": REPO, "checkout": REPO, "alias": False, "state": "READ", "head": f"{self.reads:040x}",
                "board": {"state": "RECENT", "tickets": []}, "worker": {"state": "IDLE"},
                "bindings": {TASK.id: {"binding": "SINGLE", "ticket": "PLF-001", "same_register": True,
+                                       "revision": "rev-2",
                                        "same_proposal": True, "same_criteria": True,
                                        "status": "done" if self.reads > 1 else "open"}}}
 
@@ -131,3 +139,102 @@ class MonitorTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no fresh projection"):
             self.check(reader=lambda *_: ())
         self.assertFalse((self.state / "latest.json").exists())
+
+    def test_bad_evidence_setup_fails_before_accepting_an_event(self):
+        source = Mock(batch_sha256="b" * 64)
+        for kwargs in ({"collector": source}, {"policy_sha256": POLICY},
+                       {"collector": source, "policy_sha256": POLICY},
+                       {"collector": source, "policy_sha256": "wrong", "catalog": CATALOG},
+                       {"collector": Mock(batch_sha256="wrong"), "policy_sha256": POLICY, "catalog": CATALOG},
+                       {"catalog": replace(CATALOG, register="b" * 64)}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                self.check(**kwargs)
+        self.assertFalse(self.state.exists())
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_repeated_event_and_new_read_cannot_repropose_confirmed_effect(self):
+        source = Mock(batch_sha256="b" * 64)
+        subject = Subject(TASK.id, "PLF-001", "rev-2", f"{1:040x}", "a" * 64, TASK.proposal_hash, CATALOG.sha256)
+        requirement = Requirement(CRITERION, "ci", "a" * 64, "b" * 64, "checks")
+        contract = Contract(subject, POLICY, "effect-9", ("worker",), ("observer",), (requirement,))
+        source.resolve.return_value = contract
+        readback = Readback(contract, "observer", "a" * 64, NOW // SECOND, NOW // SECOND + 3600,
+                            "VERIFIED_EFFECT", ())
+        source.verified.return_value = readback
+
+        def fixed_reader(*args):
+            yield dict(next(self.read(*args)), head=subject.candidate_sha)
+
+        args = {"collector": source, "policy_sha256": POLICY, "catalog": CATALOG, "reader": fixed_reader}
+        first, _ = self.check(**args)
+        self.assertEqual(first["summary"]["task_actions"], {"VERIFY_ONLY": 1})
+        self.assertEqual(first["tasks"][0]["review"]["remaining"], [CRITERION])
+        self.assertFalse(first["execution_allowed"])
+        (self.state / "latest.json").unlink()
+        self.assertEqual(self.check(**args), (first, "repeated"))
+        source.verified.assert_called_once_with(subject)
+        with self.assertRaises(ReactorError):
+            self.check(**dict(args, policy_sha256="9" * 64))
+        source.batch_sha256 = "c" * 64
+        with self.assertRaises(ReactorError):
+            self.check(**args)
+        self.assertEqual(self.reads, 1)
+        self.now += 600 * SECOND
+        second, _ = self.check(**args)
+        self.assertEqual(first["tasks"][0]["review"]["decision_id"], second["tasks"][0]["review"]["decision_id"])
+        self.assertNotIn("decision_id", second["changes"]["changed_tasks"][0]["fields"])
+        source.verified.return_value = None
+        source.batch_sha256 = "d" * 64
+        self.now += 600 * SECOND
+        third, _ = self.check(**args)
+        self.assertEqual(third["tasks"][0]["action"], "HOLD_FOR_READBACK")
+        source.batch_sha256 = "e" * 64
+        source.verified.return_value = replace(readback, effect="NO_EFFECT", evidence_digest="f" * 64)
+        self.now += 600 * SECOND
+        fourth, _ = self.check(**args)
+        decision = fourth["tasks"][0]["review"]
+        self.assertEqual((decision["action"], decision["reason"]), ("HOLD_FOR_READBACK", "CONFLICTING_EFFECT"))
+        self.assertFalse(decision["remaining"])
+        with closing(sqlite3.connect(self.state / "monitor.sqlite")) as db:
+            self.assertEqual(db.execute("SELECT state, attempts FROM reactions").fetchall(), [("done", 1)] * 4)
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus"), "requires URI Bus")
+    def test_batched_read_cannot_switch_snapshot_during_collection(self):
+        source = Mock(batch_sha256="a" * 64)
+
+        def switch(subject):
+            source.batch_sha256 = "b" * 64
+
+        source.resolve.side_effect = switch
+        with self.assertRaisesRegex(RuntimeError, "no fresh projection"):
+            self.check(catalog=CATALOG, collector=source, policy_sha256=POLICY)
+        self.assertFalse((self.state / "latest.json").exists())
+
+    @unittest.skipUnless(importlib.util.find_spec("uribus") and importlib.util.find_spec("planfile")
+                         and importlib.util.find_spec("planfile.project_paths"), "requires URI Bus and Planfile")
+    def test_archived_planfile_task_via_bus_remains_unqualified_on_restart(self):
+        Store, _, _ = store_api()
+        root = self.root / REPO
+        path = root / ".planfile/sprints/history-2026-01-01.yaml"
+        path.parent.mkdir(parents=True)
+        record = {"id": "PLF-007", "name": "Change it", "status": "done", "updated_at": "2026-01-01T10:00:00Z",
+                  "source": {"tool": "scope-project-projection",
+                             "context": {"proposal_id": TASK.id, "finding_id": TASK.id,
+                                         "proposal_hash": TASK.proposal_hash, "artifact_digest": CATALOG.register}},
+                  "labels": ["dedupe:scope:" + TASK.id], "acceptance_criteria": list(TASK.criteria)}
+        raw = json.dumps({"sprint": {"tickets": {"PLF-007": record}}})
+        path.write_text(raw)
+
+        def read(*args):
+            store = Store(root, operational=False)
+            yield dict(next(self.read(*args)), bindings=bindings(store, [TASK], CATALOG.register))
+
+        with patch.dict(os.environ, PLANFILE_MIRROR_WRITE="0"):
+            observed, _ = self.check(catalog=CATALOG, reader=read)
+            self.assertEqual(self.check(catalog=CATALOG, reader=read), (observed, "repeated"))
+        self.assertEqual(observed["summary"]["criterion_states"], {"UNKNOWN": 1})
+        self.assertEqual(observed["summary"]["reasons"], {"UNQUALIFIED": 1})
+        self.assertEqual(observed["tasks"][0]["status"], "done")
+        self.assertEqual(observed["tasks"][0]["action"], "HOLD_FOR_READBACK")
+        self.assertEqual((self.reads, path.read_text()), (1, raw))
+        self.assertEqual([p for p in root.rglob("*") if p.is_file()], [path])

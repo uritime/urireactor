@@ -48,4 +48,33 @@ Use a private state directory owned by the caller with permissions `0700`. Keep 
 - `SINGLE` requires a unique native record with a revision, matching projection source, finding ID, proposal ID and deduplication label. Check `same_register`, `same_proposal` and `same_criteria` separately. `checks_needed` lists the remaining checks. Ambiguous and weak matches do not contribute to native status totals.
 - `registered` counts Git registrations. A recent board or heartbeat describes the source at its observation time. No signal establishes ownership or permission to take over. OneDev and Validator events require independent review of the exact PR head, base and verdict.
 
-A successful read can report blocked tickets and failed checks. All task effects and rollout evidence remain `UNKNOWN` with `execution_allowed` set to `false`. A native `done` status still needs independent evidence for each acceptance criterion, including an authenticated read of any deployment target. Preserve unknown effects for readback. Never replay a write to discover its result.
+A successful CLI read can report blocked tickets and failed checks. All task effects and rollout evidence remain `UNKNOWN` with `execution_allowed` set to `false`. A native `done` status still needs independent evidence for each acceptance criterion, including an authenticated read of any deployment target. Preserve unknown effects for readback. Never replay a write to discover its result.
+
+## Inspect the acceptance criteria
+
+Add `--criteria-sha256 "$CRITERIA_SHA256"` with a separate trusted pin for `walidacja/r64/contract/criterion-inventory.json`. Use a new private state directory for this profile. The observer checks the register digest, complete ordered criteria per task, exact UTF-8 text and hashes. The inventory can contain only unqualified proposals with no profile or authority. A missing, extra or altered criterion stops the read.
+
+Read `summary.criterion_states` for counts by criterion and `summary.reasons` for counts by task. Each task carries the full list of criterion IDs and observations in `review.criteria`. Resolve the reason in this order.
+
+1. `CONFIRM_BINDING` requires an exact owner and a single canonical task with a native revision. Verify any checkout alias separately.
+2. `RECONCILE_REVISION` requires a comparison of the native criteria, proposal and source register. An older ticket may already cover some of the work. Preserve its history and use the owning Planfile process with an expected revision for any amendment.
+3. `UNQUALIFIED` requires a protected test profile and independent observation. The CLI accepts no proof, signing key, verifier name or executable from the caller or inventory.
+
+### Integrate a protected collector
+
+An embedding service may call `cycle` with the loaded `catalog`, pinned `policy_sha256` and an in-process collector. The service owns authentication and must isolate the collector from the implementation, monitored repositories, events and projection. Never construct collector results by decoding untrusted input into Python data classes.
+
+- The collector's `batch_sha256` must identify an immutable snapshot of the native revisions, protected policy, current targets, evidence and revocations. Recheck it before reusing a result. Changing the batch within one slot conflicts with the original event. A new slot can use another batch. Changing policy or catalog requires a new state directory and independent effect reconciliation.
+- `resolve(subject)` supplies the protected `Contract`, including a stable logical effect ID across plan changes, an implementer list and an independent verifier allowlist. It must bind each criterion to its stage, profile, artifact and target. The subject covers the canonical task, ticket, revision, candidate commit, register, proposal and criterion inventory.
+- `verified(subject)` must independently authenticate the native evidence, signature, approved identity, exact base and head, target readback, freshness, chronology and revocation status before returning a `Readback`. It must confirm the same native revision is still current. A CI check alone cannot establish a runtime conclusion. Require evidence valid through the end of the observation slot.
+
+| Independent observation | Advisory result |
+| --- | --- |
+| Missing binding, contradictory result, failed check, unavailable verifier or unknown effect | `HOLD_FOR_READBACK` with no work proposed |
+| Confirmed effect with missing proof | `VERIFY_ONLY` for missing checks |
+| Confirmed absence of effect with missing proof | `PROPOSE_RESIDUAL` for missing checks |
+| All checks verified and effect known | `NO_NEW_WORK` |
+
+A renewed receipt for the same contract, effect and conclusions retains its decision ID. The ledger records evidence digest changes separately. A previously confirmed effect remains protected through intervening unknowns and conflicting claims that it did not occur. A failure needs regression review and separate authorization. No result grants authority, dispatches work, closes a ticket or promotes a rollout stage.
+
+The tests exercise the real local bus, SQLite and an archived Planfile fixture. Positive verifier results are synthetic. A production collector, independently signed receipts, native compare-and-set admission and an observed 24-hour trial with concurrent workers remain separate deployment requirements.
