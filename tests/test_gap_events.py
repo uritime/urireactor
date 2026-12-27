@@ -184,3 +184,16 @@ class GapEventTests(unittest.TestCase):
                 self.assertEqual(view.gaps[opening.gap_id]["state"], "open")
                 self.assertEqual(view.gaps[opening.gap_id]["revision"], 1)
                 self.assertFalse(view.evidence)
+
+    def test_waiting_input_opening_survives_active_status_transition_same_revision(self):
+        data = observed(blocked=False)
+        initial = prepare(data)
+        later = observed(previous=data, step=1, blocked=False)
+        later["tasks"][0]["status"] = "in_progress"
+        later["continuity"] = readback(later, data, {"id": later["event_id"]}, later["observed_at"], 0)
+        reopened = prepare(later, now=END + SECOND, gap_id=initial.gap_id)
+        self.assertEqual(reopened, initial)
+        done = copy.deepcopy(later)
+        done["tasks"][0]["status"] = "done"
+        with self.assertRaises(ValueError):
+            prepare(done, now=END + SECOND, gap_id=initial.gap_id)

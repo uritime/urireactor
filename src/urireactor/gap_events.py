@@ -7,7 +7,7 @@ import json
 import re
 from dataclasses import dataclass
 
-from .continuity import _gap
+from .continuity import _gap, episode_key
 from .native import _TICKET
 from .reactor import _SCOPE, micros
 from .readiness import readiness
@@ -69,7 +69,7 @@ def _subject(snapshot, entry, now):
         _require(worker["queue"] == "waiting_input" and type(saved) in (float, int)
                  and type(age) is int and age > 0 and 0 < saved <= micros(snapshot["observed_at"]) / _SECOND
                  and now / _SECOND - saved <= age)
-    key = digest([repo, kind, state, task_id, ticket, task["revision"], task["status"]])
+    key = episode_key(repo, kind, state, task_id, ticket, task["revision"], task["status"])
     _require(entry["key"] == key)
     return key, scope
 
