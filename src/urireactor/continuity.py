@@ -71,6 +71,12 @@ def _conditions(project, tasks, seen):
         yield "worker-state", state, None
 
 
+def episode_key(repo, kind, condition, task_id, ticket, revision, status):
+    """Identify one logical episode; active task status transitions do not fork WAITING_INPUT."""
+    effective_status = None if kind == "worker-input" and condition == "WAITING_INPUT" else status
+    return digest([repo, kind, condition, task_id, ticket, revision, effective_status])
+
+
 def _gap(event, observed_at, kind, condition, repo, fingerprint):
     scope = "scope://github.com/" + repo
     # Some Git names cannot be addressed as URG scope segments. Keep those
@@ -129,7 +135,7 @@ def readback(current, previous, event, observed_at, missed_slots):
             task = task or {}
             ticket = worker.get("waiting_ticket") if kind == "worker-input" else task.get("ticket")
             task_id, revision = task.get("id"), task.get("revision")
-            key = digest([repo, kind, condition, task_id, ticket, revision, task.get("status")])
+            key = episode_key(repo, kind, condition, task_id, ticket, revision, task.get("status"))
             before = old.pop(key, None)
             from_active = before is not None
             if before is None:

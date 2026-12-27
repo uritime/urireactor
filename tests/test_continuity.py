@@ -276,3 +276,20 @@ class ContinuityTests(unittest.TestCase):
         bumped["projects"][0]["worker"]["state"] = "IDLE"
         bumped["tasks"][0]["revision"] = "r2"
         self.assertEqual(examine(bumped, paused, 6)["continuity"]["suspended"], [])
+
+    def test_waiting_input_keeps_gap_id_across_active_status_changes_and_stays_distinct_from_blocked(self):
+        first = examine(sample())
+        orig = wait(first)
+        prev = first
+        for step, status in enumerate(("in_progress", "review", "blocked"), 1):
+            with self.subTest(status=status):
+                data = sample()
+                data["tasks"][0]["status"] = status
+                current = examine(data, prev, step)
+                waited = wait(current)
+                self.assertEqual(waited["gap"], orig["gap"])
+                self.assertEqual((waited["observations"], waited["consecutive"]), (step + 1, step + 1))
+                if status == "blocked":
+                    blocked, = [i for i in current["continuity"]["items"] if i["kind"] == "task-blocked"]
+                    self.assertNotEqual(blocked["gap"]["id"], orig["gap"]["id"])
+                prev = current
