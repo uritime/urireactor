@@ -166,3 +166,5 @@ A verified negative result without a previous success yields `RECHECK_FAILURE`. 
 Use the evidence references for an independent review. An actual reopening under [URG section 7](https://github.com/wellmanifest/urg/blob/main/docs/SPEC.md) also requires a previously recorded closure and qualifying new evidence for that same gap in the native event history. This signal cannot create, resolve or reopen a gap. A failure needs regression review and separate authorization. No result grants authority, dispatches work, closes a ticket or promotes a rollout stage.
 
 The tests exercise the real local bus, SQLite and an archived Planfile fixture. Positive verifier results are synthetic. A production collector, independently signed receipts, native compare-and-set admission and an observed 24-hour trial with concurrent workers remain separate deployment requirements.
+
+To show how reliable time forecasts have been, [read a forecast calibration](CALIBRATION_READBACK.md) separately. The monitor does not collect it.
