@@ -86,13 +86,31 @@ def _gap(event, observed_at, kind, condition, repo, fingerprint):
             "expected_evidence": _EXPECTED[kind]}
 
 
+def _should_retain(item, project_states, task_by_id):
+    """Keep unresolved episodes across outages and same-revision state flips."""
+    if project_states.get(item["repo"]) not in ("READ", "NO_TASKS"):
+        return True
+    if item["kind"] not in ("worker-input", "task-blocked") or not item.get("task") or not item.get("revision"):
+        return False
+    row = task_by_id.get(item["task"])
+    return bool(
+        row is not None
+        and row.get("ticket") == item.get("ticket")
+        and row.get("revision") == item.get("revision")
+        and row.get("status") != "done"
+    )
+
+
 def readback(current, previous, event, observed_at, missed_slots):
     """Reuse the original gap while a condition recurs. Absence is never proof of resolution."""
     previous = previous or {}
     history = previous.get("continuity", {})
     old = {item["key"]: item for item in history.get("items", ())}
+    suspended_old = {item["key"]: item for item in history.get("suspended", ()) if item["key"] not in old}
     workers = {p["repo"]: p["worker"] for p in previous.get("projects", ())}
     seen = set(history.get("observed_workers", ()))
+    project_states = {p["repo"]: p["state"] for p in current["projects"]}
+    task_by_id = {row["id"]: row for row in current["tasks"]}
     tasks, children = defaultdict(list), defaultdict(list)
     unfinished = set()
     for row in current["tasks"]:
@@ -113,16 +131,28 @@ def readback(current, previous, event, observed_at, missed_slots):
             task_id, revision = task.get("id"), task.get("revision")
             key = digest([repo, kind, condition, task_id, ticket, revision, task.get("status")])
             before = old.pop(key, None)
+            from_active = before is not None
+            if before is None:
+                before = suspended_old.pop(key, None)
+            else:
+                suspended_old.pop(key, None)
             gap = before["gap"] if before else _gap(event, observed_at, kind, condition, repo, key)
             affected = _dependents(task_id, children)
+            consecutive = before["consecutive"] + 1 if from_active and missed_slots == 0 else 1
             item = {"key": key, "kind": kind, "state": condition, "repo": repo, "task": task_id,
                     "ticket": ticket, "revision": revision, "gap": gap,
                     "observations": before["observations"] + 1 if before else 1,
-                    "consecutive": before["consecutive"] + 1 if before and missed_slots == 0 else 1,
+                    "consecutive": consecutive,
                     "dependents": affected, "unfinished_dependents": [t for t in affected if t in unfinished]}
-            if kind == "worker-input" and before and task_id and missed_slots == 0:
+            if kind == "worker-input" and from_active and task_id and missed_slots == 0:
                 item["wait_delta"] = _wait_delta(workers[repo], worker)
             items.append(item)
 
+    no_longer_observed = sorted(item["gap"]["id"] for item in old.values())
+    suspended = []
+    for candidate in (*old.values(), *suspended_old.values()):
+        if _should_retain(candidate, project_states, task_by_id):
+            suspended.append({k: v for k, v in candidate.items() if k != "wait_delta"})
+    suspended.sort(key=lambda entry: entry["key"])
     return {"items": items, "observed_workers": sorted(seen),
-            "no_longer_observed": sorted(item["gap"]["id"] for item in old.values())}
+            "no_longer_observed": no_longer_observed, "suspended": suspended}
