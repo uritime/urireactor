@@ -234,3 +234,45 @@ class ContinuityTests(unittest.TestCase):
             self.assertEqual((after["observations"], after["consecutive"]), (3, 1))
             self.assertNotIn("wait_delta", after)
             self.assertEqual(len(reads), 3)
+
+    def test_gap_identity_survives_multi_slot_outage_and_same_revision_state_flip(self):
+        first = examine(sample())
+        orig = wait(first)
+        outage = sample()
+        outage["projects"][0]["state"] = "READ_ERROR"
+        outage["tasks"][0]["binding"] = "READ_ERROR"
+        during1 = examine(outage, first, 1)
+        self.assertEqual([i["kind"] for i in during1["continuity"]["items"]], ["project-read"])
+        self.assertEqual(during1["continuity"]["no_longer_observed"], [orig["gap"]["id"]])
+        self.assertEqual([i["gap"]["id"] for i in during1["continuity"]["suspended"]], [orig["gap"]["id"]])
+        during2 = examine(outage, during1, 2)
+        self.assertEqual([i["gap"]["id"] for i in during2["continuity"]["suspended"]], [orig["gap"]["id"]])
+
+        restored = wait(examine(sample(), during2, 3))
+        self.assertEqual(restored["gap"], orig["gap"])
+        self.assertEqual((restored["observations"], restored["consecutive"]), (2, 1))
+        self.assertNotIn("wait_delta", restored)
+
+        # Transient worker/status flip on the same ticket revision reuses the original gap on return.
+        flipped = sample()
+        flipped["projects"][0]["worker"]["state"] = "IDLE"
+        flipped["tasks"][0]["status"] = "in_progress"
+        paused = examine(flipped, examine(sample(), during2, 3), 4)
+        self.assertEqual(paused["continuity"]["items"], [])
+        self.assertEqual([i["gap"]["id"] for i in paused["continuity"]["suspended"]], [orig["gap"]["id"]])
+        returned = wait(examine(sample(), paused, 5))
+        self.assertEqual(returned["gap"], orig["gap"])
+        self.assertEqual((returned["observations"], returned["consecutive"]), (3, 1))
+        self.assertNotIn("wait_delta", returned)
+
+        # Moving to done or a new revision drops the old suspended episode.
+        done = sample()
+        done["projects"][0]["worker"]["state"] = "IDLE"
+        done["tasks"][0]["status"] = "done"
+        closed = examine(done, paused, 6)
+        self.assertEqual(closed["continuity"]["suspended"], [])
+
+        bumped = sample()
+        bumped["projects"][0]["worker"]["state"] = "IDLE"
+        bumped["tasks"][0]["revision"] = "r2"
+        self.assertEqual(examine(bumped, paused, 6)["continuity"]["suspended"], [])
