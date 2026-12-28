@@ -1,0 +1,1254 @@
+{
+  "schema": "atlas-r632-local-readback/v1",
+  "release": "r6.32",
+  "observed_at_local": "2026-12-28T15:17:11.937257+01:00",
+  "atlas_path": "/home/tom/Downloads/Scope-Ecosystem-Atlas-r6.32-full/development",
+  "production_gate": "HOLD",
+  "execution_authority": false,
+  "auto_import": false,
+  "import_performed": false,
+  "new_tickets_created": 0,
+  "new_tickets_note": "Korekta: '0 nowych ID' w Atlasie dotyczy 256 kanonicznych zadan Atlasu, nie natywnych ticketow raportowych w repozytoriach (poprzednie rundy tworzyly np. apifit ticket-028, fabless ticket-022). Raport publikowany jest przez natywny ticket w uritime/urireactor.",
+  "effects": {
+    "commits": false,
+    "pushes": false,
+    "prs_opened": false,
+    "merges_or_reviews": false,
+    "leases_created": false,
+    "service_restarts": false,
+    "pip_installs": false,
+    "swap_cleared": false,
+    "usb_resets": false,
+    "branches_or_worktrees_removed": false,
+    "hardware_io": false,
+    "real_contacts": 0,
+    "secrets_or_env_read": false
+  },
+  "package_validation": {
+    "validate_unified_ok": true,
+    "projects": 104,
+    "canonical_tasks": 256,
+    "unique_proposals": 256,
+    "unique_keys": 256,
+    "criteria_grammar_pass": 564,
+    "B_protected_acceptance": "0/44 HOLD",
+    "unit_tests_ran_20_ok": true,
+    "register_sha256": "a70a9b22be1c99de0fa69a37ee802b82cf33d468c1294b542b4c9b84b137317c",
+    "register_sha256_matches_expected": true,
+    "criteria_sha256": "bdcdefa510d8ef08df74fcbe34f87adb219ee85cda403261a90b4ad3cbd561a7",
+    "priority_overlay_count": 114,
+    "priority_overlay_execution_authority": false,
+    "priority_overlay_auto_import": false,
+    "review_plan_count": 9,
+    "package_validation_all_checks_true": true,
+    "package_validation_checks_count": 13,
+    "package_validation_preserved_paths": 5950,
+    "zip_verified_paths": 5962,
+    "zip_sha256": "70cdc5e0f2cf0e57f1c446754f9106a8e2ee7818574aed23ff33db04b6828e93",
+    "inventory_ok": 5961,
+    "inventory_bad": []
+  },
+  "R01_urtlog_reactor_slots": {
+    "priority": "P0",
+    "status": "READBACK_OK_NO_EXECUTION_PROOF",
+    "observe_py_exit": 0,
+    "cohort_py_exit": 0,
+    "hash_pins_verified": {
+      "source-files.sha256": 25,
+      "runtime.sha256": 113
+    },
+    "urtlog_deployed_service": {
+      "unit": "uritime-urtlog-api.service",
+      "main_pid": 2087626,
+      "active_since_local": "Mon 2026-12-28 11:56:01 CET",
+      "runtime_pythonpath": "/home/tom/.local/share/uritime/urtlog/releases/fb61bf8e-main/src",
+      "repo_head": "fb61bf8e53724ae0a53427dfc1b3ef5ba49d27f5",
+      "store_py_sha256_deployed": "91beea4d278fecbc55a80a002f0f3c0b4f6ef475789c38f1b5c39ac1c448b423",
+      "store_py_sha256_repo": "91beea4d278fecbc55a80a002f0f3c0b4f6ef475789c38f1b5c39ac1c448b423",
+      "matches_repo_fb61bf8": true,
+      "note_unit_file_vs_dropins": "Bazowy plik unit wskazuje e4fec870..., ale drop-in nadpisuje PYTHONPATH na fb61bf8e-main (potwierdzone z /proc/2087626/environ)."
+    },
+    "health_probe_note": {
+      "runs_seconds": [
+        0.05614,
+        0.001083,
+        0.010352,
+        0.001615
+      ],
+      "note": "HTTP 200 /health (1.1-56.1 ms) nie jest pomiarem p95 pelnego odczytu repozytoriow."
+    },
+    "clean_slots_owner_range_240_273": 12,
+    "clean_slots_current_range_240_276": 13,
+    "latest_seq": 276,
+    "latest_observation_utc": "2026-12-28T14:00:32.007520+00:00",
+    "slots_ge_234": [
+      {
+        "seq": 234,
+        "observation": "2026-12-28T10:31:08.149097+00:00",
+        "duration_s": 64.593697,
+        "ok": 2,
+        "expected": 102,
+        "read_error": 22,
+        "timeout": 22,
+        "skipped": 78,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": false,
+        "installed_r624": false,
+        "invocation_match": false,
+        "bus_match": true,
+        "native_lower": 19.4446,
+        "tail_upper": 45.149097,
+        "bus_log_after_ms": 24.433
+      },
+      {
+        "seq": 237,
+        "observation": "2026-12-28T10:45:55.308316+00:00",
+        "duration_s": 53.01916,
+        "ok": 89,
+        "expected": 102,
+        "read_error": 13,
+        "timeout": 13,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": false,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 8.710844,
+        "tail_upper": 44.308316,
+        "bus_log_after_ms": 8.778
+      },
+      {
+        "seq": 240,
+        "observation": "2026-12-28T11:00:14.901894+00:00",
+        "duration_s": 12.606495,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 11.704601,
+        "tail_upper": 0.901894,
+        "bus_log_after_ms": 12.145
+      },
+      {
+        "seq": 243,
+        "observation": "2026-12-28T11:15:10.235806+00:00",
+        "duration_s": 8.026313,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 7.790507,
+        "tail_upper": 0.235806,
+        "bus_log_after_ms": 16.428
+      },
+      {
+        "seq": 246,
+        "observation": "2026-12-28T11:30:20.618892+00:00",
+        "duration_s": 17.831661,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 17.212769,
+        "tail_upper": 0.618892,
+        "bus_log_after_ms": 39.389
+      },
+      {
+        "seq": 249,
+        "observation": "2026-12-28T11:45:09.196702+00:00",
+        "duration_s": 7.31077,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 7.114068,
+        "tail_upper": 0.196702,
+        "bus_log_after_ms": 10.302
+      },
+      {
+        "seq": 252,
+        "observation": "2026-12-28T12:00:10.897840+00:00",
+        "duration_s": 8.920156,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 8.022316,
+        "tail_upper": 0.89784,
+        "bus_log_after_ms": 8.848
+      },
+      {
+        "seq": 255,
+        "observation": "2026-12-28T12:15:12.796021+00:00",
+        "duration_s": 10.413988,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 9.617967,
+        "tail_upper": 0.796021,
+        "bus_log_after_ms": 11.415
+      },
+      {
+        "seq": 258,
+        "observation": "2026-12-28T12:30:11.983097+00:00",
+        "duration_s": 9.758639,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 8.775542,
+        "tail_upper": 0.983097,
+        "bus_log_after_ms": 9.429
+      },
+      {
+        "seq": 261,
+        "observation": "2026-12-28T12:45:37.798278+00:00",
+        "duration_s": 35.487561,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 17.689283,
+        "tail_upper": 17.798278,
+        "bus_log_after_ms": 11.652
+      },
+      {
+        "seq": 264,
+        "observation": "2026-12-28T13:00:15.563221+00:00",
+        "duration_s": 13.270852,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 12.707631,
+        "tail_upper": 0.563221,
+        "bus_log_after_ms": 14.427
+      },
+      {
+        "seq": 267,
+        "observation": "2026-12-28T13:15:08.342508+00:00",
+        "duration_s": 6.454019,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 6.111511,
+        "tail_upper": 0.342508,
+        "bus_log_after_ms": 7.954
+      },
+      {
+        "seq": 270,
+        "observation": "2026-12-28T13:30:19.254896+00:00",
+        "duration_s": 16.390441,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 13.135545,
+        "tail_upper": 3.254896,
+        "bus_log_after_ms": 19.157
+      },
+      {
+        "seq": 273,
+        "observation": "2026-12-28T13:45:30.596986+00:00",
+        "duration_s": 28.527847,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 18.930861,
+        "tail_upper": 9.596986,
+        "bus_log_after_ms": 270.602
+      },
+      {
+        "seq": 276,
+        "observation": "2026-12-28T14:00:32.007520+00:00",
+        "duration_s": 28.360388,
+        "ok": 102,
+        "expected": 102,
+        "read_error": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "unavailable": 0,
+        "missed": 0,
+        "complete": true,
+        "installed_r624": true,
+        "invocation_match": true,
+        "bus_match": true,
+        "native_lower": 23.352868,
+        "tail_upper": 5.00752,
+        "bus_log_after_ms": 10.829
+      }
+    ],
+    "summary_retained_92": {
+      "n": 92,
+      "start": "2026-12-27T14:05:45.674397+00:00",
+      "end": "2026-12-28T14:00:32.007520+00:00",
+      "ok": 8965,
+      "expected": 9384,
+      "complete": 87,
+      "read_error": 58,
+      "timeout": 58,
+      "skipped": 157,
+      "unavailable": 204,
+      "missed": 5,
+      "bus_match": 92,
+      "invocation_match": 14,
+      "duration_s": {
+        "n": 92,
+        "p50": 17.5692,
+        "p95": 59.735,
+        "max": 106.1357
+      },
+      "native_lower": {
+        "n": 92,
+        "p50": 9.5831,
+        "p95": 29.9677,
+        "max": 80.7167
+      },
+      "tail_upper": {
+        "n": 92,
+        "p50": 8.9992,
+        "p95": 42.4167,
+        "max": 45.4547
+      },
+      "bus_log_after_ms": {
+        "n": 92,
+        "p50": 11.415,
+        "p95": 43.25,
+        "max": 270.602
+      },
+      "cpu_s": {
+        "n": 84,
+        "p50": 8.3484,
+        "p95": 10.4006,
+        "max": 10.5135
+      },
+      "peak_mib": {
+        "n": 84,
+        "p50": 139.04,
+        "p95": 159.91,
+        "max": 199.27
+      },
+      "host_cpu": {
+        "n": 90,
+        "p50": 79.28,
+        "p95": 98.87,
+        "max": 99.29
+      },
+      "host_tps": {
+        "n": 90,
+        "p50": 2297.86,
+        "p95": 8600.77,
+        "max": 10814.39
+      }
+    },
+    "summary_earlier_78": {
+      "n": 78,
+      "start": "2026-12-27T14:05:45.674397+00:00",
+      "end": "2026-12-28T10:31:08.149097+00:00",
+      "ok": 7550,
+      "expected": 7956,
+      "complete": 74,
+      "read_error": 45,
+      "timeout": 45,
+      "skipped": 157,
+      "unavailable": 204,
+      "missed": 5,
+      "bus_match": 78,
+      "invocation_match": 0,
+      "duration_s": {
+        "n": 78,
+        "p50": 19.9288,
+        "p95": 64.0334,
+        "max": 106.1357
+      },
+      "native_lower": {
+        "n": 78,
+        "p50": 9.0194,
+        "p95": 30.5853,
+        "max": 80.7167
+      },
+      "tail_upper": {
+        "n": 78,
+        "p50": 9.703,
+        "p95": 42.4167,
+        "max": 45.4547
+      },
+      "bus_log_after_ms": {
+        "n": 78,
+        "p50": 11.238,
+        "p95": 43.25,
+        "max": 125.131
+      },
+      "cpu_s": {
+        "n": 70,
+        "p50": 8.0805,
+        "p95": 10.4081,
+        "max": 10.5135
+      },
+      "peak_mib": {
+        "n": 70,
+        "p50": 139.04,
+        "p95": 161.0,
+        "max": 199.27
+      },
+      "host_cpu": {
+        "n": 77,
+        "p50": 75.51,
+        "p95": 99.02,
+        "max": 99.29
+      },
+      "host_tps": {
+        "n": 77,
+        "p50": 2253.05,
+        "p95": 8770.06,
+        "max": 10814.39
+      }
+    },
+    "summary_new_observer_14": {
+      "n": 14,
+      "start": "2026-12-28T10:45:55.308316+00:00",
+      "end": "2026-12-28T14:00:32.007520+00:00",
+      "ok": 1415,
+      "expected": 1428,
+      "complete": 13,
+      "read_error": 13,
+      "timeout": 13,
+      "skipped": 0,
+      "unavailable": 0,
+      "missed": 0,
+      "bus_match": 14,
+      "invocation_match": 14,
+      "duration_s": {
+        "n": 14,
+        "p50": 12.6065,
+        "p95": 53.0192,
+        "max": 53.0192
+      },
+      "native_lower": {
+        "n": 14,
+        "p50": 9.618,
+        "p95": 23.3529,
+        "max": 23.3529
+      },
+      "tail_upper": {
+        "n": 14,
+        "p50": 0.8978,
+        "p95": 44.3083,
+        "max": 44.3083
+      },
+      "bus_log_after_ms": {
+        "n": 14,
+        "p50": 11.415,
+        "p95": 270.602,
+        "max": 270.602
+      },
+      "cpu_s": {
+        "n": 14,
+        "p50": 9.0911,
+        "p95": 9.8825,
+        "max": 9.8825
+      },
+      "peak_mib": {
+        "n": 14,
+        "p50": 123.89,
+        "p95": 156.77,
+        "max": 156.77
+      },
+      "host_cpu": {
+        "n": 13,
+        "p50": 82.87,
+        "p95": 93.6,
+        "max": 93.6
+      },
+      "host_tps": {
+        "n": 13,
+        "p50": 2314.61,
+        "p95": 5414.0,
+        "max": 5414.0
+      }
+    },
+    "summary_new_complete_13": {
+      "n": 13,
+      "start": "2026-12-28T11:00:14.901894+00:00",
+      "end": "2026-12-28T14:00:32.007520+00:00",
+      "ok": 1326,
+      "expected": 1326,
+      "complete": 13,
+      "read_error": 0,
+      "timeout": 0,
+      "skipped": 0,
+      "unavailable": 0,
+      "missed": 0,
+      "bus_match": 13,
+      "invocation_match": 13,
+      "duration_s": {
+        "n": 13,
+        "p50": 12.6065,
+        "p95": 35.4876,
+        "max": 35.4876
+      },
+      "native_lower": {
+        "n": 13,
+        "p50": 11.7046,
+        "p95": 23.3529,
+        "max": 23.3529
+      },
+      "tail_upper": {
+        "n": 13,
+        "p50": 0.8978,
+        "p95": 17.7983,
+        "max": 17.7983
+      },
+      "bus_log_after_ms": {
+        "n": 13,
+        "p50": 11.652,
+        "p95": 270.602,
+        "max": 270.602
+      },
+      "cpu_s": {
+        "n": 13,
+        "p50": 9.2923,
+        "p95": 9.8825,
+        "max": 9.8825
+      },
+      "peak_mib": {
+        "n": 13,
+        "p50": 123.89,
+        "p95": 156.77,
+        "max": 156.77
+      },
+      "host_cpu": {
+        "n": 12,
+        "p50": 82.87,
+        "p95": 93.6,
+        "max": 93.6
+      },
+      "host_tps": {
+        "n": 12,
+        "p50": 2297.86,
+        "p95": 3187.64,
+        "max": 3187.64
+      }
+    },
+    "summary_new_incomplete_1": {
+      "n": 1,
+      "start": "2026-12-28T10:45:55.308316+00:00",
+      "end": "2026-12-28T10:45:55.308316+00:00",
+      "ok": 89,
+      "expected": 102,
+      "complete": 0,
+      "read_error": 13,
+      "timeout": 13,
+      "skipped": 0,
+      "unavailable": 0,
+      "missed": 0,
+      "bus_match": 1,
+      "invocation_match": 1,
+      "duration_s": {
+        "n": 1,
+        "p50": 53.0192,
+        "p95": 53.0192,
+        "max": 53.0192
+      },
+      "native_lower": {
+        "n": 1,
+        "p50": 8.7108,
+        "p95": 8.7108,
+        "max": 8.7108
+      },
+      "tail_upper": {
+        "n": 1,
+        "p50": 44.3083,
+        "p95": 44.3083,
+        "max": 44.3083
+      },
+      "bus_log_after_ms": {
+        "n": 1,
+        "p50": 8.778,
+        "p95": 8.778,
+        "max": 8.778
+      },
+      "cpu_s": {
+        "n": 1,
+        "p50": 8.1098,
+        "p95": 8.1098,
+        "max": 8.1098
+      },
+      "peak_mib": {
+        "n": 1,
+        "p50": 151.63,
+        "p95": 151.63,
+        "max": 151.63
+      },
+      "host_cpu": {
+        "n": 1,
+        "p50": 69.64,
+        "p95": 69.64,
+        "max": 69.64
+      },
+      "host_tps": {
+        "n": 1,
+        "p50": 5414.0,
+        "p95": 5414.0,
+        "max": 5414.0
+      }
+    },
+    "queue_vs_full_read": {
+      "monitor_state": "CURRENT",
+      "monitor_failure_count": 0,
+      "monag_coding_agent_ready": {
+        "state": "CURRENT",
+        "observed_at": "urt:v1:instant:2026-12-28T14:13:12.960271Z",
+        "expires_at": "urt:v1:instant:2026-12-28T14:23:12.960271Z",
+        "age_us": 42699861,
+        "status": "READY_CONFIRMED",
+        "evidence_sha256": "468844fcee537f65df9efd1b942acd1f5b3a2712dd5dbf4cfb47e5e32b4bda60"
+      },
+      "willman_controller": {
+        "state": "CURRENT",
+        "observed_at": "urt:v1:instant:2026-12-28T14:05:07.857202Z",
+        "expires_at": "urt:v1:instant:2026-12-28T15:05:07.857201Z",
+        "age_us": 527802930,
+        "unhealthy_sources": 0,
+        "pending_count": 24,
+        "blockers": 7,
+        "sources": 7,
+        "backpressure_active": false,
+        "status": "degraded",
+        "evidence_sha256": "cae9f3125988f6cd68150a0c6141a0686852aa89b1d674e571547fa9d66118ce"
+      },
+      "willman_receipt_ok": true,
+      "execution_allowed": false,
+      "bus_position_zero_based": [
+        182,
+        183
+      ],
+      "bus_sqlite_matches_jsonl": true,
+      "interpretation": "13/13 czystych slotow obserwacji po fb61bf8e-main (w tym :240-:273 raportowane przez wlasciciela oraz :276). Nie stanowi to dowodu realizacji dzialan Reactora: controller Willman jest CURRENT/degraded (pending=24, blockers=7, execution_allowed=false)."
+    },
+    "gaps": [
+      "Brak niezaleznego dowodu wykonania akcji Reactora (execution_allowed=false)",
+      "Brak porownania z identycznym obciazeniem hosta (nie powtarzano naprawy indeksu)"
+    ]
+  },
+  "R02_hostguard_trend": {
+    "priority": "P0",
+    "status": "BASELINE_ONLY_24H_48H_NOT_YET_ELIGIBLE",
+    "boot_time_local": "2026-12-28 10:43:18",
+    "eligible_for_24h_after_local": "2026-12-29 10:43:18 CET",
+    "eligible_for_48h_after_local": "2026-12-30 10:43:18 CET",
+    "trend_points": [
+      {
+        "at_local": "2026-12-28T14:38:47+01:00",
+        "source": "r631-readback",
+        "load": [
+          36.24,
+          42.42,
+          38.99
+        ],
+        "mem_available_kib": 31483324,
+        "swap_used_kib": 19051744,
+        "psi_memory_some_avg10": 14.38,
+        "psi_io_some_avg10": 32.07
+      },
+      {
+        "at_local": "2026-12-28T14:40+01:00",
+        "source": "r631-readback",
+        "load": [
+          37.9,
+          41.98,
+          39.12
+        ],
+        "psi_memory_some_avg10": 0.0,
+        "psi_io_some_avg10": 1.75
+      },
+      {
+        "at_local": "2026-12-28T14:57+01:00",
+        "source": "r631-readback/owner-report",
+        "load": [
+          23.98,
+          27.99,
+          34.19
+        ],
+        "mem_available_kib": 36622444,
+        "swap_used_kib": 19010392,
+        "psi_memory_some_avg10": 0.0,
+        "psi_io_some_avg10": 13.68
+      },
+      {
+        "at_local": "2026-12-28T15:13:40.631914+01:00",
+        "source": "r632-readback-live",
+        "load": [
+          34.06,
+          40.33,
+          40.29
+        ],
+        "mem_available_kib": 37758640,
+        "swap_used_kib": 21404748,
+        "psi_cpu": "some avg10=45.35 avg60=46.20 avg300=42.52 total=6013890006\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "psi_memory": "some avg10=1.30 avg60=0.47 avg300=0.73 total=61262087\nfull avg10=0.90 avg60=0.25 avg300=0.41 total=39718897",
+        "psi_io": "some avg10=5.23 avg60=6.28 avg300=14.75 total=1944307404\nfull avg10=0.78 avg60=0.69 avg300=3.08 total=593239595",
+        "vmstat_1_2": "procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n42  0 21404936 2729140 9185740 27035780  669 1999 28438 15792 46278   63 64 15 17  4  0  0\n45  0 21402716 2690344 9200184 27031016 2688  376 30612 66600 46951 90684 78 16  5  1  0  0",
+        "top5_rss": [
+          "    PID   RSS %CPU COMMAND",
+          "  25554 1976480 10.3 python",
+          "   4156 1928500 107 llama-server",
+          "  15810 1793424 56.7 uvicorn",
+          "3866927 1585176 88.6 node",
+          " 492256 918192 6.6 agy"
+        ],
+        "df_root": "/dev/mapper/ubuntu--vg-ubuntu--lv  1.9T  1.9T   23G  99% /"
+      }
+    ],
+    "usb_xhci_dmar_error_or_disconnect_count": 0,
+    "usb_disconnect_or_reset_count": 0,
+    "usb_note": "55 trafien ogolnego wzorca 'dmar' to wpisy rozruchowe ACPI/DMAR; 0 bledow/rozlaczen/resetow USB/xHCI/DMAR.",
+    "hostguard_service": "Result=success\nExecMainExitTimestamp=Mon 2026-12-28 15:13:01 CET\nExecMainStatus=0",
+    "hostguard_timer": "NextElapseUSecRealtime=Mon 2026-12-28 15:14:00 CET\nLastTriggerUSec=Mon 2026-12-28 15:13:00 CET\nActiveState=active",
+    "gaps": [
+      "Okno 24/48h NOT_YET_ELIGIBLE",
+      "Dysk / 99% (23G wolne)",
+      "Swap wzrosl 19.01 -> 21.4 GiB (bez czyszczenia swap)",
+      "Obciazenie CPU ponownie wzroslo 23.98 -> 34.06"
+    ]
+  },
+  "R03_fabless": {
+    "priority": "P0",
+    "status": "PUBLIC_SELECTOR_CONFIRMED_VERSION_MAPPING_UNKNOWN",
+    "repo_head": "d5dfa38603583a1999f00f9c325111bb53eb0b66",
+    "prs_verified_authenticated_gh": {
+      "#14": {
+        "state": "MERGED",
+        "merge_commit": "101ec2c2f8345ea12441187a20711411315f0fc3",
+        "merged_by": "app/ifuri-validator-agent",
+        "authority": "autonomous-validator-proof",
+        "merged_at": "2026-12-28T11:48:20Z",
+        "ancestor_of_main": true
+      },
+      "#17": {
+        "state": "MERGED",
+        "merge_commit": "89747a5b46305575b98cd36bcf77ba08b4d4db50",
+        "merged_by": "app/ifuri-validator-agent",
+        "authority": "autonomous-validator-proof",
+        "merged_at": "2026-12-28T12:12:12Z",
+        "ancestor_of_main": true
+      },
+      "#18": {
+        "state": "MERGED",
+        "merge_commit": "2ea00e8bed659094d76c9c0730b4867465d560ad",
+        "merged_by": "app/ifuri-validator-agent",
+        "authority": "autonomous-validator-proof",
+        "merged_at": "2026-12-28T12:15:59Z",
+        "ancestor_of_main": true
+      },
+      "#19": {
+        "state": "MERGED",
+        "merge_commit": "d5dfa38603583a1999f00f9c325111bb53eb0b66",
+        "merged_by": "app/ifuri-validator-agent",
+        "authority": "autonomous-validator-proof",
+        "merged_at": "2026-12-28T14:01:51Z",
+        "ancestor_of_main": true
+      }
+    },
+    "remote_note": "Zalogowany gh CLI widzi repo (wczesniejsze 404 w paczce dotyczyly prawdopodobnie dostepu bez uwierzytelnienia/prywatnego repo).",
+    "ticket_016": {
+      "worktree": ".worktrees/ticket-016--dental-camera-return",
+      "branch": "ticket/016-dental-camera-return",
+      "head": "cd425d1",
+      "dirty": [
+        "?? project/ticket-016/"
+      ],
+      "lease_present": false,
+      "status": "WORKTREE_EXISTS_NO_LEASE_UNACCEPTED"
+    },
+    "public_site": {
+      "url": "https://fabless.pl/",
+      "http": 200,
+      "title": "Fabless.pl — wybierz usługę i przygotuj wycenę",
+      "services_displayed": [
+        "Meble na wymiar",
+        "Frezowanie CNC",
+        "Drukowanie",
+        "Drukowanie 3D",
+        "Stomatolog"
+      ],
+      "content_sha256": "813728b90aa012e0363c37a2e7cc8d77d96f0bcfe7ddc81d6b89a506995f00e0",
+      "last_modified": "Mon, 28 Dec 2026 13:38:56 GMT",
+      "etag": "\"6b326670-2c38\"",
+      "assets": [
+        "/site.css?v=2"
+      ],
+      "mapped_git_commit": "UNKNOWN"
+    },
+    "staging_url_in_docs": "UNKNOWN (brak URL staging w docs/DEPLOYMENT-PRIORITIES*)",
+    "gaps": [
+      "Brak przypiecia wersji publicznej fabless.pl do commita",
+      "Staging niezweryfikowany",
+      "ticket-016 nieodebrany (worktree bez leasu, untracked project/ticket-016/)",
+      "Bezpieczenstwo intake/delete/replay na staging/prod niezweryfikowane"
+    ]
+  },
+  "R04_apifit_protos_reko": {
+    "priority": "P0",
+    "status": "MERGED_VERIFIED_PROTOS_UNIT_GAP_CONFIRMED",
+    "prs": {
+      "semcod/apifit#29": {
+        "state": "MERGED",
+        "head": "977add60ebe7327264fe2b0c202ad3bc103dfd69",
+        "merge_commit": "379ff4dae9c1f02deb026c6e22d20d0c30511c11",
+        "merged_by": "app/ifuri-validator-agent",
+        "authority": "autonomous-validator-proof",
+        "merged_at": "2026-12-28T13:40:35Z"
+      },
+      "semcod/apifit#30": {
+        "state": "MERGED",
+        "head": "64b392af56fe54caaa886eee50987189d0382999",
+        "merge_commit": "4c1ecab7991a54d050ce704ed6d2d367cf298f41",
+        "merged_by": "app/ifuri-validator-agent",
+        "authority": "autonomous-validator-proof",
+        "merged_at": "2026-12-28T13:46:26Z"
+      },
+      "semcod/reko#29": {
+        "state": "MERGED",
+        "head": "4d208058001e2f73929661381351cf2a6a3019e9",
+        "merge_commit": "7dc3b632e60296c1115c22c5cc77c8fbb13bf8ca",
+        "merged_by": "tom-sapletta-com",
+        "authority": "manual-owner-override",
+        "merged_at": "2026-12-28T13:44:48Z",
+        "ci_checks": "SUCCESS (test 3.10/3.13, governance, onedev/local-verify)"
+      }
+    },
+    "apifit_pytest": {
+      "venv": "/home/tom/github/semcod/apifit/.venv",
+      "result": "252 passed, 19 subtests passed in 9.03s"
+    },
+    "synthetic_probe": {
+      "apifit_compare_contracts_decisions": {
+        "same_require_true": {
+          "decision": "mapped",
+          "unjustified_material_count": 0
+        },
+        "mismatch_version_require_true": {
+          "decision": "no_fit",
+          "unjustified_material_count": 1
+        },
+        "missing_envelope_require_true": {
+          "decision": "unknown",
+          "unjustified_material_count": 5
+        },
+        "blank_version_require_true": {
+          "decision": "unknown",
+          "unjustified_material_count": 1
+        },
+        "null_version_require_true": {
+          "decision": "unknown",
+          "unjustified_material_count": 1
+        },
+        "legacy_no_envelope_default": {
+          "decision": "mapped",
+          "unjustified_material_count": 0
+        },
+        "unit_ms_vs_s_require_true": {
+          "decision": "no_fit",
+          "unjustified_material_count": 1
+        }
+      },
+      "protos_diff_fields": {
+        "source_file": "/home/tom/github/semcod/protos/scripts/legacy_bridge/diff_engine.py",
+        "normalized_field_params": [
+          "name",
+          "norm_type",
+          "repeated",
+          "required",
+          "origin",
+          "raw_type"
+        ],
+        "mentions_unit": false,
+        "ms_vs_s_in_raw_type_result": "DiffReport(entries=[], readiness=1.0)",
+        "entries_count": 0,
+        "has_unit_gap": true
+      }
+    },
+    "gaps": [
+      "Protos scripts/legacy_bridge/diff_engine.py: NormalizedField nie ma pola unit; diff_fields(int(ms), int(s)) zwraca DiffReport(entries=[], readiness=1.0) — luka jednostek nadal OTWARTA.",
+      "ApiFit P01: duplication.toon.yaml ma files_scanned=0 (false-clean), diagit-audit.json incomplete=true — wymaga kwalifikacji.",
+      "Reko #29 ma manual-owner-override (bez recenzji niezaleznego Validatora)."
+    ]
+  },
+  "R05_sorust_twinapi_testwins": {
+    "priority": "P1",
+    "status": "READBACK_OK_BENCHMARK_AND_REGISTRY_PENDING",
+    "sorust_43": {
+      "state": "MERGED",
+      "head": "ed5dfcf273f991ee2482e66259ba4bd576f05f13",
+      "merge_commit": "2feab5a0d0b66a8ad76c53e8e13ba71e4b19f2e7",
+      "merged_by": "app/ifuri-validator-agent",
+      "authority": "autonomous-validator-proof",
+      "merged_at": "2026-12-28T13:33:22Z",
+      "checks": {
+        "governance / enforce": "SUCCESS",
+        "governance / remote lifecycle": "SUCCESS",
+        "php-parity / native-worker-fallback": "SUCCESS",
+        "privacy-audit / matrix-and-alerts": "SUCCESS"
+      },
+      "pyproject_version": "0.1.0",
+      "installed_in_sorust_venv": "0.1.0",
+      "installed_in_miniconda": false,
+      "benchmark_rerun": "NOT_RUN (obciazenie hosta)",
+      "arm64_debian_php_ffi_benchmark": "NOT_RUN"
+    },
+    "twinapi_4": {
+      "state": "MERGED",
+      "head": "09bdb96d0215ef6a61703ae50abd9658b44663c0",
+      "merge_commit": "dfb75203258e8a7c4d3a4b0b7b085c9bbda3cbb0",
+      "merged_by": "tom-sapletta-com",
+      "authority": "manual-owner-override",
+      "merged_at": "2026-12-28T13:39:29Z",
+      "ci_checks": "SUCCESS (test)",
+      "direct_pr_registry_entry": "NOT_FOUND in wellmanifest/merge, .config/subactor, coding-agent schema/tests (exact deployed Validator registry path UNKNOWN)"
+    },
+    "testwins_41_42_ref": "testwins#41 (392b2b2) + testwins#42 (e4694492) merged autonomous-validator-proof; physical RPi/Tauri/MaskService NOT_RUN"
+  },
+  "R06_owner_metadata_decisions": {
+    "priority": "P0",
+    "status": "READONLY_METADATA_COLLECTED",
+    "miniconda_planfile": {
+      "version": "0.1.132",
+      "location": "/home/tom/miniconda3/lib/python3.13/site-packages",
+      "editable_url": "file:///home/tom/github/semcod/planfile"
+    },
+    "miniconda_regix": {
+      "version": "0.1.15",
+      "location": "/home/tom/.local/lib/python3.13/site-packages",
+      "editable_url": "file:///home/tom/github/semcod/regix"
+    },
+    "subactor_subllm": {
+      "repo_head": "8dd08cb21160eb71859bcc6a7faa285661b21482",
+      "pyproject_name": "subactor-subllm",
+      "pyproject_version": "1.14.0",
+      "latest_git_tag": "v1.14.0",
+      "pypi_subactor_subllm_latest": "1.4.2",
+      "pypi_legacy_subllm_latest": "0.4.0",
+      "installed_in_miniconda": false
+    },
+    "maskservice_viewer_branch": {
+      "repo": "/home/tom/github/maskservice/viewer",
+      "branch": "ticket/28778-own-standards",
+      "head": "1afa2da",
+      "merged_in_main": false,
+      "action": "NOT_REMOVED (owner decision required)"
+    },
+    "maskservice_stacknet_branch_same_ticket": {
+      "repo": "/home/tom/github/maskservice/stacknet",
+      "branch": "ticket/28778-fix-sntp-rtc-i2c-lock-and-oql-health",
+      "merged_in_main": false
+    },
+    "twinstudio_worktrees": [
+      "/home/tom/github/digitaltwin-run/twinstudio b9cc798 [main]",
+      "/home/tom/github/digitaltwin-run/twinstudio/.worktrees/ticket-004--native-governance fd0ab2e [ticket/004-native-governance]",
+      "/home/tom/github/digitaltwin-run/twinstudio/.worktrees/ticket-005--cad-process-guards fd0ab2e [ticket/005-cad-process-guards]"
+    ],
+    "uncrash_service": {
+      "load_state": "loaded",
+      "active_state": "active",
+      "sub_state": "running",
+      "release": "c77258ee80ee84cf6212aa73ee16c3d762667dc6",
+      "action": "read-only; no changes"
+    },
+    "semcod_intent": {
+      "status": "CONFIG_HYPOTHESIS_UNVERIFIED",
+      "note": "Nie odczytywano .env; brak niezaleznej weryfikacji hipotezy o 22 brakujacych kluczach."
+    }
+  },
+  "R07_oqllm_agent_telemetry": {
+    "priority": "P1",
+    "status": "LOCAL_SURVEY_COMPLETE_RUNTIME_NOT_RUN",
+    "local_repos_present": {
+      "semcod/agent-telemetry": {
+        "head": "31ec071",
+        "note": "Istnieje lokalnie; dzialajace kolektory Codex/Claude Code/OpenCode/Antigravity/Gateway; schemat semcod.agent-telemetry/observation/v1; panel 127.0.0.1 GET-only; TODO: at-01..at-07 [x], at-08 [ ]."
+      },
+      "oqllm/user": {
+        "head": "9d1a37b",
+        "note": "Istnieje lokalnie; README opisuje portal user.oqllm.com, klucze oqllm_live_*, limity RPM/dzienne, sync z SubLLM 8788 /v1/usage."
+      },
+      "oqllm/oqllm": {
+        "head": "a79557a",
+        "branch": "feat/uribus-assessment",
+        "note": "Lokalny proxy LLM (proposals only, bez execute endpoint)."
+      },
+      "twinerd/twinerd": {
+        "head": "7e55b8f",
+        "dirty_files": 21,
+        "note": "Nie dotykano brudnego drzewa roboczego."
+      }
+    },
+    "official_usage_quota_sources": {
+      "openai_api": "Admin API (/v1/organization/usage/completions, costs); wymaga Admin API key; osobne od subskrypcji ChatGPT/Codex.",
+      "anthropic_api": "Admin API beta (/v1/organizations/analytics/usage, /cost, Anthropic Admin API key); legacy /v1/organizations/cost_report; osobne od subskrypcji Claude.",
+      "cursor": "Admin API (POST /teams/spend, POST /teams/filtered-usage-events, daily-usage-data, GET /v2/teams/billing-items); tylko dla planow Team/Enterprise.",
+      "z_ai_coding_plan": "UNKNOWN (dedykowany endpoint coding plan istnieje, ale publiczne API limitu/quota nieudokumentowane; podglad w konsoli).",
+      "google_antigravity": "UNKNOWN zewnetrznie (brak publicznego API/OAuth scope; wylacznie /usage w CLI lub Settings > Models)."
+    },
+    "fictional_sample_file": "r07_oqllm_fictional_sample.json"
+  },
+  "R08_maskservice_testwins": {
+    "priority": "P1",
+    "status": "HOLD_PHYSICAL_NOT_RUN",
+    "note": "Testwins #41 (392b2b2) i #42 (e4694492) scalone (autonomous-validator-proof wg r6.31). Fizyczny RPi/Tauri/MaskService NOT_RUN; viewer ticket/28778-own-standards niescalony (decyzja wlasciciela)."
+  },
+  "R09_anonflow": {
+    "priority": "P0",
+    "status": "HOLD_NO_TRANSFER_PROOF",
+    "local_head": "e53a9945f9d101bcc51973723ac3c9b2eafc8313",
+    "untracked": [
+      "?? anonflow.zip"
+    ],
+    "pr_9": {
+      "state": "MERGED",
+      "head": "5c400e5b4c4b5eb9c5ce254126b6638cbd1999d1",
+      "merged_by": "app/ifuri-validator-agent",
+      "merged_at": "2026-12-28T06:47:36Z"
+    },
+    "note": "Brak dowodu realnego transferu syntetycznego; wymaga zatwierdzonego zakresu."
+  },
+  "owner_decisions_open": [
+    "PyPI Trusted Publisher dla subactor-subllm (source/tag 1.14.0 vs PyPI 1.4.2; legacy subllm 0.4.0).",
+    "Wersja Regix w ~/.local/lib/python3.13/site-packages (0.1.15 vs deklarowane 0.1.34) — nie wykonywano pip.",
+    "MaskService viewer branch ticket/28778-own-standards (1afa2da) i stacknet branch ticket/28778-... — niescalone, nie usuwano.",
+    "Fabless: przypiecie publicznej wersji fabless.pl do commita, URL/odbiór staging, ticket-016 (worktree bez leasu).",
+    "TwinStudio: worktree ticket-004--native-governance i ticket-005--cad-process-guards — kolizja/decyzja wlasciciela.",
+    "uncrash.service (c77258ee) oraz wpis digitaltwin-run/twinapi w docelowym rejestrze direct-pr.",
+    "MaskService decyzja elektryczna RJ45 / testy fizyczne RPi/Tauri.",
+    "AnonFlow: zgoda na zakres pojedynczego transferu syntetycznego.",
+    "Dysk / jest w 99% zapelniony (23 GB wolne) — decyzja o sprzataniu / fixos."
+  ],
+  "discrepancies": [
+    "Planfile w miniconda3: odczyt na zywo pokazuje 0.1.132 (editable z /home/tom/github/semcod/planfile, zgodnie z r6.31), podczas gdy raport wlasciciela w paczce r6.32 deklarowal 0.1.131.",
+    "prototypowanie/fabless: zalogowany gh CLI widzi repo i PR #14/#17/#18/#19 (wszystkie MERGED przez app/ifuri-validator-agent), podczas gdy paczka r6.32 notowala 404 (prawdopodobnie brak uwierzytelnienia).",
+    "URTLog API: bazowy unit file wskazuje e4fec870..., a drop-in ustawia fb61bf8e-main (potwierdzone w /proc/2087626/environ); /health trwa 1.1-56.1 ms (nie 1.5 ms jako stala i nie jest to p95 odczytu).",
+    "Czyste sloty URTLog/Reactor: po fb61bf8e-main jest juz 13/13 czystych slotow (:240..:276), nie tylko 12/12 (:240..:273).",
+    "Regix 0.1.15 jest zainstalowany w ~/.local/lib/python3.13/site-packages (editable), nie w site-packages minicondy.",
+    "subactor/subllm vs subllm: na PyPI istnieja dwie nazwy pakietow (subactor-subllm 1.4.2 vs legacy subllm 0.4.0); w repo jest subactor-subllm 1.14.0.",
+    "semcod/agent-telemetry, oqllm/oqllm, oqllm/user, twinerd/twinerd istnieja lokalnie mimo 404 w paczce (prawdopodobnie prywatne).",
+    "dmesg / journalctl -k: 55 trafien ogolnego wzorca 'dmar' to wpisy ACPI/DMAR startu systemu; rzeczywistych bledow/rozlaczen/resetow USB/xHCI/DMAR jest 0."
+  ],
+  "addendum_1530": {
+    "captured_at_local": "2026-12-28T15:32:23.589699+01:00",
+    "protos_pr_20": {
+      "repo": "semcod/protos",
+      "pr": 20,
+      "branch": "ticket/005-detect-unit-mismatch",
+      "head_sha": "c5779f2fc3f298c6cf4921ddedb3a403df6c7feb",
+      "state": "OPEN",
+      "onedev_local_verify": "FAILURE",
+      "ownership_note": "Aktywny worktree innego writera — nie dotykano, nie przejmowano, nie komentowano PR.",
+      "synthetic_probe_summary": {
+        "ms_vs_s": {
+          "readiness": 0.0,
+          "kinds": [
+            "UNIT_MISMATCH"
+          ]
+        },
+        "missing_unit_on_proto": {
+          "readiness": 0.0,
+          "kinds": [
+            "UNIT_MISMATCH"
+          ]
+        },
+        "same_unit_ms_ms": {
+          "readiness": 1.0,
+          "kinds": []
+        },
+        "missing_field_in_proto": {
+          "readiness": 0.0,
+          "kinds": [
+            "MISSING_IN_PROTO"
+          ]
+        },
+        "normalized_json_vs_proto": {
+          "readiness": 0.5,
+          "kinds": [
+            "UNIT_MISMATCH"
+          ]
+        }
+      },
+      "probe_file": "r04_protos_pr20_probe.json"
+    },
+    "observer_slots_refresh": {
+      "latest_seq": 282,
+      "monitor_state": "CURRENT",
+      "failure_count": 0,
+      "history_complete_slots": 15,
+      "new_slots_ge_276": [
+        {
+          "seq": 282,
+          "read": 102,
+          "counts": {
+            "EMPTY": 95,
+            "NOT_QUERIED": 2,
+            "OBSERVED": 7
+          },
+          "failures": 0,
+          "timeouts": 0,
+          "elapsed_seconds": 14.255319,
+          "observed": "urt:v1:instant:2026-12-28T14:30:17.241886Z",
+          "missed": 0,
+          "pin": "f34353015daab491469e7cfb00bf3297dae8d047bf1c122612eb53fa08cc3fe5"
+        },
+        {
+          "seq": 279,
+          "read": 102,
+          "counts": {
+            "EMPTY": 95,
+            "NOT_QUERIED": 2,
+            "OBSERVED": 7
+          },
+          "failures": 0,
+          "timeouts": 0,
+          "elapsed_seconds": 13.768864,
+          "observed": "urt:v1:instant:2026-12-28T14:15:16.693899Z",
+          "missed": 0,
+          "pin": "e39e94769da5a0d7ed9a17e113534b8ce08fb2b3842969b92443cc419efaa3e6"
+        },
+        {
+          "seq": 276,
+          "read": 102,
+          "counts": {
+            "EMPTY": 96,
+            "NOT_QUERIED": 2,
+            "OBSERVED": 6
+          },
+          "failures": 0,
+          "timeouts": 0,
+          "elapsed_seconds": 28.360388,
+          "observed": "urt:v1:instant:2026-12-28T14:00:32.00752Z",
+          "missed": 0,
+          "pin": "371c54bcc32414e6fb1a34441b5fd48be14f35fcedb617eaddaa6fce3388545a"
+        }
+      ],
+      "monag_coding_agent_ready": {
+        "state": "STALE",
+        "observed_at": "urt:v1:instant:2026-12-28T14:28:59.446908Z",
+        "expires_at": "urt:v1:instant:2026-12-28T14:38:59.446908Z",
+        "age_us": 187340805,
+        "status": "READY_CONFIRMED",
+        "evidence_sha256": "e774da298b52a9a4da45e3132a0df85e2adf72cc5411ff58f60ce63139d9e836"
+      },
+      "willman_controller": {
+        "state": "CURRENT",
+        "observed_at": "urt:v1:instant:2026-12-28T14:05:07.857202Z",
+        "expires_at": "urt:v1:instant:2026-12-28T15:05:07.857201Z",
+        "age_us": 1618930511,
+        "unhealthy_sources": 0,
+        "backpressure_active": false,
+        "sources": 7,
+        "blockers": 7,
+        "pending_count": 24,
+        "status": "degraded",
+        "evidence_sha256": "cae9f3125988f6cd68150a0c6141a0686852aa89b1d674e571547fa9d66118ce"
+      },
+      "execution_allowed": false
+    },
+    "host_snapshot_refresh": {
+      "at_local": "2026-12-28T15:32:07.513734+01:00",
+      "loadavg": "21.21 20.79 28.21 9/9351 198556",
+      "mem_available_kib": 38837096,
+      "swap_used_kib": 21422000,
+      "psi_memory": "some avg10=0.05 avg60=0.06 avg300=0.06 total=64876526",
+      "psi_io": "some avg10=9.29 avg60=12.94 avg300=8.76 total=2052476839",
+      "df_root": "/dev/mapper/ubuntu--vg-ubuntu--lv  1.9T  1.9T   23G  99% /"
+    },
+    "zero_new_ids_correction": "Dotyczy wylacznie kanonicznych zadan Atlasu (256), nie natywnych ticketow raportowych w repo."
+  }
+}
