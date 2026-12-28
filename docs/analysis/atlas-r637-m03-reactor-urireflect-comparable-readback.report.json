@@ -1,0 +1,149 @@
+{
+  "schema": "atlas-r637-m03-reactor-urireflect-comparable-readback/v1",
+  "release": "r6.37",
+  "review_label": "M03",
+  "ticket": "ticket-053",
+  "source_revision": "3ea70fdadedfec52247bc118b13f0ea3c2a77e04",
+  "captured_at": "2026-12-28T19:46:00Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "real_models": "NOT_RUN",
+  "observer_stability_progression": [
+    {
+      "window": "pre-fix :234",
+      "clean_slots": "2/102",
+      "timeouts": 22,
+      "skipped": 78,
+      "duration_s": null,
+      "read_errors": null,
+      "budget_exhausted": null,
+      "execution_allowed": false
+    },
+    {
+      "window": "pre-fix :237",
+      "clean_slots": "89/102",
+      "timeouts": 13,
+      "skipped": 0,
+      "duration_s": null,
+      "read_errors": null,
+      "budget_exhausted": null,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.32/r6.34 baseline :240..:282",
+      "clean_slots": "15/15",
+      "timeouts": 0,
+      "skipped": 0,
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.35 baseline :240..:324",
+      "clean_slots": "29/29",
+      "duration_s": {
+        "p50": 9.76,
+        "p95": 35.49,
+        "max": 42.93
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.37 live read-only :240..:342",
+      "clean_slots": "35/35",
+      "durations_measured": 35,
+      "first_slot_seq": 240,
+      "first_slot_at": "urt:v1:instant:2026-12-28T11:00:14.949232Z",
+      "last_slot_seq": 342,
+      "last_slot_at": "urt:v1:instant:2026-12-28T19:30:12.780344Z",
+      "duration_s": {
+        "min": 5.47,
+        "p50": 9.37,
+        "p95": 30.31,
+        "max": 35.78
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "reactions_done": 114,
+      "reactions_total": 114,
+      "execution_allowed": false
+    }
+  ],
+  "latest_agents_snapshot_slot_342": {
+    "authority": false,
+    "bindings": {
+      "MATCH": 17,
+      "STALE": 51,
+      "NOT_OBSERVED": 33,
+      "NO_ENTRY": 2
+    }
+  },
+  "historical_benchmark_eval": {
+    "schema": "urireactor.benchmark/v1",
+    "authority": "observation_only_no_execution_grant",
+    "grants_execution_authority": false,
+    "real_models": "NOT_RUN",
+    "production_soak_24h": "NOT_RUN",
+    "status": "COMPLETE",
+    "conditions_digest": "sha256:96d830eea748988e28015b38854a607ad655a409b38139c8408fc0d91e0210e1",
+    "arm_digest": "sha256:2f92ce912fbb85e4ff08972e250e5ec40d386ce50647fdd65d77fa55c593f272",
+    "sample_digest": "sha256:0ba9c3cc07debb9098efc6b7d7e21aa06c228373def15afb0057ae5739d448ca",
+    "expected": 6,
+    "missing": 0,
+    "unreviewed": 0,
+    "reviewed": 6,
+    "answered": 6,
+    "abstained": 0,
+    "tp": 5,
+    "tn": 1,
+    "fp": 0,
+    "fn": 0,
+    "coverage": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "abstention": 0.0,
+    "repeated_executions": 0,
+    "false_causal_links": 0,
+    "cold_load_ms": {
+      "sum": null,
+      "samples": 0
+    },
+    "warm_ms": {
+      "sum": null,
+      "samples": 0
+    },
+    "cost_micro_usd": {
+      "sum": null,
+      "samples": 0
+    }
+  },
+  "manual_interventions_classification": {
+    "autonomous_validator_proof_examples": [
+      "semcod/redup#55",
+      "semcod/redup#57",
+      "semcod/apifit#36",
+      "semcod/apifit#37",
+      "semcod/apifit#38",
+      "semcod/planfile#672",
+      "semcod/planfile#673",
+      "uritime/urireactor#52",
+      "prototypowanie/fabless#22",
+      "prototypowanie/fabless#23",
+      "cotutorial/cotutorial#341"
+    ],
+    "manual_owner_override_examples": [
+      "semcod/protos#20",
+      "semcod/protos#21"
+    ]
+  },
+  "test_verification": {
+    "urireactor_benchmark_tests": "Ran 9 tests in 0.008s OK",
+    "wellmanifest_uribench_pytest": "15 passed, 30 subtests passed in 0.52s"
+  }
+}
