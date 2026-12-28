@@ -1,0 +1,156 @@
+{
+  "schema": "atlas-r635-k06-urireflect-readback/v1",
+  "release": "r6.35",
+  "ticket": "ticket-051",
+  "review_label": "K06",
+  "source_revision": "143a28ebde6cf393ff1f8232e848ecd26879a12f",
+  "captured_at": "2026-12-28T18:11:48Z",
+  "canonical_register_sha256": "a70a9b22be1c99de0fa69a37ee802b82cf33d468c1294b542b4c9b84b137317c",
+  "canonical_projects": 104,
+  "canonical_tasks": 256,
+  "canonical_criteria": 564,
+  "B_protected_acceptance": "0/44 HOLD",
+  "new_canonical_ids_created": 0,
+  "new_tickets_note": "ticket-051 is a native repository report ticket in uritime/urireactor; 0 new canonical Atlas IDs were created.",
+  "production_gate": "HOLD",
+  "execution_authority": false,
+  "auto_import": false,
+  "docs_adoption_note": "uritime/urireactor lacks .governance/docs.json (pre-existing repo-level DOCS_ADOPTION finding, identical to merged PR #50); outside ticket-051 allowedPaths.",
+  "observer_stability_progression": [
+    {
+      "window": "pre-fix :234",
+      "clean_slots": "2/102",
+      "timeouts": 22,
+      "skipped": 78,
+      "execution_allowed": false,
+      "notes": "Baseline before fb61bf8e-main drop-in fix (reported in atlas-r632-readback)."
+    },
+    {
+      "window": "pre-fix :237",
+      "clean_slots": "89/102",
+      "timeouts": 13,
+      "skipped": 0,
+      "execution_allowed": false,
+      "notes": "Partial recovery before fb61bf8e-main drop-in fix (reported in atlas-r632-readback)."
+    },
+    {
+      "window": "r6.32/r6.34 baseline :240..:282",
+      "clean_slots": "15/15",
+      "timeouts": 0,
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false,
+      "notes": "Preserved baseline from atlas-r632-readback addendum (102/102 ok per slot)."
+    },
+    {
+      "window": "r6.35 live verified :240..:324",
+      "clean_slots": "29/29",
+      "total_done_slots": 29,
+      "last_slot_seq": 324,
+      "last_slot_observed_at": "urt:v1:instant:2026-12-28T18:00:23.998166Z",
+      "duration_p50_s": 9.76,
+      "duration_p95_s": 35.49,
+      "duration_max_s": 42.93,
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false,
+      "notes": "Read-only query of monitor.sqlite outbox seq>=240 executed via signed CoTutorial DAG run_atlas-r635-ops-verification_087fb220."
+    }
+  ],
+  "historical_comparison_k01_to_k06": [
+    {
+      "label": "K01",
+      "domain": "semcod/redup push CI",
+      "prior_misleading_or_false_clean_signal": "6 consecutive green-PR / red-main push pairs (#48-#54 since 2026-12-08) and unqualified local #35 report (309 passed / 19 skipped) before pytest collection.",
+      "qualified_detection_and_outcome": "Exact GOV-SYNC-001 root cause isolated to stale project/ticket-008/README.md projection; resolved by sibling PR #55 (3a11c41f319b3569378ec43948efcf10ff3ef6cb). Native GitHub Actions push Locked tests run 52352713711 succeeded on both test (3.10) and test (3.13).",
+      "merge_or_ci_classification": "independent-native-ci-success",
+      "grants_execution_authority": false
+    },
+    {
+      "label": "K02",
+      "domain": "semcod/apifit + semcod/protos parity",
+      "prior_misleading_or_false_clean_signal": "duplication.toon.yaml files_scanned=0 false-clean, silent top-level envelope mapped verdict, missing nested items.unit check, and Protos normalizer missing unit/requiredness mismatch detection.",
+      "qualified_detection_and_outcome": "semcod/apifit #29/#30/#33/#34/#36 preserved (#36 aa013399 merged autonomously by app/ifuri-validator-agent). semcod/protos #20 (UNIT_MISMATCH, bbefa53) and #21 (REQUIRED_MISMATCH, 53958c7d878f46992a43f3db23e1698c82e95eda) merged as manual-owner-override (tom-sapletta-com); targeted tests 46 passed in 0.19s on main.",
+      "merge_or_ci_classification": "mixed (apifit#36 autonomous; protos#20/#21 manual-owner-override)",
+      "grants_execution_authority": false
+    },
+    {
+      "label": "K03",
+      "domain": "semcod/planfile #671 & isolated version parity",
+      "prior_misleading_or_false_clean_signal": "Stale editable metadata remnants (0.1.129/0.1.131) shadowing active miniconda3 planfile 0.1.132.",
+      "qualified_detection_and_outcome": "semcod/planfile#671 (974e16de) preserved; miniconda3 planfile resolves 0.1.132 and :18769/ready returns HTTP 200. Untouched isolated envs reported read-only: urireactor/.venv planfile 0.1.129 (protected by runtime.sha256) and ~/.local/lib/python3.13/site-packages/regix-0.1.15.dist-info.",
+      "merge_or_ci_classification": "read-only-verified",
+      "grants_execution_authority": false
+    },
+    {
+      "label": "K04",
+      "domain": "semcod/agent-telemetry offline synthetic suite",
+      "prior_misleading_or_false_clean_signal": "Unverified observation/v1 schema status without fresh offline test readback.",
+      "qualified_detection_and_outcome": "main (31ec071) clean before and after CoTutorial offline probe: 171 passed in 7.64s using synthetic fixtures only; zero real sessions or secrets read.",
+      "merge_or_ci_classification": "read-only-verified",
+      "grants_execution_authority": false
+    },
+    {
+      "label": "K05",
+      "domain": "prototypowanie/fabless Marketplace proof-of-fit",
+      "prior_misleading_or_false_clean_signal": "Brief-required flow conflating illustrative price or author claim with verified hardware fit.",
+      "qualified_detection_and_outcome": "prototypowanie/fabless#23 (ticket-026, head be6fbf15e24b39adc78e2bb0155d76d48c69d101) merged autonomously by app/ifuri-validator-agent as 3e521b6a4175ae033ce36e2b194a7ee07b11c109. ticket-016 and production remain HOLD.",
+      "merge_or_ci_classification": "autonomous-validator-proof",
+      "grants_execution_authority": false
+    },
+    {
+      "label": "K06",
+      "domain": "CoTutorial operational verification & fault isolation",
+      "prior_misleading_or_false_clean_signal": "Lumping unrelated host/service alerts together with Reactor observer health or treating /health latency as full-read p95.",
+      "qualified_detection_and_outcome": "CoTutorial watch --once (run_watch_5c9ab55c, 4/4 HTTP 200, 5 events mirrored to urtlog) and signed DAG atlas-r635-ops-verification (run_atlas-r635-ops-verification_087fb220, 6/6 passed, digest sha256:0d6b4e5dc5fa657aa9c4ea5a98e4a7f71c2dc364cc4c2482db9cf3fde89ef9ca) cleanly isolated remote onmykey-monitor HTTP 403 /favicon.ico and subactor-host-doctor platform_main_sync (#872 dirty .env.example) from Reactor 29/29 observer health.",
+      "merge_or_ci_classification": "signed-cotutorial-evidence-only",
+      "grants_execution_authority": false
+    }
+  ],
+  "cotutorial_receipt": {
+    "run_id": "run_atlas-r635-ops-verification_087fb220",
+    "watch_run_id": "run_watch_5c9ab55c",
+    "digest": "sha256:0d6b4e5dc5fa657aa9c4ea5a98e4a7f71c2dc364cc4c2482db9cf3fde89ef9ca",
+    "plan_sha256": "1ce5f4a6bfb10ac98155c3b63849f07a8b5c8853c270f637b5c7d45043256900",
+    "overall_status": "completed",
+    "passed_steps": 6,
+    "total_steps": 6,
+    "signature_note": "signed with the stored PersonAuth session: evidence only, never approval"
+  },
+  "host_snapshot": {
+    "load_average_recent": [25.67, 32.95, 27.06],
+    "load_average_at_cotutorial_spike": [53.06, 37.73, 24.21],
+    "df_root_avail_gb": 28,
+    "df_root_pct": "99%",
+    "ram_total": "61Gi",
+    "ram_available_at_probe": "29Gi",
+    "swap_used_at_probe": "21Gi",
+    "swap_total": "55Gi",
+    "psi_memory_avg10": "some=0.01 full=0.00",
+    "psi_io_avg10": "some=3.76 full=0.02",
+    "failed_systemd_units": [
+      {
+        "unit": "onmykey-monitor.service",
+        "cause": "Remote nginx (217.160.250.222) returned HTTP/2 403 for https://onmykey.com/favicon.ico (root / HTTP/2 200, TLS valid 73.9d).",
+        "mutated": false
+      },
+      {
+        "unit": "subactor-host-doctor.service",
+        "cause": "platform_main_sync: /home/tom/github/subactor/platform at 131c09ef404a behind origin/main f20e9b28e8e6 (PR #872 teniss.pl) with dirty .env.example and .planfile/config.yaml.",
+        "mutated": false
+      }
+    ]
+  },
+  "open_owner_decisions": [
+    "subactor/validator-agent local-validator promotion drift: live 7811ab8c (541 repos) vs main 2a40e691 (586 repos); requires owner receipt for manual-owner-override merges #1151-#1156.",
+    "subactor/onedev-agent ticket-1300 serialization blocking PR 2 for semcod/protos offline pytest.",
+    "Isolated env versions: ~/.local/lib/python3.13/site-packages/regix-0.1.15.dist-info and urireactor/.venv planfile 0.1.129 (protected by runtime.sha256).",
+    "digitaltwin-run/twinpart rj45-molex-85513-5013 unshielded retention pad 9 PCB decision.",
+    "prototypowanie/fabless ticket-016 (no lease), staging verification, and production HOLD.",
+    "anonflow-com/anonflow-handoff synthetic transfer scope approval.",
+    "subactor/platform dirty .env.example and .planfile/config.yaml blocking platform_main_sync to f20e9b2 (#872).",
+    "onmykey.com remote nginx HTTP/2 403 on /favicon.ico.",
+    "app.heyasa.com cutover (planned 2026-12-29 ~08:30 CET) and pay.heyasa.com DNS.",
+    "Root disk / at 99% (28G free) — HOLD on increasing host load."
+  ]
+}
