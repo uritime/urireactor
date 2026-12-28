@@ -104,6 +104,15 @@ LEGACY_TICKET_CARRIER_KEYS = frozenset({
     "requiredFiles",
     "root",
 })
+LEGACY_REGISTRATION_PATHS = frozenset({
+    "AGENTS.md",
+    "GEMINI.md",
+    ".governance/manifest.json",
+    ".governance/standard-requirements.json",
+    ".governance/standard-packs.json",
+    ".governance/docs.json",
+    ".governance/local-ci-publication.json",
+})
 DEFAULT_IGNORE = (
     "TODO.md",
     "project/TICKETS.md",
@@ -602,6 +611,71 @@ def _is_safe_repo_relpath(rel: object) -> bool:
     return not any(part in ("", ".", "..") for part in parts)
 
 
+def _run_git_bytes(root: Path, *arguments: str) -> bytes | None:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *arguments],
+            capture_output=True,
+            check=False,
+            timeout=20,
+            env=detached_git_env(),
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
+def _verify_legacy_registration_lock(primary_root: Path, base_sha: str) -> bool:
+    """Accept only the closed baseline registration inventory committed at base_sha."""
+    lock_raw = _run_git_bytes(primary_root, "show", f"{base_sha}:.governance/manifest.lock.json")
+    if lock_raw is None:
+        return False
+    try:
+        lock = _read_strict_json_bytes(lock_raw)
+    except (ValueError, UnicodeError):
+        return False
+    standard = lock.get("standard")
+    managed = lock.get("managedFiles")
+    if not (
+        set(lock) == {"schema", "standard", "managedFiles"}
+        and lock.get("schema") == "new-project.lock/v1"
+        and isinstance(standard, dict)
+        and set(standard) == {"id", "sourceRepository", "sourceRevision", "version", "publicationStatus"}
+        and standard["id"] == standard["sourceRepository"] == "wellmanifest/new-project"
+        and standard["publicationStatus"] == "published"
+        and isinstance(standard["version"], str)
+        and WELLMAN_SCAFFOLD_VERSION_RE.fullmatch(standard["version"]) is not None
+        and isinstance(standard["sourceRevision"], str)
+        and SHA40_RE.fullmatch(standard["sourceRevision"]) is not None
+        and isinstance(managed, dict)
+        and set(managed) in (LEGACY_REGISTRATION_PATHS, LEGACY_REGISTRATION_PATHS - {"GEMINI.md"})
+    ):
+        return False
+    for relative in sorted(LEGACY_REGISTRATION_PATHS | {".governance/manifest.lock.json"}):
+        raw_tree = _run_git_bytes(primary_root, "ls-tree", "-z", base_sha, "--", relative)
+        if not raw_tree:
+            return False
+        records = [item for item in raw_tree.split(b"\0") if item]
+        if len(records) != 1:
+            return False
+        meta, sep, rec_path = records[0].partition(b"\t")
+        if not sep or rec_path != relative.encode("utf-8"):
+            return False
+        parts = meta.split(b" ")
+        if len(parts) != 3 or parts[0] not in (b"100644", b"100755") or parts[1] != b"blob":
+            return False
+        content = _run_git_bytes(primary_root, "show", f"{base_sha}:{relative}")
+        if content is None:
+            return False
+        if relative in managed and (
+            not isinstance(managed[relative], str)
+            or SHA64_RE.fullmatch(managed[relative]) is None
+            or hashlib.sha256(content).hexdigest() != managed[relative]
+        ):
+            return False
+    return True
+
+
 def _verify_bootstrap_base_governance(primary_root: Path, base_sha: str, kind: str) -> bool:
     if kind == "fresh":
         entries = nul_records(
@@ -638,10 +712,13 @@ def _verify_bootstrap_base_governance(primary_root: Path, base_sha: str, kind: s
     if ".governance/manifest.json" not in entries:
         return len(entries) == 0
     if {
-        ".governance/manifest.lock.json",
         ".governance/manifest.base.json",
         ".governance/package-manifest.json",
     } & entries:
+        return False
+    if ".governance/manifest.lock.json" in entries and not _verify_legacy_registration_lock(
+        primary_root, base_sha
+    ):
         return False
     doc = _read_strict_json_bytes(
         run_git(primary_root, "show", f"{base_sha}:.governance/manifest.json").encode(

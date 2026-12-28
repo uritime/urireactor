@@ -1123,6 +1123,67 @@ refs_highest() {
   printf '%s' "$highest_ref"
 }
 
+# Terminal receipt registries in git-common-dir record merged/closed tickets
+# that may predate committed project/ticket-* directories on the target branch
+# (for example after standard adoption). Keep the high-water floor above every
+# validated ticket-NNN identity recorded there so allocation never reuses a
+# terminal ticket number that governance_check.py resolves as inactive.
+terminal_receipts_highest() {
+  local resolver candidates=()
+  if [[ -n "$STANDARD_ADOPTION_PLAN" && -n "${ALLOCATOR_PACKAGE_ROOT:-}" ]]; then
+    candidates=("$ALLOCATOR_PACKAGE_ROOT/scripts/ticket_activity.py")
+  fi
+  candidates+=(.governance/ticket_activity.py scripts/ticket_activity.py)
+  for resolver in "${candidates[@]}"; do
+    [[ -f "$resolver" && ! -L "$resolver" ]] && break
+  done
+  if [[ ! -f "$resolver" || -L "$resolver" ]]; then
+    printf '0'
+    return 0
+  fi
+  PYTHONDONTWRITEBYTECODE=1 python3 - "$resolver" <<'PYRECEIPTS'
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+root = Path.cwd()
+resolver = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("new_project_ticket_activity", resolver)
+if spec is None or spec.loader is None:
+    print("GOV-TICKET-LOCK-002: managed ticket activity resolver could not be loaded.", file=sys.stderr)
+    sys.exit(4)
+module = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = module
+spec.loader.exec_module(module)
+try:
+    policy = module.load_policy(root)
+except module.ActivityPolicyMissing:
+    print("0")
+    sys.exit(0)
+except module.ActivityError as error:
+    print(f"GOV-TICKET-LOCK-002: ticket activity policy is invalid: {error}", file=sys.stderr)
+    sys.exit(4)
+try:
+    path = module.registry_path(root, policy)
+    if not path.exists():
+        print("0")
+        sys.exit(0)
+    grouped = module._registry_receipts_by_ticket(root, path)
+except module.ActivityError as error:
+    print(f"GOV-TICKET-LOCK-002: terminal receipt registry is invalid: {error}", file=sys.stderr)
+    sys.exit(4)
+highest = 0
+for ticket in grouped:
+    match = re.fullmatch(r"ticket-([0-9]+)", ticket)
+    if match:
+        number = int(match.group(1))
+        if number > highest:
+            highest = number
+print(highest)
+PYRECEIPTS
+}
+
 highest=0
 conflicting_ticket=""
 current_branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
@@ -1147,6 +1208,13 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     reserved_decimal=$((10#$reserved_highest))
     (( reserved_decimal > highest )) && highest=$reserved_decimal
   fi
+  receipts_highest="$(terminal_receipts_highest)"
+  if [[ ! "$receipts_highest" =~ ^[0-9]+$ ]]; then
+    echo "GOV-TICKET-LOCK-002: terminal receipt high-water calculation failed." >&2
+    exit 4
+  fi
+  receipts_decimal=$((10#$receipts_highest))
+  (( receipts_decimal > highest )) && highest=$receipts_decimal
 fi
 if [[ -d project ]]; then
   for dir in project/ticket-*; do

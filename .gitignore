@@ -8,3 +8,9 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Repository-local worktrees and operational state
+*.egg-info/
+*.egg
+build/
+dist/
