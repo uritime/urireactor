@@ -14,8 +14,8 @@ license = "Apache-2.0"
 where = ["src"]
 
 [tool.wellmanifest]
-standard = "0.20.184"
-revision = "36ed84ec43a5a38a227d37d2340ff2ba533d8058"
+standard = "0.20.186"
+revision = "d27c2562dc9f0d4caa8c0ce77be9db98658e29ac"
 gate = "project/governance-check.sh"
 
 [tool.pytest.ini_options]
