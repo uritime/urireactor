@@ -1,0 +1,112 @@
+{
+  "schema": "atlas-r639-post-closure-readback/v1",
+  "release": "r6.39",
+  "ticket": "ticket-056",
+  "source_revision": "ebb3f52e964bc1ca490625976026da2856482c21",
+  "captured_at": "2026-12-28T22:49:17Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "real_models": "NOT_RUN",
+  "observer_integrity_and_service": {
+    "service": "urireactor-atlas-r6182.service",
+    "result": "success",
+    "exec_main_status": 0,
+    "last_start_local": "Mon 2026-12-28 23:45:01 CET",
+    "last_exit_local": "Mon 2026-12-28 23:45:12 CET",
+    "other_failed_user_units": [
+      "onmykey-monitor.service"
+    ],
+    "source_files_sha256": "OK",
+    "runtime_sha256": "OK",
+    "breakers_count": 0
+  },
+  "observer_stability_progression": [
+    { "window": "r6.35 :240..:324", "clean_slots": "29/29", "p50_s": 9.76, "p95_s": 35.49, "max_s": 42.93, "read_errors": 0, "budget_exhausted": 0 },
+    { "window": "r6.37 :240..:342", "clean_slots": "35/35", "min_s": 5.47, "p50_s": 9.37, "p95_s": 30.31, "max_s": 35.78, "read_errors": 0, "budget_exhausted": 0 },
+    { "window": "r6.38 :240..:351", "clean_slots": "38/38", "min_s": 5.47, "p50_s": 8.53, "p95_s": 29.26, "max_s": 35.78, "read_errors": 0, "budget_exhausted": 0 },
+    { "window": "r6.39 O02 :240..:366", "clean_slots": "43/43", "min_s": 5.47, "p50_s": 8.8, "p95_s": 27.92, "max_s": 35.78, "read_errors": 0, "budget_exhausted": 0 },
+    { "window": "r6.39 post-closure :240..:381", "clean_slots": "48/48", "min_s": 5.47, "p50_s": 9.49, "p95_s": 27.21, "max_s": 35.78, "last_duration_s": 9.65, "read_errors": 0, "budget_exhausted": 0, "non_done_count": 0, "gap_non_null_count": 0, "reactions_done": 127, "reactions_total": 127 }
+  ],
+  "new_slots_since_366": [
+    { "seq": 369, "slot": 1798494300, "at": "urt:v1:instant:2026-12-28T21:45:14.626919Z", "duration_s": 11.49, "state": "done" },
+    { "seq": 372, "slot": 1798495200, "at": "urt:v1:instant:2026-12-28T22:00:08.986782Z", "duration_s": 6.66, "state": "done" },
+    { "seq": 375, "slot": 1798496100, "at": "urt:v1:instant:2026-12-28T22:15:16.351908Z", "duration_s": 12.94, "state": "done" },
+    { "seq": 378, "slot": 1798497000, "at": "urt:v1:instant:2026-12-28T22:30:24.161081Z", "duration_s": 20.16, "state": "done" },
+    { "seq": 381, "slot": 1798497900, "at": "urt:v1:instant:2026-12-28T22:45:12.280963Z", "duration_s": 9.65, "state": "done" }
+  ],
+  "latest_snapshot_381": {
+    "receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:381",
+    "receipt_seq": 381,
+    "slot": 1798497900,
+    "observed_at": "urt:v1:instant:2026-12-28T22:45:12.226281Z",
+    "execution_allowed": false,
+    "agents_authority": false,
+    "agents_bindings": { "MATCH": 29, "NOT_OBSERVED": 33, "NO_ENTRY": 3, "STALE": 40 },
+    "agents_checks": { "CHECK_INTEGRATION": 4, "KEEP_OWNER": 2, "RECHECK_HANDOFF": 23, "REFRESH_BOARD": 76 },
+    "board_states": { "NOT_OBSERVED": 56, "RECENT": 10, "STALE": 38 },
+    "native_status": { "blocked": 2, "done": 166, "in_progress": 12, "open": 68, "review": 7 },
+    "criterion_states": { "UNKNOWN": 564 },
+    "task_actions": { "HOLD_FOR_READBACK": 256 },
+    "registered_tickets": 105,
+    "repositories_with_tickets": 39
+  },
+  "post_merge_regressions": {
+    "anonflow-com/anonflow-handoff": { "head_sha": "7ee5dbff3cd82f282097110f3586745be0010c07", "result": "Ran 16 tests in 0.641s OK" },
+    "prototypowanie/fabless": { "head_sha": "968fc9392fff160e8200d1c4a29620bcf71f73e8", "result": "97 passed in 1.26s" },
+    "uritime/urireactor": { "head_sha": "ebb3f52e964bc1ca490625976026da2856482c21", "result": "Ran 364 tests in 8.666s OK (skipped=1)" }
+  },
+  "worktrees_retired": {
+    "count": 5,
+    "removed_without_force": true,
+    "leases_preserved": true,
+    "items": [
+      "cotutorial/cotutorial:ticket-267",
+      "cotutorial/cotutorial:ticket-269",
+      "cotutorial/cotutorial:ticket-274",
+      "cotutorial/cotutorial:ticket-278",
+      "anonflow-com/anonflow-handoff:ticket-016"
+    ]
+  },
+  "atlas_r639_merge_ledger": {
+    "cotutorial/cotutorial": {
+      "main_sha": "c66255f0472121d6a6cf3de2105ffeb72d865565",
+      "autonomous_validator_proof": [349, 350, 351, 352, 353, 354],
+      "manual_owner_override": [348, 355]
+    },
+    "semcod/apifit": {
+      "main_sha": "e8540034f5aaf1505c78ee7dd2940c2e8de74d9a",
+      "autonomous_validator_proof": [35, 36, 37, 38, 39, 40, 41, 42]
+    },
+    "uritime/uribus": {
+      "main_sha": "f2ecb5d7288c9a3cc3f78ae9179edca2945c774c",
+      "autonomous_validator_proof": [56, 57, 58, 59]
+    },
+    "prototypowanie/fabless": {
+      "main_sha": "968fc9392fff160e8200d1c4a29620bcf71f73e8",
+      "autonomous_validator_proof": [31, 32, 33, 34, 35, 36, 37, 38]
+    },
+    "anonflow-com/anonflow-handoff": {
+      "main_sha": "7ee5dbff3cd82f282097110f3586745be0010c07",
+      "autonomous_validator_proof": [10, 11, 12, 13, 14]
+    },
+    "uritime/urireactor": {
+      "main_sha": "ebb3f52e964bc1ca490625976026da2856482c21",
+      "autonomous_validator_proof": [50, 51, 52, 53, 54, 55]
+    }
+  },
+  "host_snapshot": {
+    "root_fs_size": "1.9T",
+    "root_fs_used": "1.8T",
+    "root_fs_avail": "35G",
+    "root_fs_use_pct": "99%"
+  },
+  "unmeasured_metrics": {
+    "cold_load_ms": null,
+    "warm_ms": null,
+    "cost_micro_usd": null,
+    "samples": 0
+  }
+}
