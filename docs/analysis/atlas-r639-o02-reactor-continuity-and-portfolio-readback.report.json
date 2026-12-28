@@ -1,0 +1,438 @@
+{
+  "schema": "atlas-r639-o02-reactor-continuity-and-portfolio-readback/v1",
+  "release": "r6.39",
+  "review_label": "O02",
+  "task_ids": [
+    "uritime/urireactor/re-01",
+    "uritime/urireactor/re-03",
+    "wellmanifest/uribench/benchmark-binding-01"
+  ],
+  "ticket": "ticket-055",
+  "source_revision": "1c72aeff05e191cf6e2f63b0223335b667a34221",
+  "captured_at": "2026-12-28T21:39:26Z",
+  "canonical_register_sha256": "a70a9b22be1c99de0fa69a37ee802b82cf33d468c1294b542b4c9b84b137317c",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "real_models": "NOT_RUN",
+  "observer_integrity_and_service": {
+    "service": "urireactor-atlas-r6182.service",
+    "result": "success",
+    "exec_main_status": 0,
+    "active_state": "inactive",
+    "sub_state": "dead",
+    "last_start_local": "Mon 2026-12-28 22:30:01 CET",
+    "last_exit_local": "Mon 2026-12-28 22:30:11 CET",
+    "other_failed_user_units": [
+      "onmykey-monitor.service"
+    ],
+    "source_files_sha256": "OK",
+    "runtime_sha256": "OK",
+    "release_pyproject_toml_sha256": "a36256b7bbe35ca749ff750c89dc3a220056361a7351162de260abdd1362530d",
+    "breakers_count": 0
+  },
+  "observer_stability_progression": [
+    {
+      "window": "pre-fix :234",
+      "clean_slots": "2/102",
+      "timeouts": 22,
+      "skipped": 78,
+      "duration_s": null,
+      "read_errors": null,
+      "budget_exhausted": null,
+      "execution_allowed": false
+    },
+    {
+      "window": "pre-fix :237",
+      "clean_slots": "89/102",
+      "timeouts": 13,
+      "skipped": 0,
+      "duration_s": null,
+      "read_errors": null,
+      "budget_exhausted": null,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.32/r6.34 baseline :240..:282",
+      "clean_slots": "15/15",
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.35 baseline :240..:324",
+      "clean_slots": "29/29",
+      "duration_s": {
+        "p50": 9.76,
+        "p95": 35.49,
+        "max": 42.93
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.37 baseline :240..:342",
+      "clean_slots": "35/35",
+      "durations_measured": 35,
+      "duration_s": {
+        "min": 5.47,
+        "p50": 9.37,
+        "p95": 30.31,
+        "max": 35.78
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "reactions_done": 114,
+      "reactions_total": 114,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.38 baseline :240..:351 (reproduced)",
+      "clean_slots": "38/38",
+      "durations_measured": 38,
+      "first_slot_seq": 240,
+      "first_slot_at": "urt:v1:instant:2026-12-28T11:00:14.949232Z",
+      "last_slot_seq": 351,
+      "last_slot_at": "urt:v1:instant:2026-12-28T20:17:15.29498Z",
+      "duration_s": {
+        "min": 5.47,
+        "p50": 8.53,
+        "p95": 29.26,
+        "max": 35.78
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "reactions_done": 117,
+      "reactions_total": 117,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.39 live read-only :240..:366",
+      "clean_slots": "43/43",
+      "durations_measured": 43,
+      "first_slot_seq": 240,
+      "first_slot_at": "urt:v1:instant:2026-12-28T11:00:14.949232Z",
+      "last_slot_seq": 366,
+      "last_slot_at": "urt:v1:instant:2026-12-28T21:30:11.589468Z",
+      "last_duration_s": 8.8,
+      "duration_s": {
+        "min": 5.47,
+        "p50": 8.8,
+        "p95": 27.92,
+        "max": 35.78
+      },
+      "percentile_method": "linear_interpolation",
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "non_done_count": 0,
+      "gap_non_null_count": 0,
+      "reactions_done": 122,
+      "reactions_total": 122,
+      "execution_allowed": false
+    }
+  ],
+  "new_slots_since_351": [
+    {
+      "seq": 354,
+      "slot": 1798489800,
+      "at": "urt:v1:instant:2026-12-28T20:30:24.736796Z",
+      "duration_s": 20.33,
+      "state": "done"
+    },
+    {
+      "seq": 357,
+      "slot": 1798490700,
+      "at": "urt:v1:instant:2026-12-28T20:45:14.901372Z",
+      "duration_s": 11.71,
+      "state": "done"
+    },
+    {
+      "seq": 360,
+      "slot": 1798491600,
+      "at": "urt:v1:instant:2026-12-28T21:00:21.524481Z",
+      "duration_s": 17.54,
+      "state": "done"
+    },
+    {
+      "seq": 363,
+      "slot": 1798492500,
+      "at": "urt:v1:instant:2026-12-28T21:15:09.629675Z",
+      "duration_s": 7.18,
+      "state": "done"
+    },
+    {
+      "seq": 366,
+      "slot": 1798493400,
+      "at": "urt:v1:instant:2026-12-28T21:30:11.589468Z",
+      "duration_s": 8.8,
+      "state": "done"
+    }
+  ],
+  "latest_agents_snapshot": {
+    "receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:366",
+    "receipt_seq": 366,
+    "slot": 1798493400,
+    "observed_at": "urt:v1:instant:2026-12-28T21:30:11.492051Z",
+    "execution_allowed": false,
+    "authority": false,
+    "bindings": {
+      "MATCH": 28,
+      "NOT_OBSERVED": 33,
+      "NO_ENTRY": 4,
+      "STALE": 41
+    },
+    "changed_projects": [
+      "prototypowanie/fabless",
+      "semcod/planfile",
+      "wellmanifest/deployment"
+    ],
+    "checks": {
+      "CHECK_INTEGRATION": 4,
+      "KEEP_OWNER": 2,
+      "RECHECK_HANDOFF": 22,
+      "REFRESH_BOARD": 78
+    }
+  },
+  "latest_summary": {
+    "projects": 104,
+    "tasks": 256,
+    "project_states": {
+      "NO_TASKS": 2,
+      "READ": 102
+    },
+    "bindings": {
+      "IDENTITY_GAP": 1,
+      "SINGLE": 255
+    },
+    "board_states": {
+      "NOT_OBSERVED": 56,
+      "RECENT": 11,
+      "STALE": 37
+    },
+    "board_tickets": {
+      "ACTIVE": 2,
+      "IDLE_INTEGRATED": 4,
+      "IDLE_NO_WORKTREE": 46,
+      "IDLE_TAKEOVER_ELIGIBLE": 22,
+      "INVALID_LEASE": 26,
+      "NONCANONICAL_LAYOUT": 1
+    },
+    "continuity_gaps": 4,
+    "criterion_states": {
+      "UNKNOWN": 564
+    },
+    "done_criteria_changed": 57,
+    "native_status": {
+      "blocked": 2,
+      "done": 166,
+      "in_progress": 12,
+      "open": 68,
+      "review": 7
+    },
+    "registered_tickets": 106,
+    "repositories_with_tickets": 39,
+    "same_criteria": 163,
+    "same_proposal": 0,
+    "task_actions": {
+      "HOLD_FOR_READBACK": 256
+    },
+    "worker_states": {
+      "IDLE": 1,
+      "NOT_OBSERVED": 102,
+      "WAITING_INPUT": 1
+    }
+  },
+  "atlas_r639_package_validation": {
+    "validate_unified": {
+      "ok": true,
+      "projects": 104,
+      "canonical_tasks": 256,
+      "unique_proposals": 256,
+      "task_register_sha256": "a70a9b22be1c99de0fa69a37ee802b82cf33d468c1294b542b4c9b84b137317c",
+      "session_and_root_relative_links": 424,
+      "reference_artifacts_verified": 7,
+      "execution_authorized": false
+    },
+    "validate_r68": {
+      "candidate_native_scope_grammar_pass": 564,
+      "old_dot_rejected": 8,
+      "proposal_priority_projection_pass": 256,
+      "B_protected_acceptance": "0/44 HOLD",
+      "execution_authority": false
+    },
+    "scripts_unittest": "Ran 20 tests in 1.873s OK"
+  },
+  "urireactor_unit_tests": {
+    "revision": "1c72aeff05e191cf6e2f63b0223335b667a34221",
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests",
+    "result": "Ran 364 tests in 20.939s OK (skipped=1)"
+  },
+  "o01_to_o04_github_cross_check": {
+    "O01": {
+      "cotutorial/cotutorial": {
+        "main_sha": "b3e55de9066153c61518e58e27020913a0eb5097",
+        "main_date_utc": "2026-12-28T21:26:11Z",
+        "open_prs": 0,
+        "recent_merges": [
+          {
+            "pr": 345,
+            "sha": "00a64d9a3f",
+            "merged_at_utc": "2026-12-28T20:49:38Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof",
+            "summary": "Atlas r6.38 N01 full local acceptance & GOV-WORK-START-001 readback (ticket-267)"
+          },
+          {
+            "pr": 346,
+            "sha": "ae73b0ed3e",
+            "merged_at_utc": "2026-12-28T20:51:55Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof",
+            "summary": "Decimal parsing for JSON Schema numeric equality (ticket-268)"
+          },
+          {
+            "pr": 347,
+            "sha": "066c107226",
+            "merged_at_utc": "2026-12-28T21:01:21Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof",
+            "summary": "Preserve command tail in timeout probe messages (ticket-269)"
+          },
+          {
+            "pr": 348,
+            "sha": "9a623a0c84",
+            "merged_at_utc": "2026-12-28T21:10:55Z",
+            "actor": "tom-sapletta-com",
+            "merge_class": "manual-owner-override",
+            "summary": "Atlas r6.39 O01 B2-B4 Multi-DSL contract parity and trace prevalidation (ticket-270)"
+          },
+          {
+            "pr": 349,
+            "sha": "b3e55de906",
+            "merged_at_utc": "2026-12-28T21:26:12Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof",
+            "summary": "Atlas r6.39 O01 B5 consumers, 12-scenario benchmark, YAML fallback and uribus Decimal read (ticket-271)"
+          }
+        ],
+        "active_parallel_worktree_untouched": "ticket-272"
+      },
+      "semcod/apifit": {
+        "main_sha": "bab20dbb4bd8b8bb9873f71860882f0d1430857c",
+        "main_date_utc": "2026-12-28T21:14:19Z",
+        "open_prs": 0,
+        "recent_merges": [
+          {
+            "pr": 38,
+            "sha": "93313120d7",
+            "merged_at_utc": "2026-12-28T19:39:53Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 39,
+            "sha": "d23a1eaf21",
+            "merged_at_utc": "2026-12-28T20:00:11Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 40,
+            "sha": "0e6b87465b",
+            "merged_at_utc": "2026-12-28T21:01:22Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 41,
+            "sha": "bab20dbb4b",
+            "merged_at_utc": "2026-12-28T21:14:20Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          }
+        ]
+      }
+    },
+    "O03": {
+      "prototypowanie/fabless": {
+        "main_sha": "85486e3e0e17b12df78712c4eaebf3b8b035040b",
+        "main_date_utc": "2026-12-28T21:29:46Z",
+        "open_prs": 2,
+        "recent_merges": [
+          {
+            "pr": 29,
+            "sha": "c998967301",
+            "merged_at_utc": "2026-12-28T20:19:38Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 30,
+            "sha": "d6c2da7437",
+            "merged_at_utc": "2026-12-28T20:22:52Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 33,
+            "sha": "f2a472399f",
+            "merged_at_utc": "2026-12-28T21:09:01Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 34,
+            "sha": "85486e3e0e",
+            "merged_at_utc": "2026-12-28T21:29:47Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof",
+            "summary": "Atlas r6.38 N06 deployed parity and ticket-016 readback (ticket-038)"
+          }
+        ],
+        "ticket_016_status": "HOLD",
+        "deployed_public_parity": "LIVE_UNTRACKED_DRIFT_OVER_UNMERGED_UNPUSHED_PR1_WORKTREE",
+        "hidden_dependency": "app/intake/workshop.py:5 imports print_order from unmerged PR #2"
+      }
+    },
+    "O04": {
+      "anonflow-com/anonflow-handoff": {
+        "main_sha": "2448440e8cc3db46794156771c42dd33e7ba98c3",
+        "main_date_utc": "2026-12-28T21:08:43Z",
+        "open_prs": 0,
+        "recent_merges": [
+          {
+            "pr": 12,
+            "sha": "74f352bf00",
+            "merged_at_utc": "2026-12-28T20:43:00Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof"
+          },
+          {
+            "pr": 13,
+            "sha": "2448440e8c",
+            "merged_at_utc": "2026-12-28T21:08:44Z",
+            "actor": "app/ifuri-validator-agent",
+            "merge_class": "autonomous-validator-proof",
+            "summary": "Atlas r6.38 N03 isolated loopback HTTP/CLI/Chromium qualification (ticket-016)"
+          }
+        ],
+        "remote_dot_to_localhost": "HOLD / NOT_RUN"
+      }
+    }
+  },
+  "host_snapshot": {
+    "root_fs_size": "1.9T",
+    "root_fs_used": "1.8T",
+    "root_fs_avail": "39G",
+    "root_fs_use_pct": "98%"
+  },
+  "unmeasured_metrics": {
+    "cold_load_ms": null,
+    "warm_ms": null,
+    "cost_micro_usd": null,
+    "samples": 0
+  }
+}
