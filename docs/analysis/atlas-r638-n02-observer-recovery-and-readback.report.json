@@ -1,0 +1,310 @@
+{
+  "schema": "atlas-r638-n02-observer-recovery-and-readback/v1",
+  "release": "r6.38",
+  "review_label": "N02",
+  "ticket": "ticket-054",
+  "source_revision": "bb46b374972b8fd65ad558b69cbca8ec803a9ef3",
+  "captured_at": "2026-12-28T20:20:11Z",
+  "canonical_register_sha256": "a70a9b22be1c99de0fa69a37ee802b82cf33d468c1294b542b4c9b84b137317c",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "real_models": "NOT_RUN",
+  "observer_incident_and_recovery": {
+    "service": "urireactor-atlas-r6182.service",
+    "failed_at_local": "2026-12-28T21:15:01+01:00",
+    "failed_exit_status": 1,
+    "root_cause": "Unpacked Scope-Ecosystem-Atlas-r6.23-full and Scope-Ecosystem-Atlas-r6.24-full directories were missing from ~/Downloads/ while both exact ZIP archives remained intact.",
+    "remediation": "Restored both unpacked directories verbatim from Scope-Ecosystem-Atlas-r6.23-full.zip and Scope-Ecosystem-Atlas-r6.24-full.zip without modifying runtime.sha256, source-files.sha256, or run-observer.sh.",
+    "checksum_verification": {
+      "runtime_sha256": "OK (exit 0)",
+      "release_pyproject_toml_sha256": "a36256b7bbe35ca749ff750c89dc3a220056361a7351162de260abdd1362530d",
+      "release_pyproject_toml_matches_manifest": true,
+      "isolation_note": "run-observer.sh bind-mounts release/src and release/pyproject.toml read-only inside bwrap; primary checkout pyproject.toml is 7a92b1144793a8b40b9db66fb53e5a1e044f521202ecfe6d1ccde0d49bf2dc20 (wellmanifest/new-project 0.20.187, ticket-049)."
+    },
+    "service_status_after_recovery": {
+      "Result": "success",
+      "ExecMainStatus": 0,
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "other_failed_user_units": [
+        "onmykey-monitor.service"
+      ]
+    }
+  },
+  "observer_stability_progression": [
+    {
+      "window": "pre-fix :234",
+      "clean_slots": "2/102",
+      "timeouts": 22,
+      "skipped": 78,
+      "duration_s": null,
+      "read_errors": null,
+      "budget_exhausted": null,
+      "execution_allowed": false
+    },
+    {
+      "window": "pre-fix :237",
+      "clean_slots": "89/102",
+      "timeouts": 13,
+      "skipped": 0,
+      "duration_s": null,
+      "read_errors": null,
+      "budget_exhausted": null,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.32/r6.34 baseline :240..:282",
+      "clean_slots": "15/15",
+      "timeouts": 0,
+      "skipped": 0,
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.35 baseline :240..:324",
+      "clean_slots": "29/29",
+      "duration_s": {
+        "p50": 9.76,
+        "p95": 35.49,
+        "max": 42.93
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.37 live read-only :240..:342",
+      "clean_slots": "35/35",
+      "durations_measured": 35,
+      "first_slot_seq": 240,
+      "first_slot_at": "urt:v1:instant:2026-12-28T11:00:14.949232Z",
+      "last_slot_seq": 342,
+      "last_slot_at": "urt:v1:instant:2026-12-28T19:30:12.780344Z",
+      "duration_s": {
+        "min": 5.47,
+        "p50": 9.37,
+        "p95": 30.31,
+        "max": 35.78
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "reactions_done": 114,
+      "reactions_total": 114,
+      "execution_allowed": false
+    },
+    {
+      "window": "r6.38 live read-only :240..:351",
+      "clean_slots": "38/38",
+      "durations_measured": 38,
+      "first_slot_seq": 240,
+      "first_slot_at": "urt:v1:instant:2026-12-28T11:00:14.949232Z",
+      "last_slot_seq": 351,
+      "last_slot_at": "urt:v1:instant:2026-12-28T20:17:15.29498Z",
+      "last_duration_s": 6.82,
+      "duration_s": {
+        "min": 5.47,
+        "p50": 8.53,
+        "p95": 29.26,
+        "max": 35.78
+      },
+      "read_errors": 0,
+      "budget_exhausted": 0,
+      "non_done_count": 0,
+      "gap_non_null_count": 0,
+      "reactions_done": 117,
+      "reactions_total": 117,
+      "execution_allowed": false
+    }
+  ],
+  "latest_agents_snapshot": {
+    "receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:351",
+    "receipt_seq": 351,
+    "slot": 1798488900,
+    "observed_at": "urt:v1:instant:2026-12-28T20:17:15.256987Z",
+    "execution_allowed": false,
+    "authority": false,
+    "bindings": {
+      "MATCH": 14,
+      "NOT_OBSERVED": 33,
+      "NO_ENTRY": 1,
+      "STALE": 56
+    },
+    "checks": {
+      "CHECK_INTEGRATION": 2,
+      "KEEP_OWNER": 2,
+      "RECHECK_HANDOFF": 10,
+      "REFRESH_BOARD": 90
+    }
+  },
+  "latest_summary": {
+    "projects": 104,
+    "tasks": 256,
+    "project_states": {
+      "NO_TASKS": 2,
+      "READ": 102
+    },
+    "bindings": {
+      "IDENTITY_GAP": 1,
+      "SINGLE": 255
+    },
+    "board_states": {
+      "NOT_OBSERVED": 56,
+      "RECENT": 6,
+      "STALE": 42
+    },
+    "board_tickets": {
+      "ACTIVE": 2,
+      "IDLE_INTEGRATED": 2,
+      "IDLE_NO_WORKTREE": 6,
+      "IDLE_TAKEOVER_ELIGIBLE": 10
+    },
+    "continuity_gaps": 4,
+    "criterion_states": {
+      "UNKNOWN": 564
+    },
+    "done_criteria_changed": 57,
+    "native_status": {
+      "blocked": 2,
+      "done": 166,
+      "in_progress": 12,
+      "open": 68,
+      "review": 7
+    },
+    "reasons": {
+      "CONFIRM_BINDING": 15,
+      "RECONCILE_REVISION": 241
+    },
+    "same_criteria": 163,
+    "same_proposal": 0,
+    "task_actions": {
+      "HOLD_FOR_READBACK": 256
+    },
+    "worker_states": {
+      "IDLE": 1,
+      "NOT_OBSERVED": 102,
+      "WAITING_INPUT": 1
+    }
+  },
+  "atlas_r638_package_validation": {
+    "validate_unified_ok": true,
+    "canonical_counts": "104/256/564",
+    "validate_r68_criteria_pass": 564,
+    "validate_r68_protected_hold": "0/44 HOLD",
+    "scripts_unittest": "20 passed in 0.548s",
+    "read_only": true
+  },
+  "cross_check_N01_to_N06": {
+    "N01_cotutorial": {
+      "status": "PRESERVED_MERGED_AND_WHEEL_REBUILT",
+      "repository": "cotutorial/cotutorial",
+      "main_head": "b9618fdadbf46c5d988c3ba038fad32872dee1ea",
+      "merged_prs": [
+        "#338",
+        "#339",
+        "#340",
+        "#341",
+        "#342",
+        "#343"
+      ],
+      "host_wheel_filename": "cotutorial-0.12.0-cp313-cp313-linux_x86_64.whl",
+      "host_wheel_sha256": "52f6fa31203d92faa903d2f1e10545790d59f1b785f9feb33265efb6f7584843",
+      "mode": "sorust-wheel",
+      "wheel_artifacts_check": "WHEEL_ARTIFACTS_OK",
+      "evidence_compare_uribus_reader": "MATCH (acceptanceGranted: false)",
+      "watch_once": "healthy (run_watch_67876eb4, 3/3 HTTP 200)",
+      "copy2_review_package": "COPY2_SHA256SUMS_OK (14/15 files byte-identical; tests/test_registry_metadata.py intentionally checks docs/HELP.{json,md} and 32/32 templates)"
+    },
+    "N03_anonflow": {
+      "status": "PRESERVED_LIVE_TRANSFER_HOLD",
+      "repository": "anonflow-com/anonflow-handoff",
+      "merge": "#10 (7dce7b8)",
+      "tests": "12 passed, 52 subtests passed in 0.40s",
+      "live_transfer_gate": "HOLD"
+    },
+    "N04_redup_gitev": {
+      "status": "PRESERVED_NO_REWORK",
+      "confirmed_merges": [
+        "semcod/redup#55 (3a11c41f)",
+        "semcod/redup#57 (2642c13e)"
+      ]
+    },
+    "N05_reuse": {
+      "status": "PRESERVED_NO_REWORK",
+      "confirmed_merges": [
+        "semcod/apifit#38 (93313120)",
+        "semcod/apifit#39 (d23a1eaf)"
+      ],
+      "apifit_github_actions_readback": {
+        "pull_request_governance_runs": [
+          "52370752179 (success, #38)",
+          "52374233850 (success, #39)"
+        ],
+        "pages_build_deployment_runs": [
+          "52370746363 (success, #38)",
+          "52374229447 (success, #39)"
+        ],
+        "push_test_workflow": "none triggered on docs-only merges"
+      }
+    },
+    "N06_fabless": {
+      "status": "READ_ONLY_VERIFIED_HOLD",
+      "repository": "prototypowanie/fabless",
+      "main_head": "96f007d",
+      "recent_merges": [
+        "#27 (fbd38b0)",
+        "#28 (96f007d)"
+      ],
+      "tests_suppliers": "85 passed in 0.80s",
+      "sibling_open_pr_at_capture": "#29 (ticket-033, 5c115bdf473f0c77a0e97d792fa13d0d0aac61e5, 4/4 checks SUCCESS, not claimed merged)",
+      "ticket_016_and_production": "HOLD"
+    }
+  },
+  "manual_interventions_classification": {
+    "autonomous_validator_proof_count_in_thread": 39,
+    "autonomous_validator_proof_examples": [
+      "uritime/urireactor#51",
+      "cotutorial/cotutorial#338",
+      "cotutorial/cotutorial#339",
+      "cotutorial/cotutorial#340",
+      "twinerd/hostguard#42",
+      "cotutorial/cotutorial#343",
+      "semcod/redup#55",
+      "semcod/redup#57",
+      "semcod/apifit#38",
+      "semcod/apifit#39",
+      "uritime/urireactor#52",
+      "uritime/urireactor#53",
+      "cotutorial/cotutorial#341",
+      "cotutorial/cotutorial#342",
+      "anonflow-com/anonflow-handoff#10"
+    ],
+    "manual_owner_override_examples": [
+      "semcod/protos#20",
+      "semcod/protos#21"
+    ]
+  },
+  "unmeasured_metrics": {
+    "cold_load_ms": {
+      "sum": null,
+      "samples": 0
+    },
+    "warm_ms": {
+      "sum": null,
+      "samples": 0
+    },
+    "cost_micro_usd": {
+      "sum": null,
+      "samples": 0
+    }
+  },
+  "host_residual_risks": {
+    "root_filesystem": "1.9T total, 1.9T used, 26G avail (99%)",
+    "docker_reclaimable_gb": 76.56,
+    "docker_prune_status": "UNTOUCHED_AWAITING_OWNER_APPROVAL",
+    "onmykey_monitor_service": "failed (HTTP/2 403 on https://onmykey.com/favicon.ico; untouched)"
+  }
+}
