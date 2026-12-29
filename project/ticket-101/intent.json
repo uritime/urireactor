@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-101",
+  "summary": "add-prior-item-dedupe-keys-to-dockuri-manifest",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-101/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "dbf26f8a8903b91d811df4cf851a846f10a8bd78",
+    "targetBranch": "main",
+    "outcome": "Add optional typed prior_item_dedupe_keys (array of strings) to qualify_nxdo_advisory_proposal.inputSchema.properties in operations/dockuri.json (Atlas r6.68 P1) preserving additionalProperties=false, the same URI, and zero Python changes.",
+    "nonGoals": [
+      "No edits to src/urireactor/* or tests/*",
+      "No new operations or execution authority"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Minimal backwards-compatible manifest schema alignment exposing already-implemented #98 prior_item_dedupe_keys parameter.",
+      "components": [
+        {
+          "name": "urireactor-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Allow optional prior_item_dedupe_keys in qualify_nxdo_advisory_proposal inputSchema."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-101/README.md"
+      }
+    ]
+  }
+}
