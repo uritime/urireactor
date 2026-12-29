@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-110",
+  "summary": "Atlas r6.68 Wave 6 100% 111-op fleet closure proof, Fabless P1, and CoTutorial readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-110/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r668-wave6-100pct-111op-fleet-closure-fabless-p1-and-cotutorial-readback.md",
+    "docs/analysis/atlas-r668-wave6-100pct-111op-fleet-closure-fabless-p1-and-cotutorial-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
