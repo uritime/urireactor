@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-091",
+  "summary": "Add proposal-only NXDO advisory readback boundary",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-091/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/urireactor/nxdo_advisory_readback.py",
+    "tests/test_nxdo_advisory_readback.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "169aa4d40ac6444955eb320b6a7d499958186de8",
+    "targetBranch": "main",
+    "outcome": "Add pure stdlib proposal-only NXDO advisory readback boundary (qualify_nxdo_advisory_proposal and render_nxdo_advisory_proposal_markdown) in src/urireactor/nxdo_advisory_readback.py per Atlas r6.66 NXDO-INTEGRATION.md item 4, enforcing HOLD non-authority invariants, duplicate suppression, grant/TTL/effect gates, protected backlog state filtering, secret/host-path/PAN hygiene, and deterministic Markdown receipts.",
+    "nonGoals": [
+      "LLM invocations, live store or Planfile writes, or modifying operations/dockuri.json.",
+      "Touching semcod/nxdo, subactor/reflex, or semcod/planfile/ticket-469."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Pure stdlib module with zero external dependencies, closed advisory_only HOLD receipt schema, composite SHA-256 duplicate suppression, and fail-closed deterministic Markdown renderer.",
+      "components": [
+        {
+          "name": "nxdo-advisory-readback",
+          "paths": [
+            "src/urireactor/nxdo_advisory_readback.py",
+            "tests/test_nxdo_advisory_readback.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Expose urireactor.nxdo_advisory_readback:qualify_nxdo_advisory_proposal and render_nxdo_advisory_proposal_markdown."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src .venv/bin/pytest -q -o addopts=\"\" -p no:wellmanifest_governance",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-091/README.md"
+      }
+    ]
+  }
+}
