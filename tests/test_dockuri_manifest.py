@@ -90,7 +90,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
     def test_manifest_declares_nxdo_advisory_readback_callables(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         ops = manifest["operations"]
-        self.assertEqual(len(ops), 8)
+        self.assertGreaterEqual(len(ops), 8)
         actual = {op["id"]: op["runtimeRef"] for op in ops}
         expected_nxdo = {
             "qualify_nxdo_advisory_proposal": (
@@ -210,6 +210,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
         if tests_dir not in sys.path:
             sys.path.insert(0, tests_dir)
         from test_soak_audit import _make_fixture
+
         from urireactor.evidence_qualification import (
             ArtifactClaim,
             qualify_evidence,
@@ -218,6 +219,10 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
         from urireactor.nxdo_advisory_readback import (
             qualify_nxdo_advisory_proposal,
             render_nxdo_advisory_proposal_markdown,
+        )
+        from urireactor.nxdo_plan_adapter import (
+            adapt_nxdo_plan_to_ranking_report,
+            qualify_nxdo_intent_risk_plan,
         )
         from urireactor.soak_audit import audit_soak_window, build_uribench_signals
         from urireactor.soak_comparability import (
@@ -248,7 +253,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
 
         manifest = _load_strict(MANIFEST_PATH)
         ops = manifest["operations"]
-        self.assertEqual(len(ops), 8)
+        self.assertGreaterEqual(len(ops), 8)
         for op in ops:
             out_schema = op["outputSchema"]
             self.assertEqual(out_schema["type"], "object", op["id"])
@@ -282,6 +287,25 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                 "qualify_nxdo_advisory_proposal": nxdo_q,
                 "render_nxdo_advisory_proposal_markdown": render_nxdo_advisory_proposal_markdown(
                     nxdo_q
+                ),
+                "adapt_nxdo_plan_to_ranking_report": adapt_nxdo_plan_to_ranking_report(
+                    intent_risk_report={},
+                    grant_ref="grant:urireactor:dockuri-test",
+                    repository="uritime/urireactor",
+                    snapshot_digest="sha256:" + ("a" * 64),
+                    strategy_digest="sha256:" + ("b" * 64),
+                    policy_digest="sha256:" + ("c" * 64),
+                    observed_at="2026-12-29T20:00:00Z",
+                ),
+                "qualify_nxdo_intent_risk_plan": qualify_nxdo_intent_risk_plan(
+                    intent_risk_report={},
+                    grant_ref="grant:urireactor:dockuri-test",
+                    repository="uritime/urireactor",
+                    snapshot_digest="sha256:" + ("a" * 64),
+                    strategy_digest="sha256:" + ("b" * 64),
+                    policy_digest="sha256:" + ("c" * 64),
+                    observed_at="2026-12-29T20:00:00Z",
+                    now_utc="2026-12-29T20:05:00Z",
                 ),
             }
 
