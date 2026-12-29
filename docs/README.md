@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.68 wave 11: wellmanifest/poa 8/8 closed outputSchemas (#29), wellmanifest/autonomy#55 readback, and 19-repo CoTutorial 04be0a6 set parity](analysis/atlas-r668-wave11-poa-autonomy-closure-and-19repo-set-parity.md) ([JSON](analysis/atlas-r668-wave11-poa-autonomy-closure-and-19repo-set-parity.report.json))
 - [Atlas r6.68 wave 10: semcod/testless 6/6 closed outputSchemas (#42), CoTutorial 04be0a6 exact 8/8 URI-set parity, and 17-repo Draft 2020-12 audit](analysis/atlas-r668-wave10-testless-closure-and-cotutorial-04be0a6-17repo-set-parity.md) ([JSON](analysis/atlas-r668-wave10-testless-closure-and-cotutorial-04be0a6-17repo-set-parity.report.json))
 - [Atlas r6.68 wave 9: semcod/reko 6/6 closed outputSchemas (#31), CoTutorial e860104 openArray parity, and 16-repo Draft 2020-12 audit](analysis/atlas-r668-wave9-reko-closure-and-cotutorial-e860104-16repo-parity.md) ([JSON](analysis/atlas-r668-wave9-reko-closure-and-cotutorial-e860104-16repo-parity.report.json))
 - [Atlas r6.68 wave 8: wellmanifest/lifecycle 7/7 closed outputSchemas (#26), CoTutorial f47659c native outputSchemaSummary, and 15-repo Draft 2020-12 audit](analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.md) ([JSON](analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.report.json))
