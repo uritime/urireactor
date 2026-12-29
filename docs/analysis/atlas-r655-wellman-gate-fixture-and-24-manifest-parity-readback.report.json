@@ -1,0 +1,309 @@
+{
+  "schema": "uritime.urireactor/atlas-r655-wellman-gate-readback/v1alpha1",
+  "ticket": "ticket-068",
+  "release": "r6.55",
+  "delta_revision": "20261229-125112Z",
+  "as_of": "2026-12-29T13:06:00Z",
+  "source_revision": "a5ee01e6f038cbe0e80c35439040659f9a61585d",
+  "posture": {
+    "new_canonical_atlas_ids": 0,
+    "execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "canonical_criteria_unknown": 564,
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  },
+  "wellman_runtime": {
+    "version": "0.29.1",
+    "standards_suite": "wellmanifest 0.20.x",
+    "registered_standards": 66,
+    "registered_profiles": 7,
+    "cotutorial_workflows": [
+      "worktree-retire",
+      "docs-deliverable",
+      "fleet-check",
+      "fleet-adopt"
+    ],
+    "apply_invoked": false
+  },
+  "isolated_fixtures": {
+    "wellman_check_compliant": {
+      "returncode": 1,
+      "valid": false,
+      "error_count": 1,
+      "warning_count": 1,
+      "finding_codes": [
+        "GOV-MANIFEST-MISSING",
+        "GOV-AGENT-001",
+        "GOV-BENEFIT-002"
+      ],
+      "specification_status": "failed",
+      "application_tests_status": "not_run",
+      "artifact_sha256": "f2dee51314aa1b49dbf3bab12d68b08e96e2f3d48d182123ab26a3a54467825f"
+    },
+    "wellman_check_noncompliant": {
+      "returncode": 1,
+      "valid": false,
+      "error_count": 1,
+      "warning_count": 1,
+      "finding_codes": [
+        "GOV-MANIFEST-JSON",
+        "GOV-AGENT-001",
+        "GOV-BENEFIT-002"
+      ],
+      "specification_status": "failed",
+      "application_tests_status": "not_run",
+      "artifact_sha256": "e2d9a257fb271a6bd437233de888b916dbe0ace5e9ecd9ff8ab71c2016adacf9"
+    },
+    "wellman_check_unknown_standard": {
+      "returncode": 1,
+      "valid": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "validation_scope": "unknown-standard-xyz",
+      "finding_codes": [
+        "GOV-STANDARD-UNKNOWN"
+      ],
+      "specification_status": "failed",
+      "application_tests_status": "not_run",
+      "artifact_sha256": "36b1cc95bef99e623e2b29be33f2e0a0c1242c7345c3531db2e82b9cfbe8adb9"
+    },
+    "cotutorial_plan_fleet_check": {
+      "returncode": 0,
+      "schema": "cotutorial.tutorial/v1",
+      "id": "wellman-fleet-check",
+      "plan_hash": "48b479dd0ee93e3a93a48c21f4307d5f38e538151fe6bd7377e806aaf12c4e4f",
+      "artifact_sha256": "10fcaf9992423927acd5b5bbbe1a7ba458f6f993bcd6983605434f9c3537eac1"
+    },
+    "cotutorial_run_fleet_check_compliant": {
+      "returncode": 1,
+      "schema": "wellman.cotutorial-run-report/v1",
+      "grantsAuthority": false,
+      "receiptSchema": "cotutorial.run-receipt/v1",
+      "receiptVerified": true,
+      "receiptStatus": "blocked",
+      "runId": "run_wellman-fleet-check_d3ca5ad2",
+      "discover_fleet_outcome": "passed",
+      "check_fleet_outcome": "failed",
+      "check_fleet_findings": [
+        "GOV-MANIFEST-MISSING",
+        "GOV-AGENT-001",
+        "GOV-REPOSITORY-IDENTITY"
+      ],
+      "plan_sha256": "48b479dd0ee93e3a93a48c21f4307d5f38e538151fe6bd7377e806aaf12c4e4f",
+      "receipt_digest": "sha256:355c92c8f2dbb833fb68af34054bbc4eeac6358eec38afce6f71ab8bdb2d8cc0",
+      "run_report_sha256": "bfbcdeaacbe7bedef86e504f4fd64589281e3d2a05009498d37b082a7456c851",
+      "receipt_artifact_sha256": "9f915e89a150ddd06014a1f9fd6c8ea2c85f7edba30c01469a03a4bd7e68cd03"
+    },
+    "cotutorial_run_fleet_check_noncompliant": {
+      "returncode": 1,
+      "schema": "wellman.cotutorial-run-report/v1",
+      "grantsAuthority": false,
+      "receiptSchema": "cotutorial.run-receipt/v1",
+      "receiptVerified": true,
+      "receiptStatus": "blocked",
+      "runId": "run_wellman-fleet-check_ea237890",
+      "discover_fleet_outcome": "passed",
+      "check_fleet_outcome": "failed",
+      "check_fleet_findings": [
+        "GOV-MANIFEST-JSON",
+        "GOV-AGENT-001",
+        "GOV-REPOSITORY-IDENTITY"
+      ],
+      "plan_sha256": "c68bcac3921ea680175fbb8a418bf84645332b7126be6b59c6a8fb6c27703286",
+      "receipt_digest": "sha256:356fe92b24222ea792ab0192ec60a8935fbae5aad35df18310861885774b2dea",
+      "run_report_sha256": "9a20ee84ae03c11d754c1e4fa9dad939861a586ce570c8608b710f812f9c3ba4",
+      "receipt_artifact_sha256": "e8f7d7c750db7db3e940602be03e737c0f05074eff9c7cd0de200232721271b7"
+    }
+  },
+  "native_composition": {
+    "urg_audit_compliant_only": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "PASS",
+      "valid": true,
+      "counts": {
+        "total": 1,
+        "evidence_bound": 1,
+        "unknown": 0,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 1,
+        "by_file_status": {
+          "VALID_JSON_BOUND": 1
+        }
+      },
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "report_digest": "sha256:6fe097d2f795d139cdc5e8649f313d8cc9538d74753e1beb284b25ab157be512",
+      "validate_criterion_report_issues": []
+    },
+    "urg_audit_mixed_compliant_and_absent": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "UNKNOWN",
+      "valid": false,
+      "counts": {
+        "total": 2,
+        "evidence_bound": 1,
+        "unknown": 1,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 2,
+        "by_file_status": {
+          "ABSENT_FILE": 1,
+          "VALID_JSON_BOUND": 1
+        }
+      },
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "report_digest": "sha256:61bfbe5aacba6287a73aa73436864ae32c417881ea9a8a1ffa371deba0397307",
+      "validate_criterion_report_issues": []
+    },
+    "urg_r654_disk_audit_564": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "UNKNOWN",
+      "valid": false,
+      "counts": {
+        "total": 564,
+        "evidence_bound": 0,
+        "unknown": 564,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 256,
+        "by_file_status": {
+          "ABSENT_FILE": 149,
+          "MISSING_REF": 94,
+          "NON_JSON_EVIDENCE": 13
+        }
+      },
+      "report_digest": "sha256:b92f97e6b594ca6bb23c57c2fa7cc2ab8465f1abb2cfe2cb166106168e1f4dd7",
+      "production_gate": "HOLD",
+      "validate_criterion_report_issues": [],
+      "criterion_inventory_rel": "development/walidacja/r618/criterion-inventory.json"
+    },
+    "report_multi_agent_readback": {
+      "dedup_and_redacted_link": {
+        "status": "PASS",
+        "valid": true,
+        "deduplicated_count": 1,
+        "readback_digest_dedup": "1d81be4cb4d9e5da9c153c69e99d49a24534bceb9eeb33647bbdb2a8a33ce8c6",
+        "readback_digest_single": "70ceb2bc2343d8ac7bd97d5cbe928b4518bd16145655891e2c09c3300731682e",
+        "digests_equal": false,
+        "acceptance_granted": false,
+        "acceptance_summary": {
+          "accepted_with_independent_verifier": 0,
+          "unaccepted_or_pending": 1,
+          "conflicts": 0
+        },
+        "production_gate": "HOLD",
+        "redacted_derivative_matches": 1,
+        "hashes_equated": false,
+        "match_kind": "REDACTED_DERIVATIVE_LINKED",
+        "original_sha256": "af3b38fcd946ab0cee58cfd526a32af7a3a8da69be0b5bf5979093f809c5f2a0",
+        "derivative_sha256": "8e0d6920cf8a99f57bf9a9d6e82e794bddcb56954dcde6264f24898ebd32125b",
+        "findings": []
+      },
+      "self_verification_fail_closed": {
+        "status": "FAIL",
+        "valid": false,
+        "findings": [
+          "partial_readback_coverage",
+          "self_verification_forbidden"
+        ],
+        "acceptance_granted": false
+      },
+      "missing_evidence_digest_fail_closed": {
+        "status": "FAIL",
+        "valid": false,
+        "findings": [
+          "missing_evidence_digest",
+          "partial_readback_coverage"
+        ],
+        "acceptance_granted": false
+      }
+    }
+  },
+  "ecosystem_dockuri_parity": {
+    "manifest_count": 24,
+    "operation_count": 137,
+    "repo_heads": {
+      "anonflow-com/anonflow-handoff": "6c0f9e4fef4d",
+      "semcod/apifit": "b0521bb1a150",
+      "semcod/planfile": "e8da8853cd11",
+      "uritime/uribus": "a048008f0a7f",
+      "uritime/urireactor": "a5ee01e6f038",
+      "uritime/urtlog": "4f43e074d31a",
+      "wellmanifest/conversation-atlas": "cc8819292349",
+      "wellmanifest/conversation-protocol": "31fa0f94c210",
+      "wellmanifest/dsl": "0cfe8bcac4ec",
+      "wellmanifest/legal-lifecycle": "c8ce403625ba",
+      "wellmanifest/lifecycle": "c8b5ed6365e1",
+      "wellmanifest/opportunity-lifecycle": "3bee8ceb18da",
+      "wellmanifest/oql": "d300595448f3",
+      "wellmanifest/poa": "f6689de1b16b",
+      "wellmanifest/policy-dsl": "ffddb5cbcd3b",
+      "wellmanifest/registry": "361260ff1948",
+      "wellmanifest/report": "c9ed4ed8a21e",
+      "wellmanifest/saas-lifecycle": "6a2fb8877ba7",
+      "wellmanifest/scope": "4d349389ebdf",
+      "wellmanifest/taskand": "685cc2caee7b",
+      "wellmanifest/urg": "881b280249ca",
+      "wellmanifest/uribench": "8b463a2bb10a",
+      "wellmanifest/uriprocess": "a2085cc4b7a9",
+      "wellmanifest/validation-attestation": "0d26f412fab7"
+    },
+    "bare": {
+      "registry_status": "COMPLETE",
+      "registry_counts": {
+        "resolved": 137,
+        "gaps": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "compare_status": "PARITY_PASS",
+      "matched_uris_count": 137,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [],
+      "authority_findings": [],
+      "report_digest": "sha256:6025117f8ca3a9bd28b00c6e1a1e4b58bf6ee75853bd38e97b5ce35264f5a14c",
+      "production_gate": "HOLD"
+    },
+    "app_qualified": {
+      "registry_status": "COMPLETE",
+      "registry_counts": {
+        "resolved": 137,
+        "gaps": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "compare_status": "PARITY_PASS",
+      "matched_uris_count": 137,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [],
+      "authority_findings": [],
+      "report_digest": "sha256:6025117f8ca3a9bd28b00c6e1a1e4b58bf6ee75853bd38e97b5ce35264f5a14c",
+      "production_gate": "HOLD"
+    }
+  },
+  "external_open_prs_untouched": [
+    {
+      "repository": "cotutorial/cotutorial",
+      "pr": 368,
+      "state": "OPEN",
+      "head_sha": "eaf133ba83eb07585bced0459b06bb9cca4934dd",
+      "note": "Foreign PR untouched; excluded from this ticket."
+    }
+  ]
+}
