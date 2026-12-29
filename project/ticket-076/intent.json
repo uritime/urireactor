@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-076",
+  "summary": "Record Atlas r6.58 P0 CoTutorial qualification, 18-file pin audit, URG #19 and Report #26 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-076/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r658-p0-cotutorial-qualification-evidence-pins-and-urg-19-readback.md",
+    "docs/analysis/atlas-r658-p0-cotutorial-qualification-evidence-pins-and-urg-19-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "d8651751641bc78392585f7074b510b460e07702",
+    "targetBranch": "main",
+    "outcome": "Record verified Atlas r6.58 P0 readback covering cotutorial @ 2e36787 qualification on exact owner urg-local.json (including 3 real fail-closed gaps: null join fields, unverified file_sha256, unverified version), 18-file merge_commit pin audit (15 OK_AT_MERGE, 3 drifts including policy-dsl/PR-45 reserved by foreign ticket-049), UR-01 PR #12 narrow review proof, URG #19 prioritize_planfile_text_gaps (18 gaps READY_FOR_PROPOSAL), 8-repo / 62-op DockURI discovery, and Report #26 validate_markdown_artifact_receipt PASS/FAIL verdicts.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, cotutorial/*, or foreign worktrees (including policy-dsl/ticket-049).",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs analysis deliverable format with paired machine-readable .report.json and Polish docs:section markdown linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r658-p0-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r658-p0-cotutorial-qualification-evidence-pins-and-urg-19-readback.md",
+            "docs/analysis/atlas-r658-p0-cotutorial-qualification-evidence-pins-and-urg-19-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/analysis/atlas-r658-p0-cotutorial-qualification-evidence-pins-and-urg-19-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r658-p0-cotutorial-qualification-evidence-pins-and-urg-19-readback.md"
+      }
+    ]
+  }
+}

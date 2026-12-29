@@ -1,0 +1,208 @@
+{
+  "schema": "uritime.urireactor/atlas-r658-p0-readback/v1",
+  "as_of": "2026-12-29T15:09:00Z",
+  "atlas_release": "r6.58",
+  "base_revision": "d8651751641bc78392585f7074b510b460e07702",
+  "docs_prepare_plan_sha256": "65c30fdcacff6820fb31e99bb8dd28a081ded699a38e0b877e8cf2d5dceb76a0",
+  "new_canonical_atlas_ids": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "component_revisions": {
+    "cotutorial/cotutorial": "2e36787",
+    "wellmanifest/urg": "80887d5",
+    "wellmanifest/report": "13aacd6",
+    "wellmanifest/dsl": "0cc5000",
+    "semcod/apifit": "abc2939",
+    "wellmanifest/policy-dsl": "180dbb716687ac4566c2e0844f2996be1bd8a45c",
+    "wellmanifest/validation-attestation": "9b6287a"
+  },
+  "foreign_worktree_preserved": {
+    "repository": "wellmanifest/policy-dsl",
+    "ticket": "ticket-049",
+    "branch": "ticket/049-pin-evidence-source",
+    "reason": "GOV-WORK-START-001 scope-reservation on docs/evidence/PR-45.json; preserved untouched.",
+    "target_merge_commit_sha256": {
+      "pr_number": 45,
+      "merge_commit": "a2c506aa4987f884d441635da3915345443564f2",
+      "file": "tests/test_validation_path.py",
+      "sha256_at_merge_commit": "ef2d589144a1f8da2fdc58cf703998a59b8328db818e93f90b1ba5bf15e979e4"
+    }
+  },
+  "cotutorial_qualification_p0_2": {
+    "source_file": "development/walidacja/r658/readback/p0-r657/sources/urg-local.json",
+    "cotutorial_head": "2e36787",
+    "base_unmodified": {
+      "rc": 0,
+      "unique_criterion_ids": 89,
+      "total_items": 89,
+      "stage_counts": {
+        "EVIDENCE_BOUND": 3,
+        "UNKNOWN": 86,
+        "ACCEPTED": 0
+      },
+      "bound_criterion_ids": [
+        "wellmanifest/dsl/dsl-02#primary:f79ef5ac1b09de14",
+        "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+        "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835"
+      ],
+      "bound_evidence_refs": [null, null, null],
+      "bound_source_hashes": [null, null, null],
+      "join_populated": false
+    },
+    "negative_tests": {
+      "neg_a_task_audits_file_sha_tamper": {
+        "null_sha_rc": 0,
+        "null_sha_ur01_stage": "EVIDENCE_BOUND",
+        "bad_sha_rc": 0,
+        "bad_sha_ur01_stage": "EVIDENCE_BOUND",
+        "demoted_to_unknown": false,
+        "gap": "task_audits.file_sha256 ignored when evaluations list is present"
+      },
+      "neg_b_evaluation_version_tamper": {
+        "ver_999_rc": 0,
+        "ver_999_ur01_stage": "EVIDENCE_BOUND",
+        "ver_null_rc": 0,
+        "ver_null_ur01_stage": "EVIDENCE_BOUND",
+        "gap": "missing or mismatched evaluation version does not fail closed"
+      },
+      "neg_c_task_audits_only": {
+        "rc": 0,
+        "total_records": 25,
+        "stage_counts": {
+          "EVIDENCE_BOUND": 3,
+          "UNKNOWN": 22,
+          "ACCEPTED": 0
+        },
+        "promoted_any_to_accepted": false
+      }
+    },
+    "markdown_382_determinism": {
+      "rc1": 0,
+      "rc2": 0,
+      "byte_identical": true,
+      "bytes": 3272,
+      "sha256": "e7a4b7332e511eb4713ff363beef5f6a474f9b3b08734ba0215084fbc327dd37"
+    }
+  },
+  "evidence_18_file_merge_commit_audit": {
+    "total_files": 18,
+    "unique_criterion_ids": 31,
+    "duplicate_criterion_ids": 0,
+    "ok_at_merge": 15,
+    "drifts_from_merge_commit": [
+      {
+        "evidence_file": "wellmanifest/conversation-atlas/docs/evidence/PR-9.json",
+        "fixture_path": "standard/journal_projection.py",
+        "pinned_sha12": "e26f59f3be0f",
+        "merge_commit_sha12": "504a78a79f98",
+        "matches_head": true
+      },
+      {
+        "evidence_file": "wellmanifest/policy-dsl/docs/evidence/PR-45.json",
+        "fixture_path": "tests/test_validation_path.py",
+        "pinned_sha12": "4501a9467671",
+        "merge_commit_sha12": "ef2d589144a1",
+        "matches_head": true,
+        "owner_worktree": "wellmanifest/policy-dsl/ticket-049"
+      },
+      {
+        "evidence_file": "wellmanifest/scope/docs/evidence/PR-19.json",
+        "fixture_path": "standard/criterion_readback.py",
+        "pinned_sha12": "84ea4e243221",
+        "merge_commit_sha12": "a9f0dc0f378a",
+        "matches_head": true
+      }
+    ]
+  },
+  "ur01_narrow_review_proof": {
+    "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+    "pr_number": 12,
+    "head_sha": "b3473a082b2f4d1e8e5d8a4eafa729542b84aeba",
+    "merge_commit": "ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+    "review_id": "PRR_kwDOUT8tUc8AAAABgw5vkA",
+    "decision_id": "D-010-5124",
+    "applied_rule": "P-CORE-015",
+    "change_digest": "fb98e08c67577b77aba5cddc51e830fedf067a44fb860c77a692a78ff429ecd5",
+    "required_checks": ["onedev/local-verify"],
+    "observed_checks": [
+      "governance / enforce=FAIL",
+      "governance / remote lifecycle=PASS",
+      "onedev/local-verify=PASS"
+    ],
+    "review_csv_decisions": "BLANK",
+    "formal_acceptance": false
+  },
+  "canonical_urg_audit": {
+    "p01_p05": {
+      "total": 89,
+      "evidence_bound": 5,
+      "unknown": 84,
+      "conflict": 0,
+      "validate_criterion_report_issues": [],
+      "validate_criterion_report_dockuri_findings": []
+    },
+    "all_564": {
+      "total": 564,
+      "evidence_bound": 11,
+      "unknown": 553,
+      "conflict": 0,
+      "task_by_file_status": {
+        "ABSENT_FILE": 138,
+        "MISSING_REF": 94,
+        "NON_JSON_EVIDENCE": 13,
+        "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 3,
+        "VALID_JSON_BOUND": 8
+      },
+      "validate_criterion_report_issues": [],
+      "validate_criterion_report_dockuri_findings": []
+    }
+  },
+  "urg_19_priority18": {
+    "valid": true,
+    "status": "READY_FOR_PROPOSAL",
+    "list_revision": "r6.58-priority18",
+    "total_gaps": 18,
+    "missing_source_ref_gaps": 18,
+    "missing_source_ref_ratio": 1.0,
+    "deduplicated_count": 0,
+    "findings": [],
+    "report_digest": "sha256:60fd85b8aad2f4dd102f3bcd8cd51fbb1a80225339b57ff76efc1f50b62e8457",
+    "top_clusters": [
+      {"task_id": "heyasa/ecosystem-hi/hi-01", "gap_count": 8},
+      {"task_id": "wellmanifest/uribench/benchmark-binding-01", "gap_count": 4},
+      {"task_id": "cotutorial/docs/ct-01", "gap_count": 2},
+      {"task_id": "semcod/apifit/ap-01", "gap_count": 1},
+      {"task_id": "semcod/apifit/ap-02", "gap_count": 1}
+    ]
+  },
+  "report_26_markdown_receipt": {
+    "positive": {
+      "valid": true,
+      "status": "PASS",
+      "findings": [],
+      "verdict_digest": "c6c29ce35d5ec6a1bb3a07b0730e054aec19df66cd9d48e032dc77c08f7df988"
+    },
+    "negative_tampered_sha256": {
+      "valid": false,
+      "status": "FAIL",
+      "findings": ["index_digest_mismatch", "doc_raw_sha256_mismatch"],
+      "verdict_digest": "159f39ddb55301997b0e9371ffdfa975e7f9f7711a38a5909747c09183a1106e"
+    }
+  },
+  "eight_repo_registry_62_ops": {
+    "repositories": 8,
+    "operations": 62,
+    "urg_prioritize_planfile_text_gaps_hits": 1,
+    "report_validate_markdown_artifact_receipt_hits": 1,
+    "stale_uri_hits": 0
+  },
+  "invariants": {
+    "evidence_bound_not_equal_accepted": true,
+    "formally_accepted": 0,
+    "host_paths_present": false
+  }
+}
