@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-080",
+  "summary": "Record Atlas r6.60 Wave 1 CoTutorial 386, URG 20/21, Conversation Atlas 21/22, and 6-repo Scope readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-080/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.md",
+    "docs/analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "611afb9ad66f8d243d429387a2d2df11809de1e8",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.60 Wave 1 verified readback: CoTutorial @ 7aa8d71 (#386) external CLI with independent evidence index (89/5/84/0, refs+hashes+actors populated, 6/6 damaged variants rejected, two-window positive +2 and regression -2), wellmanifest/urg @ c7f8663 (#20/#21) join qualifier (QUALIFIED on r657-p01-p05 and ALL-564, 3/3 negative checks fail closed, 16/564 EVIDENCE_BOUND / 0 CONFLICT), wellmanifest/conversation-atlas @ c4cd74f (#21/#22) real multi-repo docs/README.md projection (QUALIFIED, permutation-invariant 688 B, Report #26 PASS [], 4/4 negative HOLD), 6-repo Scope @ 5e6ec89 readback (5/6 COLLECTED, real legacy host_path_leak caught in wellmanifest/report ticket-001, non_monotonic_sequence absent, 1154 B Markdown), 22-file pin audit (21/22 OK_AT_MERGE), and 11-repo/58-op DockURI discovery.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, cotutorial/*, wellmanifest/urg/*, wellmanifest/scope/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r660-wave1-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.md",
+            "docs/analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.md"
+      }
+    ]
+  }
+}
