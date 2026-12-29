@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.68 wave 8: wellmanifest/lifecycle 7/7 closed outputSchemas (#26), CoTutorial f47659c native outputSchemaSummary, and 15-repo Draft 2020-12 audit](analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.md) ([JSON](analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.report.json))
 - [Atlas r6.68 wave 7: uritime/uribus 5/5 closed outputSchemas (#64), CoTutorial 14-repo/145-op registry, and Draft 2020-12 fleet audit](analysis/atlas-r668-wave7-uribus-closure-and-14repo-fleet-audit.md) ([JSON](analysis/atlas-r668-wave7-uribus-closure-and-14repo-fleet-audit.report.json))
 - [Atlas r6.68 wave 6: 10/10 (111/111, 100%) Draft 2020-12 fleet schema closure, diagit#139, urg#48, and Fabless P1 readback](analysis/atlas-r668-wave6-100pct-111op-fleet-closure-fabless-p1-and-cotutorial-readback.md) ([JSON](analysis/atlas-r668-wave6-100pct-111op-fleet-closure-fabless-p1-and-cotutorial-readback.report.json))
 - [Atlas r6.68 wave 5: urireactor 8/8 live outputSchema tests (#108) and 9/10 (109/111) true fleet schema closure](analysis/atlas-r668-wave5-dockuri-output-schema-regression-tests-and-true-fleet-closure.md) ([JSON](analysis/atlas-r668-wave5-dockuri-output-schema-regression-tests-and-true-fleet-closure.report.json))

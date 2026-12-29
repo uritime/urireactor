@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-112",
+  "summary": "Publish Atlas r6.68 Wave 8 lifecycle closure and CoTutorial f47659c 15-repo audit",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-112/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.md",
+    "docs/analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

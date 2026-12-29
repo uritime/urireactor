@@ -1,0 +1,502 @@
+{
+  "schema": "uritime.urireactor/atlas-r668-wave8-readback/v1",
+  "as_of": "2026-12-29T21:16:30Z",
+  "atlas_release": "r6.68",
+  "atlas_revision_timestamp_utc": "20261229-194633Z",
+  "base_revision": "f0b53c82853bc71f9f8b5be0bd3c9eae83860bb7",
+  "document": {
+    "path": "docs/analysis/atlas-r668-wave8-lifecycle-closure-and-cotutorial-f47659c-15repo-audit.md",
+    "sha256": "898e6eb09cf36d555603d48e7b03325b5713245d44e720c7ede990a167f97f02",
+    "bytes": 9831
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:898e6eb09cf36d555603d48e7b03325b5713245d44e720c7ede990a167f97f02",
+    "index_digest": "sha256:43b6f3010d2308f1e8611cdc519984694b64739e3eedda676b5569b012dffa1a",
+    "section_count": 11,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "findings": [],
+    "verdict_digest": "b329f9f29f0c6e98c385bc68935ed69dca5c3b91bcac6f0607f9e366505c2740"
+  },
+  "merged_delivery": {
+    "repository": "wellmanifest/lifecycle",
+    "pull_request": 26,
+    "ticket": "ticket-024",
+    "workstream": "application",
+    "head_sha": "1bb7bac96768a1df9de524d65575db891ff71817",
+    "review_id": "PRR_kwDOT1kjL88AAAABhn_SDg",
+    "approval_id": 6551491086,
+    "reviewer": "ifuri-validator-agent[bot]",
+    "reviewed_at": "2026-12-29T21:13:58Z",
+    "merge_commit": "a69d2574138543dc8605560278fede0186116d6a",
+    "merged_at": "2026-12-29T21:15:01Z",
+    "closed_operations": [
+      "embedded_catalog",
+      "load_catalog",
+      "validate_text",
+      "validate_path",
+      "audit_lifecycle_compaction",
+      "audit_path",
+      "check_bijection"
+    ],
+    "unittest_summary": "51 tests OK (0 skipped, live Draft202012Validator)",
+    "lease_settled": true,
+    "lease_revision": 3,
+    "fencing_token": 3,
+    "worktree_retired": true
+  },
+  "cotutorial": {
+    "source_head": "f47659c",
+    "domain": "atlas-r668-wave8",
+    "max_operations_per_partition": 64,
+    "total_repositories": 15,
+    "total_operations": 152,
+    "partition_count": 3,
+    "partition_ops": {
+      "atlas-r668-wave8:part-01": 60,
+      "atlas-r668-wave8:part-02": 62,
+      "atlas-r668-wave8:part-03": 30
+    },
+    "output_schema_summary": {
+      "total": 152,
+      "closed": 145,
+      "openObject": 3,
+      "bareObject": 4,
+      "missing": 0
+    },
+    "complete_union_verified": true,
+    "duplicate_uri_count": 0,
+    "missing_operation_count": 0,
+    "union_uri_digest": "sha256:a083e0fe260e79160047fae2ede47d2a7996841b96ea7b286ddce052c3bf58bc",
+    "partition_digest": "sha256:fb9ec03b13a25a0d5f40185be01e23656479b85181c14b5d857d693a86e8702a",
+    "wellman_gate_probe_ok": 12,
+    "wellman_gate_probe_total": 12,
+    "decisions": [
+      {
+        "id": "close_lifecycle_7_output_schemas",
+        "rc": 0,
+        "outer_execution_allowed": true,
+        "inner_execution_allowed": false
+      },
+      {
+        "id": "validate_cotutorial_f47659c_output_schema_summary",
+        "rc": 0,
+        "outer_execution_allowed": true,
+        "inner_execution_allowed": false
+      },
+      {
+        "id": "defer_contested_foreign_worktrees_wave8",
+        "rc": 0,
+        "outer_execution_allowed": true,
+        "inner_execution_allowed": false
+      }
+    ]
+  },
+  "fleet_15repo_closure_audit": {
+    "schema": "uritime.atlas-r668-wave8.fleet-15repo-closure-audit/v1",
+    "meta_schema": "JSON Schema Draft 2020-12",
+    "all_readonly_pure": true,
+    "all_grants_execution_authority_false": true,
+    "core_10_totals": {
+      "repos": 10,
+      "repos_100pct": 10,
+      "ops": 111,
+      "closed_or_typed": 111,
+      "open_object": 0
+    },
+    "all_15_repos_100pct": 13,
+    "all_15_closed_or_typed": 139,
+    "all_15_closed_pct": 93.9,
+    "all_15_totals": {
+      "ops": 148,
+      "input_meta_ok": 148,
+      "output_meta_ok": 148,
+      "closed_object": 111,
+      "closed_anyof_object": 2,
+      "closed_array_of_objects": 2,
+      "typed_scalar": 24,
+      "open_object": 7,
+      "open_array": 2,
+      "other": 0
+    },
+    "reconciliation_vs_cotutorial": {
+      "cotutorial_total": 152,
+      "cotutorial_closed": 145,
+      "cotutorial_openObject": 3,
+      "cotutorial_bareObject": 4,
+      "cotutorial_missing": 0,
+      "strict_manifest_total": 148,
+      "strict_closed_or_typed": 139,
+      "strict_open_object": 7,
+      "strict_open_array": 2,
+      "total_delta_explanation": "CoTutorial total - manifest total = 4 non-manifest subactor/reflex ops",
+      "open_object_match": true
+    },
+    "repositories": [
+      {
+        "repository": "uritime/urireactor",
+        "head": "f0b53c8",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 8,
+        "input_meta_ok": 8,
+        "output_meta_ok": 8,
+        "closed_or_typed": 8,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 8,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "semcod/apifit",
+        "head": "b8d8671",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 5,
+        "input_meta_ok": 5,
+        "output_meta_ok": 5,
+        "closed_or_typed": 5,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 5,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "semcod/bottlenecks",
+        "head": "6c65895",
+        "manifest": "src/dockuri.json",
+        "is_core_10": true,
+        "ops": 6,
+        "input_meta_ok": 6,
+        "output_meta_ok": 6,
+        "closed_or_typed": 6,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 4,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 1,
+          "typed_scalar": 1,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "semcod/diagit",
+        "head": "e390bce",
+        "manifest": "src/dockuri.json",
+        "is_core_10": true,
+        "ops": 6,
+        "input_meta_ok": 6,
+        "output_meta_ok": 6,
+        "closed_or_typed": 6,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 1,
+          "closed_anyof_object": 2,
+          "closed_array_of_objects": 1,
+          "typed_scalar": 2,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "semcod/planfile",
+        "head": "000cf3b",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 7,
+        "input_meta_ok": 7,
+        "output_meta_ok": 7,
+        "closed_or_typed": 7,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 7,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/urg",
+        "head": "41dfb7a",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 22,
+        "input_meta_ok": 22,
+        "output_meta_ok": 22,
+        "closed_or_typed": 22,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 22,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/scope",
+        "head": "092fecd",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 27,
+        "input_meta_ok": 27,
+        "output_meta_ok": 27,
+        "closed_or_typed": 27,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 11,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 16,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/uriprocess",
+        "head": "e9b775f",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 16,
+        "input_meta_ok": 16,
+        "output_meta_ok": 16,
+        "closed_or_typed": 16,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 16,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/report",
+        "head": "05d0dd7",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": true,
+        "ops": 8,
+        "input_meta_ok": 8,
+        "output_meta_ok": 8,
+        "closed_or_typed": 8,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 8,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/validation-attestation",
+        "head": "f780438",
+        "manifest": "profiles/dockuri.json",
+        "is_core_10": true,
+        "ops": 6,
+        "input_meta_ok": 6,
+        "output_meta_ok": 6,
+        "closed_or_typed": 6,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 6,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "uritime/uribus",
+        "head": "35fe659",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": false,
+        "ops": 5,
+        "input_meta_ok": 5,
+        "output_meta_ok": 5,
+        "closed_or_typed": 5,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 5,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/lifecycle",
+        "head": "a69d257",
+        "manifest": "profiles/dockuri.json",
+        "is_core_10": false,
+        "ops": 7,
+        "input_meta_ok": 7,
+        "output_meta_ok": 7,
+        "closed_or_typed": 7,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 7,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "subactor/reflex",
+        "head": "e6c5163",
+        "manifest": "src/dockuri.json",
+        "is_core_10": false,
+        "ops": 6,
+        "input_meta_ok": 6,
+        "output_meta_ok": 6,
+        "closed_or_typed": 6,
+        "open_ids": [],
+        "counts": {
+          "closed_object": 1,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 5,
+          "open_object": 0,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/conversation-protocol",
+        "head": "34773de",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": false,
+        "ops": 12,
+        "input_meta_ok": 12,
+        "output_meta_ok": 12,
+        "closed_or_typed": 8,
+        "open_ids": [
+          "project_conversation_view",
+          "project_moderation_view",
+          "calibrate_forecast",
+          "evaluate_exchange_lifecycle"
+        ],
+        "counts": {
+          "closed_object": 8,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 4,
+          "open_array": 0,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      },
+      {
+        "repository": "wellmanifest/docs",
+        "head": "373a98f",
+        "manifest": "operations/dockuri.json",
+        "is_core_10": false,
+        "ops": 7,
+        "input_meta_ok": 7,
+        "output_meta_ok": 7,
+        "closed_or_typed": 2,
+        "open_ids": [
+          "check_docs_repository",
+          "prepare_docs_delivery",
+          "complete_docs_delivery",
+          "validate_docs_readiness_receipt",
+          "extract_docs_dsl_blocks"
+        ],
+        "counts": {
+          "closed_object": 2,
+          "closed_anyof_object": 0,
+          "closed_array_of_objects": 0,
+          "typed_scalar": 0,
+          "open_object": 3,
+          "open_array": 2,
+          "other": 0
+        },
+        "readonly_pure": true,
+        "grants_execution_authority_false": true
+      }
+    ]
+  },
+  "atlas_invariants": {
+    "new_canonical_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
