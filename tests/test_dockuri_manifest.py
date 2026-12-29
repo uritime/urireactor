@@ -199,6 +199,113 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
         self.assertEqual(replay["proposals"], [])
         self.assertEqual(replay["production_gate"], "HOLD")
 
+    def test_all_eight_output_schemas_are_closed_and_validate_live_outputs(self) -> None:
+        import sys
+        import tempfile
+
+        src_dir = str(ROOT / "src")
+        if src_dir not in sys.path:
+            sys.path.insert(0, src_dir)
+        tests_dir = str(ROOT / "tests")
+        if tests_dir not in sys.path:
+            sys.path.insert(0, tests_dir)
+        from test_soak_audit import _make_fixture
+        from urireactor.evidence_qualification import (
+            ArtifactClaim,
+            qualify_evidence,
+            verify_process_graph,
+        )
+        from urireactor.nxdo_advisory_readback import (
+            qualify_nxdo_advisory_proposal,
+            render_nxdo_advisory_proposal_markdown,
+        )
+        from urireactor.soak_audit import audit_soak_window, build_uribench_signals
+        from urireactor.soak_comparability import (
+            compare_benchmark_arms,
+            qualify_continuity_soak,
+        )
+
+        def _validate_schema(schema: dict[str, Any], payload: dict[str, Any]) -> list[str]:
+            try:
+                from jsonschema import Draft202012Validator
+
+                return [err.message for err in Draft202012Validator(schema).iter_errors(payload)]
+            except ImportError:
+                errors: list[str] = []
+                if not isinstance(payload, dict):
+                    return ["payload must be object"]
+                if schema.get("additionalProperties") is False:
+                    extra = set(payload) - set(schema.get("properties", {}))
+                    if extra:
+                        errors.append(f"unexpected keys: {sorted(extra)}")
+                missing = set(schema.get("required", ())) - set(payload)
+                if missing:
+                    errors.append(f"missing keys: {sorted(missing)}")
+                for key, prop in schema.get("properties", {}).items():
+                    if key in payload and "const" in prop and payload[key] != prop["const"]:
+                        errors.append(f"const mismatch on {key}")
+                return errors
+
+        manifest = _load_strict(MANIFEST_PATH)
+        ops = manifest["operations"]
+        self.assertEqual(len(ops), 8)
+        for op in ops:
+            out_schema = op["outputSchema"]
+            self.assertEqual(out_schema["type"], "object", op["id"])
+            self.assertIs(out_schema["additionalProperties"], False, op["id"])
+
+        claim = ArtifactClaim(
+            task_id="T-1",
+            criterion_id="C-1",
+            kind="documentation",
+            artifact_digest="sha256:" + ("a" * 64),
+            source_revision="b" * 40,
+            producer_actor="agent:test",
+            native_status="EVIDENCE_BOUND",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir, log_dir = _make_fixture(Path(tmp), slots=3)
+            nxdo_q = qualify_nxdo_advisory_proposal(
+                ranking_report={},
+                now_utc="2026-12-29T20:00:00Z",
+            )
+            live_outputs: dict[str, Any] = {
+                "verify_process_graph": verify_process_graph(nodes=(), edges=()),
+                "qualify_evidence": qualify_evidence(claim=claim, proof=None, now_us=1000),
+                "compare_benchmark_arms": compare_benchmark_arms(arms=()),
+                "qualify_continuity_soak": qualify_continuity_soak(history={}),
+                "audit_soak_window": audit_soak_window(state_dir, log_dir, min_seq=240),
+                "build_uribench_signals": build_uribench_signals(
+                    soak_result={"qualified": False, "findings": []},
+                    metrics={},
+                ),
+                "qualify_nxdo_advisory_proposal": nxdo_q,
+                "render_nxdo_advisory_proposal_markdown": render_nxdo_advisory_proposal_markdown(
+                    nxdo_q
+                ),
+            }
+
+        for op in ops:
+            op_id = op["id"]
+            out_schema = op["outputSchema"]
+            roundtripped = json.loads(json.dumps(live_outputs[op_id]))
+            self.assertEqual(_validate_schema(out_schema, roundtripped), [], op_id)
+            self.assertTrue(
+                _validate_schema(out_schema, {**roundtripped, "extra_key": True}),
+                f"{op_id} accepted extra_key",
+            )
+            for key, bad_val in (
+                ("execution_allowed", True),
+                ("grants_execution_authority", True),
+                ("acceptance_granted", True),
+                ("production_gate", "PASS"),
+            ):
+                if key in roundtripped:
+                    self.assertTrue(
+                        _validate_schema(out_schema, {**roundtripped, key: bad_val}),
+                        f"{op_id} accepted forged {key}={bad_val!r}",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()
