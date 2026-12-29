@@ -28,6 +28,7 @@ NXDO_ADVISORY_READBACK_MARKDOWN_SCHEMA = (
 )
 ALLOWED_READBACK_EFFECTS = frozenset({"pure", "read_only"})
 PROTECTED_BACKLOG_STATES = frozenset({"ACTIVE", "DONE", "HOLD"})
+ALLOWED_ELIGIBLE_BACKLOG_STATES = frozenset({"OPEN"})
 
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 _SHA256_PREFIXED_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
@@ -157,6 +158,7 @@ def qualify_nxdo_advisory_proposal(
     ranking_report: Mapping[str, Any],
     now_utc: str,
     prior_proposal_digests: Sequence[str] = (),
+    prior_item_dedupe_keys: Sequence[str] = (),
 ) -> dict[str, Any]:
     """Qualify an NXDO advisory ranking report as a proposal-only readback receipt."""
     findings: list[str] = []
@@ -234,9 +236,18 @@ def qualify_nxdo_advisory_proposal(
             if norm_entry is not None:
                 prior_normalized.add(norm_entry)
 
+    prior_item_keys: set[str] = set()
+    if isinstance(prior_item_dedupe_keys, Sequence) and not isinstance(
+        prior_item_dedupe_keys, (str, bytes)
+    ):
+        for entry in prior_item_dedupe_keys:
+            if _is_nonempty_str(entry):
+                prior_item_keys.add(entry.strip())
+
     proposals: list[dict[str, Any]] = []
     skipped_protected: list[dict[str, Any]] = []
     rejected_items: list[dict[str, Any]] = []
+    seen_report_keys: set[str] = set()
     suppressed_duplicate = False
 
     if findings:
@@ -266,6 +277,11 @@ def qualify_nxdo_advisory_proposal(
                 active_owner = item.get("active_owner")
                 dedupe_key_raw = item.get("dedupe_key")
                 dedupe_key = dedupe_key_raw.strip() if _is_nonempty_str(dedupe_key_raw) else None
+                if dedupe_key is not None:
+                    if dedupe_key in seen_report_keys:
+                        _add_finding(findings, "duplicate_item_dedupe_key")
+                    else:
+                        seen_report_keys.add(dedupe_key)
                 if backlog_state in PROTECTED_BACKLOG_STATES or _is_nonempty_str(active_owner):
                     skipped_protected.append(
                         {
@@ -279,8 +295,22 @@ def qualify_nxdo_advisory_proposal(
                         }
                     )
                     continue
+                if backlog_state not in ALLOWED_ELIGIBLE_BACKLOG_STATES:
+                    _add_finding(findings, "unknown_backlog_state")
+                    continue
                 if dedupe_key is None:
                     rejected_items.append({"index": idx, "reason": "missing_item_dedupe_key"})
+                    continue
+                if dedupe_key in prior_item_keys:
+                    skipped_protected.append(
+                        {
+                            "index": idx,
+                            "dedupe_key": dedupe_key,
+                            "backlog_state": backlog_state,
+                            "active_owner": None,
+                            "reason": "duplicate_finding_across_snapshots",
+                        }
+                    )
                     continue
                 source_reasons = _string_list(item.get("source_reasons"))
                 if not source_reasons:
@@ -316,8 +346,13 @@ def qualify_nxdo_advisory_proposal(
                         "acceptance_granted": False,
                     }
                 )
-            status = "QUALIFIED"
-            valid = True
+            if "unknown_backlog_state" in findings or "duplicate_item_dedupe_key" in findings:
+                proposals.clear()
+                status = "HOLD"
+                valid = False
+            else:
+                status = "QUALIFIED"
+                valid = True
 
     body: dict[str, Any] = {
         "schema": NXDO_ADVISORY_READBACK_SCHEMA,
@@ -453,12 +488,15 @@ def render_nxdo_advisory_proposal_markdown(report: Mapping[str, Any]) -> dict[st
 _ALLOWED_HARNESS_PAYLOAD_KEYS = frozenset({"ranking_report", "now_utc", "include_markdown"})
 
 
-def nxdo_advisory_harness(prior_proposal_digests: Sequence[str] = ()):
+def nxdo_advisory_harness(
+    prior_proposal_digests: Sequence[str] = (),
+    prior_item_dedupe_keys: Sequence[str] = (),
+):
     """Build a read-only ``Reactor.step`` harness for NXDO advisory proposals.
 
-    Maintains an in-memory ``seen_digests`` set for duplicate suppression across
-    identical ``(snapshot_digest, strategy_digest, policy_digest, producer_digest)``
-    tuples without touching any external store or invoking any LLM.
+    Maintains in-memory ``seen_digests`` and ``seen_item_keys`` sets for
+    duplicate suppression across identical composite digests and across changed
+    snapshots without touching any external store or invoking any LLM.
     """
     seen_digests: set[str] = set()
     if isinstance(prior_proposal_digests, Sequence) and not isinstance(
@@ -468,6 +506,14 @@ def nxdo_advisory_harness(prior_proposal_digests: Sequence[str] = ()):
             normalized = _normalize_digest(entry)
             if normalized is not None:
                 seen_digests.add(normalized)
+
+    seen_item_keys: set[str] = set()
+    if isinstance(prior_item_dedupe_keys, Sequence) and not isinstance(
+        prior_item_dedupe_keys, (str, bytes)
+    ):
+        for entry in prior_item_dedupe_keys:
+            if _is_nonempty_str(entry):
+                seen_item_keys.add(entry.strip())
 
     def harness(plan: Mapping[str, Any], _key: str) -> dict[str, Any]:
         if not isinstance(plan, Mapping) or plan.get("mode") != "read":
@@ -511,6 +557,7 @@ def nxdo_advisory_harness(prior_proposal_digests: Sequence[str] = ()):
             ranking_report=payload["ranking_report"],
             now_utc=payload["now_utc"],
             prior_proposal_digests=tuple(sorted(seen_digests)),
+            prior_item_dedupe_keys=tuple(sorted(seen_item_keys)),
         )
         status = receipt.get("status")
         if status not in ("QUALIFIED", "DUPLICATE_PROPOSAL"):
@@ -526,6 +573,10 @@ def nxdo_advisory_harness(prior_proposal_digests: Sequence[str] = ()):
         dedupe_key = receipt.get("proposal_dedupe_key")
         if status == "QUALIFIED" and _is_nonempty_str(dedupe_key):
             seen_digests.add(dedupe_key)
+        if status == "QUALIFIED":
+            for item in receipt.get("proposals", ()):
+                if isinstance(item, Mapping) and _is_nonempty_str(item.get("dedupe_key")):
+                    seen_item_keys.add(item["dedupe_key"].strip())
 
         markdown_receipt = (
             render_nxdo_advisory_proposal_markdown(receipt) if include_markdown else None

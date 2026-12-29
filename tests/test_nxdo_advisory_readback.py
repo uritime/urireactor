@@ -159,7 +159,7 @@ class NxdoAdvisoryReadbackTests(unittest.TestCase):
 
         sec = qualify_nxdo_advisory_proposal(
             ranking_report=_base_report(
-                items=[{"dedupe_key": "k1", "source_reasons": [fake_secret]}]
+                items=[{"dedupe_key": "k1", "backlog_state": "OPEN", "source_reasons": [fake_secret]}]
             ),
             now_utc=NOW,
         )
@@ -168,7 +168,7 @@ class NxdoAdvisoryReadbackTests(unittest.TestCase):
 
         path_leak = qualify_nxdo_advisory_proposal(
             ranking_report=_base_report(
-                items=[{"dedupe_key": "k2", "source_reasons": [fake_path]}]
+                items=[{"dedupe_key": "k2", "backlog_state": "OPEN", "source_reasons": [fake_path]}]
             ),
             now_utc=NOW,
         )
@@ -177,7 +177,7 @@ class NxdoAdvisoryReadbackTests(unittest.TestCase):
 
         pan_leak = qualify_nxdo_advisory_proposal(
             ranking_report=_base_report(
-                items=[{"dedupe_key": "k3", "source_reasons": [fake_pan]}]
+                items=[{"dedupe_key": "k3", "backlog_state": "OPEN", "source_reasons": [fake_pan]}]
             ),
             now_utc=NOW,
         )
@@ -204,6 +204,7 @@ class NxdoAdvisoryReadbackTests(unittest.TestCase):
                         "repository": "wellmanifest/report",
                         "target_ref": "task-1",
                         "strategy_rank": 1,
+                        "backlog_state": "OPEN",
                         "source_reasons": ["line1\nline2 | pipe"],
                         "inferred_notes": ["note | 1"],
                     }
@@ -225,3 +226,88 @@ class NxdoAdvisoryReadbackTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "hold_invariants_violated"):
             render_nxdo_advisory_proposal_markdown(dict(report, production_gate="LIVE"))
+
+    def test_unknown_or_missing_backlog_state_holds_fail_closed(self) -> None:
+        for state in ("UNKNOWN", "", None, "IN_REVIEW"):
+            with self.subTest(backlog_state=state):
+                item: dict = {"dedupe_key": "k-unk", "source_reasons": ["verified gap"]}
+                if state is not None:
+                    item["backlog_state"] = state
+                res = qualify_nxdo_advisory_proposal(
+                    ranking_report=_base_report(
+                        items=[
+                            item,
+                            {
+                                "dedupe_key": "k-open",
+                                "backlog_state": "OPEN",
+                                "source_reasons": ["should not leak on hold"],
+                            },
+                        ]
+                    ),
+                    now_utc=NOW,
+                )
+                self.assertIs(res["valid"], False)
+                self.assertEqual(res["status"], "HOLD")
+                self.assertIn("unknown_backlog_state", res["findings"])
+                self.assertEqual(res["proposals"], [])
+                self._assert_hold_invariants(res)
+
+    def test_duplicate_dedupe_key_within_same_report_holds_entire_report(self) -> None:
+        dup_eligible = qualify_nxdo_advisory_proposal(
+            ranking_report=_base_report(
+                items=[
+                    {"dedupe_key": "k-dup", "backlog_state": "OPEN", "source_reasons": ["r1"]},
+                    {"dedupe_key": "k-dup", "backlog_state": "OPEN", "source_reasons": ["r2"]},
+                ]
+            ),
+            now_utc=NOW,
+        )
+        self.assertIs(dup_eligible["valid"], False)
+        self.assertEqual(dup_eligible["status"], "HOLD")
+        self.assertIn("duplicate_item_dedupe_key", dup_eligible["findings"])
+        self.assertEqual(dup_eligible["proposals"], [])
+        self._assert_hold_invariants(dup_eligible)
+
+        dup_protected_collision = qualify_nxdo_advisory_proposal(
+            ranking_report=_base_report(
+                items=[
+                    {"dedupe_key": "k-col", "backlog_state": "ACTIVE", "source_reasons": ["r1"]},
+                    {"dedupe_key": "k-col", "backlog_state": "OPEN", "source_reasons": ["r2"]},
+                ]
+            ),
+            now_utc=NOW,
+        )
+        self.assertIs(dup_protected_collision["valid"], False)
+        self.assertEqual(dup_protected_collision["status"], "HOLD")
+        self.assertIn("duplicate_item_dedupe_key", dup_protected_collision["findings"])
+        self.assertEqual(dup_protected_collision["proposals"], [])
+
+    def test_duplicate_finding_suppressed_across_changed_snapshots(self) -> None:
+        new_snapshot = "sha256:" + "e" * 64
+        res = qualify_nxdo_advisory_proposal(
+            ranking_report=_base_report(
+                snapshot_digest=new_snapshot,
+                items=[
+                    {"dedupe_key": "repo:old", "backlog_state": "OPEN", "source_reasons": ["r1"]},
+                    {"dedupe_key": "repo:new", "backlog_state": "OPEN", "source_reasons": ["r2"]},
+                ],
+            ),
+            now_utc=NOW,
+            prior_item_dedupe_keys=["repo:old"],
+        )
+        self.assertIs(res["valid"], True)
+        self.assertEqual(res["status"], "QUALIFIED")
+        self.assertEqual([p["dedupe_key"] for p in res["proposals"]], ["repo:new"])
+        self.assertEqual(
+            res["skipped_protected"],
+            [
+                {
+                    "index": 0,
+                    "dedupe_key": "repo:old",
+                    "backlog_state": "OPEN",
+                    "active_owner": None,
+                    "reason": "duplicate_finding_across_snapshots",
+                }
+            ],
+        )
+        self._assert_hold_invariants(res)
