@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.69 unified release-gate report: NXDO #196 x Reactor #120 joint qualification, ApiFit v0.2 gate, F1-F2 status, and existing-owner attribution](analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.md) ([JSON](analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.report.json))
 - [Atlas r6.69 waves 2-3: NXDO plan adapter (#119), dual-consumer URG receipt replay, ApiFit #57, Bottlenecks-URG blocking attribution, and 24-repo / 207-op parity](analysis/atlas-r669-wave2-nxdo-plan-adapter-dual-consumer-and-bottlenecks-qualification.md) ([JSON](analysis/atlas-r669-wave2-nxdo-plan-adapter-dual-consumer-and-bottlenecks-qualification.report.json))
 - [Atlas r6.68: zamknięcie okna obserwacji przed upływem 48 godzin](analysis/atlas-r668-observation-window-closure.md)
 - [Atlas r6.69 wave 1: P0 three-way autonomy qualification, P1 native NXDO #193 -> Reactor, ApiFit #56 compat-gate, and CoTutorial c3c8a0e runtime parity across 24 repos](analysis/atlas-r669-wave1-autonomy-3way-nxdo-reactor-and-runtime-parity-qualification.md) ([JSON](analysis/atlas-r669-wave1-autonomy-3way-nxdo-reactor-and-runtime-parity-qualification.report.json))
