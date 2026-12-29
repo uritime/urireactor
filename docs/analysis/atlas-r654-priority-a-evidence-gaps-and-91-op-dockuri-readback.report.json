@@ -1,0 +1,631 @@
+{
+  "schema": "atlas-r654-priority-a-evidence-gaps-and-91-op-dockuri-readback/v1",
+  "release": "r6.54",
+  "ticket": "ticket-067",
+  "repository": "uritime/urireactor",
+  "source_revision": "bf931679460100158b2d3043ed9ab741a8cdf8db",
+  "captured_at": "2026-12-29T12:36:30Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "priority_a_evidence_gaps": {
+    "source_release": "r6.54",
+    "p01_p05_unique_tasks": 25,
+    "p01_p05_tasks_with_coarse_ref": 21,
+    "p01_p05_tasks_null_ref": 4,
+    "p01_p05_strict_unprovided": {
+      "schema": "wellmanifest.urg/criterion-evidence-gaps/v1alpha1",
+      "status": "UNKNOWN",
+      "counts": {
+        "total": 89,
+        "evidence_bound": 0,
+        "unknown": 89,
+        "conflict": 0
+      },
+      "priority_cards_summary": {
+        "P01": {
+          "total": 14,
+          "evidence_bound": 0,
+          "unknown": 14,
+          "conflict": 0
+        },
+        "P02": {
+          "total": 10,
+          "evidence_bound": 0,
+          "unknown": 10,
+          "conflict": 0
+        },
+        "P03": {
+          "total": 36,
+          "evidence_bound": 0,
+          "unknown": 36,
+          "conflict": 0
+        },
+        "P04": {
+          "total": 27,
+          "evidence_bound": 0,
+          "unknown": 27,
+          "conflict": 0
+        },
+        "P05": {
+          "total": 2,
+          "evidence_bound": 0,
+          "unknown": 2,
+          "conflict": 0
+        }
+      },
+      "report_digest": "sha256:9344222ac6a872527585ba9cba9b9e4956a207970f6cad8de2610427dd5901ed",
+      "production_gate": "HOLD"
+    },
+    "p01_p05_coarse_task_refs": {
+      "schema": "wellmanifest.urg/criterion-evidence-gaps/v1alpha1",
+      "status": "UNKNOWN",
+      "counts": {
+        "total": 89,
+        "evidence_bound": 0,
+        "unknown": 89,
+        "conflict": 0
+      },
+      "priority_cards_summary": {
+        "P01": {
+          "total": 14,
+          "evidence_bound": 0,
+          "unknown": 14,
+          "conflict": 0
+        },
+        "P02": {
+          "total": 10,
+          "evidence_bound": 0,
+          "unknown": 10,
+          "conflict": 0
+        },
+        "P03": {
+          "total": 36,
+          "evidence_bound": 0,
+          "unknown": 36,
+          "conflict": 0
+        },
+        "P04": {
+          "total": 27,
+          "evidence_bound": 0,
+          "unknown": 27,
+          "conflict": 0
+        },
+        "P05": {
+          "total": 2,
+          "evidence_bound": 0,
+          "unknown": 2,
+          "conflict": 0
+        }
+      },
+      "gap_code_occurrences": {
+        "GAP-CRIT-INCOMPLETE-PROVENANCE": 48,
+        "GAP-CRIT-MISSING-EVIDENCE-REF": 89,
+        "GAP-CRIT-MISSING-INDEPENDENT-VERIFIER": 48
+      },
+      "report_digest": "sha256:3543f6d7fa0804518ad06a42d373d33e4d7f124f074370136e0ea5037c7e7cd5",
+      "production_gate": "HOLD"
+    },
+    "all_564_coarse_task_refs": {
+      "schema": "wellmanifest.urg/criterion-evidence-gaps/v1alpha1",
+      "status": "UNKNOWN",
+      "counts": {
+        "total": 564,
+        "evidence_bound": 0,
+        "unknown": 564,
+        "conflict": 0
+      },
+      "priority_cards_summary": {
+        "P01": {
+          "total": 14,
+          "evidence_bound": 0,
+          "unknown": 14,
+          "conflict": 0
+        },
+        "P02": {
+          "total": 10,
+          "evidence_bound": 0,
+          "unknown": 10,
+          "conflict": 0
+        },
+        "P03": {
+          "total": 36,
+          "evidence_bound": 0,
+          "unknown": 36,
+          "conflict": 0
+        },
+        "P04": {
+          "total": 27,
+          "evidence_bound": 0,
+          "unknown": 27,
+          "conflict": 0
+        },
+        "P05": {
+          "total": 2,
+          "evidence_bound": 0,
+          "unknown": 2,
+          "conflict": 0
+        },
+        "UNASSIGNED": {
+          "total": 475,
+          "evidence_bound": 0,
+          "unknown": 475,
+          "conflict": 0
+        }
+      },
+      "gap_code_occurrences": {
+        "GAP-CRIT-INCOMPLETE-PROVENANCE": 323,
+        "GAP-CRIT-MISSING-EVIDENCE-REF": 564,
+        "GAP-CRIT-MISSING-INDEPENDENT-VERIFIER": 323
+      },
+      "tasks_with_coarse_ref": 162,
+      "tasks_null_ref": 94,
+      "report_digest": "sha256:8b3f8643138aa13a326209a3e185fe241c179d1bc4cd4657c69c850d4736a8af",
+      "production_gate": "HOLD"
+    },
+    "p01_p05_per_task": {
+      "anonflow-com/anonflow-handoff/tc-12": {
+        "review_labels": [
+          "P05"
+        ],
+        "canonical_atlas_status": "MERGED_RESIDUAL_ONLY",
+        "coarse_task_evidence_ref": null,
+        "criteria_count": 2
+      },
+      "cotutorial/docs/ct-01": {
+        "review_labels": [
+          "P01",
+          "P02",
+          "P04"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/cotutorial/docs/docs/evidence/PR-23.json",
+        "criteria_count": 3
+      },
+      "heyasa/ecosystem-hi/hi-01": {
+        "review_labels": [
+          "P02"
+        ],
+        "canonical_atlas_status": "SOURCE_GAP",
+        "coarse_task_evidence_ref": null,
+        "criteria_count": 9
+      },
+      "prototypowanie/fabless/mfg-01": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "SOURCE_GAP",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 2
+      },
+      "prototypowanie/fabless/mfg-03": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 2
+      },
+      "prototypowanie/fabless/mfg-06": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 1
+      },
+      "prototypowanie/fabless/mfg-08": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 2
+      },
+      "prototypowanie/fabless/mfg-09": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 4
+      },
+      "prototypowanie/fabless/mfg-10": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 5
+      },
+      "prototypowanie/fabless/mfg-11": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 5
+      },
+      "prototypowanie/fabless/mfg-12": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 1
+      },
+      "prototypowanie/fabless/mfg-13": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "READBACK_THEN_IMPLEMENT",
+        "coarse_task_evidence_ref": "github.com/prototypowanie/fabless/README.md",
+        "criteria_count": 1
+      },
+      "semcod/apifit/ap-01": {
+        "review_labels": [
+          "P01"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/semcod/apifit/docs/evidence/PR-23.json",
+        "criteria_count": 2
+      },
+      "semcod/apifit/ap-02": {
+        "review_labels": [
+          "P01",
+          "P02"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/semcod/apifit/docs/evidence/PR-24.json",
+        "criteria_count": 2
+      },
+      "tellmesh/uri2flow/u2f-01": {
+        "review_labels": [
+          "P01",
+          "P02"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/tellmesh/uri2flow/docs/evidence/PR-1.json",
+        "criteria_count": 1
+      },
+      "uritime/uribus/ub-01": {
+        "review_labels": [
+          "P01"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/uritime/uribus/docs/evidence/PR-43.json",
+        "criteria_count": 1
+      },
+      "uritime/uribus/ub-02": {
+        "review_labels": [
+          "P01",
+          "P04"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/uritime/uribus/docs/evidence/PR-44.json",
+        "criteria_count": 1
+      },
+      "uritime/urireactor/re-01": {
+        "review_labels": [
+          "P03"
+        ],
+        "canonical_atlas_status": "MERGED_RESIDUAL_ONLY",
+        "coarse_task_evidence_ref": null,
+        "criteria_count": 17
+      },
+      "uritime/urireactor/re-03": {
+        "review_labels": [
+          "P03"
+        ],
+        "canonical_atlas_status": "VERIFICATION_GAP",
+        "coarse_task_evidence_ref": null,
+        "criteria_count": 13
+      },
+      "wellmanifest/dsl/dsl-02": {
+        "review_labels": [
+          "P02"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/wellmanifest/dsl/docs/evidence/PR-58.json",
+        "criteria_count": 1
+      },
+      "wellmanifest/policy-dsl/p-01": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/wellmanifest/policy-dsl/docs/evidence/PR-46.json",
+        "criteria_count": 1
+      },
+      "wellmanifest/policy-dsl/p-02": {
+        "review_labels": [
+          "P04"
+        ],
+        "canonical_atlas_status": "MERGED_RESIDUAL_ONLY",
+        "coarse_task_evidence_ref": "github.com/wellmanifest/policy-dsl/docs/evidence/PR-45.json",
+        "criteria_count": 3
+      },
+      "wellmanifest/uribench/benchmark-binding-01": {
+        "review_labels": [
+          "P03"
+        ],
+        "canonical_atlas_status": "MERGED_RESIDUAL_ONLY",
+        "coarse_task_evidence_ref": "github.com/wellmanifest/uribench/docs/evidence/r62-readback.json",
+        "criteria_count": 6
+      },
+      "wellmanifest/uriprocess/ur-01": {
+        "review_labels": [
+          "P01",
+          "P02"
+        ],
+        "canonical_atlas_status": "MERGED_MATCH_VERIFY_ONLY",
+        "coarse_task_evidence_ref": "github.com/wellmanifest/uriprocess/docs/evidence/PR-12.json",
+        "criteria_count": 1
+      },
+      "wellmanifest/validation-attestation/va-readback-01": {
+        "review_labels": [
+          "P01"
+        ],
+        "canonical_atlas_status": "MERGED_RESIDUAL_ONLY",
+        "coarse_task_evidence_ref": "github.com/wellmanifest/validation-attestation/docs/evidence/r62-readback.json",
+        "criteria_count": 3
+      }
+    }
+  },
+  "lane_a_live_soak_and_va_verifier": {
+    "urireactor_soak_audit": {
+      "schema": "urireactor.r4.soak-audit/v1",
+      "exit_code": 0,
+      "audit_digest": "sha256:0ee68f213aa0eb212e458a981daa471403aa766088e212436932bd771eb7ae7f",
+      "window": {
+        "absent_slots": 0,
+        "budget_exhausted_count": 0,
+        "elapsed_hours": 25.4998,
+        "elapsed_us": 91799277573,
+        "expected_slots": 103,
+        "expired_count": 0,
+        "first_observed_at": "2026-12-28T11:00:14.901894+00:00",
+        "first_seq": 240,
+        "incomplete_slots": 0,
+        "last_observed_at": "2026-12-29T12:30:14.179467+00:00",
+        "last_seq": 546,
+        "latency_s": {
+          "last_s": 13.03,
+          "max_s": 44.63,
+          "min_s": 6.03,
+          "p50_s": 9.1,
+          "p95_s": 22.89,
+          "samples": 103
+        },
+        "read_errors_count": 0,
+        "repeated_entries": 1,
+        "unique_slots": 103,
+        "window": ":240..:546"
+      },
+      "metrics": {
+        "breakers_count": 0,
+        "budget_exhausted_count": 0,
+        "expired_count": 0,
+        "latest_receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:546",
+        "outbox_count": 546,
+        "reactions_attempts_max": 1,
+        "reactions_attempts_min": 1,
+        "reactions_done": 182,
+        "reactions_total": 182,
+        "read_errors_count": 0
+      },
+      "r4_qualification": {
+        "acceptance_granted": false,
+        "authority": "observation_only_no_execution_grant",
+        "clean_window": true,
+        "complete_slots": 103,
+        "elapsed_us": 91799277573,
+        "execution_allowed": false,
+        "findings": [],
+        "grants_execution_authority": false,
+        "meets_target_duration": true,
+        "production_gate": "HOLD",
+        "qualification_digest": "sha256:348305fcab276dcfacee8f364ba82bfca3f6d3875d50458544876d4f479ba406",
+        "qualified": true,
+        "requested_slots": 103,
+        "schema": "urireactor.r4.continuity-soak/v1",
+        "status": "QUALIFIED_OBSERVATION",
+        "target_hours": 24,
+        "target_us": 86400000000
+      }
+    },
+    "uribench_classification": {
+      "schema": "wellmanifest.uribench/anomaly-classification/v1",
+      "authority": "recommendation_only_not_execution_grant",
+      "grants_execution_authority": false,
+      "execution_allowed": false,
+      "production_gate": "HOLD",
+      "primary_class": null,
+      "matched_classes": [],
+      "fail_closed_halt": false,
+      "recommended_action": "no_anomaly_detected",
+      "classification_digest": "sha256:e55351b7ba4ff3f21f53a1b9e6038ea855bd681135883f8fd9b6eab261ab7992"
+    },
+    "validation_attestation_verifier": {
+      "repository": "wellmanifest/validation-attestation",
+      "head_revision": "3be8c10fa79dbd4227dac59150618128145b1e9e",
+      "verdict": {
+        "schema": "wellmanifest.validation-attestation/soak-window-verdict/v1",
+        "soak_status": "VERIFIED_RECEIPTS",
+        "criteria_status": "UNKNOWN",
+        "receipts_independently_recomputed": true,
+        "receipt_verification_scope": "raw_immutable_receipts_recomputed",
+        "meets_target_duration": true,
+        "clean_window": true,
+        "target_hours": 24,
+        "target_us": 86400000000,
+        "elapsed_us": 91799277573,
+        "producer_actor": "service:urireactor-atlas-r6182",
+        "verifier_actor": "app/ifuri-validator-agent",
+        "recomputed_window": {
+          "first_seq": 240,
+          "last_seq": 546,
+          "unique_slots": 103,
+          "expected_slots": 103,
+          "absent_slots": 0,
+          "repeated_entries": 1,
+          "elapsed_us": 91799277573,
+          "expired_count": 0,
+          "budget_exhausted_count": 0,
+          "read_errors_count": 0,
+          "incomplete_slots": 0,
+          "receipts_digest": "633981b7d69e832a5322d4f5d6a0328bc023207efedb8c7acef3334d1926452f"
+        },
+        "criteria": {
+          "status": "UNKNOWN",
+          "total": 564,
+          "verified": 0,
+          "failed": 0,
+          "unknown": 564,
+          "findings": []
+        },
+        "findings": [],
+        "authority": false,
+        "auto_import": false,
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD",
+        "verdict_digest": "a1c731119d9cb860e549e45a2a49d103dd9cad6a8bc93acca2cc0f84ee4fa415"
+      }
+    }
+  },
+  "priority_c_registry_91_op_parity": {
+    "manifest_count": 17,
+    "operation_count": 91,
+    "repo_heads": {
+      "anonflow-com/anonflow-handoff": "6c0f9e4fef4d",
+      "semcod/apifit": "b0521bb1a150",
+      "semcod/planfile": "e8da8853cd11",
+      "uritime/uribus": "a048008f0a7f",
+      "uritime/urireactor": "bf9316794601",
+      "uritime/urtlog": "4f43e074d31a",
+      "wellmanifest/conversation-atlas": "cc8819292349",
+      "wellmanifest/conversation-protocol": "31fa0f94c210",
+      "wellmanifest/oql": "d300595448f3",
+      "wellmanifest/policy-dsl": "67124885be04",
+      "wellmanifest/registry": "361260ff1948",
+      "wellmanifest/report": "ee6334cd8e4e",
+      "wellmanifest/scope": "4d349389ebdf",
+      "wellmanifest/urg": "5f9501da6c3c",
+      "wellmanifest/uribench": "8b463a2bb10a",
+      "wellmanifest/uriprocess": "83625b87d8a6",
+      "wellmanifest/validation-attestation": "3be8c10fa79d"
+    },
+    "bare": {
+      "registry_status": "CONFLICT",
+      "registry_counts": {
+        "resolved": 89,
+        "gaps": 0,
+        "conflicts": 1,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "compare_status": "PARITY_DIFF",
+      "matched_uris_count": 89,
+      "uriprocess_only_uris": [
+        "proc://wellmanifest-report/validate-return-package/v1",
+        "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+      ],
+      "report_digest": "sha256:2b3a176b2b5d6a7c0204a73b7567171bb27f4306e76e1496ec7cf22a7b911ee9",
+      "production_gate": "HOLD"
+    },
+    "app_qualified": {
+      "registry_status": "COMPLETE",
+      "registry_counts": {
+        "resolved": 91,
+        "gaps": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "compare_status": "PARITY_PASS",
+      "matched_uris_count": 91,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [],
+      "disambiguated_collisions": [
+        {
+          "logical_name": "validate_return_package",
+          "uriprocess_collision_uris": [
+            "proc://wellmanifest-report/validate-return-package/v1",
+            "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+          ],
+          "registry_status": "RESOLVED_DISAMBIGUATED",
+          "registry_logical_names_by_uri": {
+            "proc://wellmanifest-report/validate-return-package/v1": "wellmanifest-report:validate_return_package",
+            "proc://wellmanifest-validation-attestation/validate-return-package/v1": "wellmanifest-validation-attestation:validate_return_package"
+          }
+        }
+      ],
+      "authority_findings": [],
+      "report_digest": "sha256:af8afdae58e14126fe175cd9d8ba657dc07235640c746154a43b8e76f63033c7",
+      "production_gate": "HOLD"
+    },
+    "callability": {
+      "callable_ok": 91,
+      "callable_total": 91,
+      "failures": [],
+      "notes": "87/91 with default loader + proto/ for semcod/apifit; +4/4 wellmanifest/conversation-atlas with jsonschema runtime (urireactor .venv) and src/ on sys.path."
+    },
+    "new_r654_synthetic_invocations": [
+      {
+        "repo": "wellmanifest/urg",
+        "op_id": "extract_criterion_evidence_gaps",
+        "uri": "proc://wellmanifest-urg/extract-criterion-evidence-gaps/v1",
+        "ok": true,
+        "result": {
+          "schema": "wellmanifest.urg/criterion-evidence-gaps/v1alpha1",
+          "valid": false,
+          "status": "UNKNOWN",
+          "counts": {
+            "total": 1,
+            "evidence_bound": 0,
+            "unknown": 1,
+            "conflict": 0
+          },
+          "report_digest": "sha256:881296a505281af030d968f6f4a91b43839558482a65bc21848812af5f68ca2d",
+          "authority": false,
+          "auto_import": false,
+          "execution_allowed": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        }
+      },
+      {
+        "repo": "wellmanifest/oql",
+        "op_id": "compare_providers",
+        "uri": "proc://wellmanifest-oql/compare-providers/v1",
+        "ok": true,
+        "result": {
+          "schema": "wellmanifest.oql/provider-comparison/v1alpha1",
+          "sort_by": "fastest_response",
+          "tier": "basic",
+          "tier_limitations": [
+            "detailed_p90_and_sla_history_omitted"
+          ],
+          "paid_boost_applied": false,
+          "contact_initiated_by": "client",
+          "providers": [],
+          "filtered_out": [],
+          "comparison_digest": "sha256:87da15a87a619cd9611a1d768a0fbbb278f17dfeab0fc4b7d2fb8d05092121a9",
+          "authority": false,
+          "auto_contact": false,
+          "execution_allowed": false,
+          "production_gate": "HOLD"
+        }
+      }
+    ]
+  },
+  "docs_prepare_plan_sha256": "9dac4fd737985912d614c848e50d812c28cdbaf1d5ce36e90c5ddfa95321629c"
+}
