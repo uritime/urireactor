@@ -1,0 +1,171 @@
+{
+  "schema": "atlas-r647-full-stack-qualification-and-r4-soak-readback/v1",
+  "release": "r6.47",
+  "ticket": "ticket-061",
+  "repository": "uritime/urireactor",
+  "source_revision": "fb266e9c6d9bd4764fdeaf3e3b82a03a2d92206e",
+  "captured_at": "2026-12-29T09:59:11Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "live_models_b5": "NOT_RUN",
+  "r0_observer_continuity": {
+    "service": "urireactor-atlas-r6182.service",
+    "window": ":240..:513",
+    "unique_slots": 92,
+    "clean_slots": "92/92",
+    "repeated_entries": 1,
+    "first_observed_at": "2026-12-28T11:00:14.901894+00:00",
+    "last_observed_at": "2026-12-29T09:45:16.511933+00:00",
+    "elapsed_hours": 22.7504,
+    "schedule_span_hours": 22.75,
+    "minutes_to_24h": 75.0,
+    "latency_s": {
+      "samples": 92,
+      "min_s": 6.03,
+      "p50_s": 8.97,
+      "p95_s": 22.91,
+      "max_s": 44.63,
+      "last_s": 15.15
+    },
+    "expired_count": 0,
+    "budget_exhausted_count": 0,
+    "read_errors_count": 0,
+    "reactions_done": 171,
+    "reactions_total": 171,
+    "reactions_attempts_min_max": [1, 1],
+    "breakers_count": 0,
+    "outbox_count": 513,
+    "memory_peak_bytes": 161026048,
+    "agents_bindings": {
+      "MATCH": 17,
+      "NOT_OBSERVED": 33,
+      "NO_ENTRY": 3,
+      "STALE": 52
+    },
+    "agents_checks": {
+      "CHECK_INTEGRATION": 2,
+      "CHECK_POLICY": 4,
+      "KEEP_OWNER": 1,
+      "RECHECK_HANDOFF": 10,
+      "REFRESH_BOARD": 88
+    },
+    "board_states": {
+      "NOT_OBSERVED": 56,
+      "RECENT": 10,
+      "STALE": 38
+    },
+    "criterion_states": {
+      "UNKNOWN": 564
+    },
+    "native_status": {
+      "blocked": 2,
+      "done": 166,
+      "in_progress": 12,
+      "open": 68,
+      "review": 7
+    },
+    "task_actions": {
+      "HOLD_FOR_READBACK": 256
+    },
+    "bindings": {
+      "IDENTITY_GAP": 1,
+      "SINGLE": 255
+    },
+    "continuity_gaps": 4,
+    "failed_user_units": ["onmykey-monitor.service"],
+    "disk_root_use_percent": 99,
+    "disk_root_avail": "27G"
+  },
+  "r4_continuity_soak": {
+    "live_window": {
+      "schema": "urireactor.r4.continuity-soak/v1",
+      "status": "INCOMPLETE_DURATION",
+      "clean_window": true,
+      "meets_target_duration": false,
+      "elapsed_us": 81901610039,
+      "target_us": 86400000000,
+      "requested_slots": 92,
+      "complete_slots": 92,
+      "findings": ["duration_below_target"],
+      "qualification_digest": "sha256:bd6f77451fa6e58d5548762a431011e01169b61b7d6e44c42ca775871a99e43d",
+      "production_gate": "HOLD"
+    },
+    "synthetic_edge_cases": {
+      "synthetic_24h_valid": {
+        "status": "QUALIFIED_OBSERVATION",
+        "clean_window": true,
+        "findings": [],
+        "qualification_digest": "sha256:3f50245b919cd309a2aa5f7c17766ac93b64d8b386f17dc2937db2c7f36ae698"
+      },
+      "synthetic_24h_missing_verifier": {
+        "status": "UNKNOWN",
+        "clean_window": true,
+        "findings": ["missing_independent_verifier"],
+        "qualification_digest": "sha256:ffe7eb4ed546abc19e9ec345299dcedd94020483a121f0eeaa86c62c66127c3d"
+      },
+      "synthetic_self_attestation": {
+        "status": "REJECTED",
+        "clean_window": false,
+        "findings": ["self_attestation_forbidden"],
+        "qualification_digest": "sha256:2947bc68a85d92450903757aca55bbd33bdb074f5feebac85594475d025e1363"
+      },
+      "synthetic_authority_violation": {
+        "status": "REJECTED",
+        "clean_window": false,
+        "findings": ["authority_violation"],
+        "qualification_digest": "sha256:6c7ef22ec312b6610e75649f251f25100f1df299107091138759ccaef21a119e"
+      }
+    }
+  },
+  "four_way_contract_parity": {
+    "chain": ["tellmesh/uri2flow@aeb1b17", "cotutorial/cotutorial@05485b9", "wellmanifest/uriprocess@253ef3d", "uritime/urireactor@fb266e9"],
+    "positive_count": 6,
+    "negative_count": 3,
+    "plan_hash_invariant_across_langs": {
+      "products": "c953e9a997ae837679a1a7fe05af1aaa5a8e857f255b3785b0130112e8ef4d8e",
+      "invoices": "451e5758756bba5eb889862a2fd118133779bbdff739e841f2fee469ce20d978"
+    },
+    "positive_results": [
+      {"doc": "products", "lang": "pl", "urp_graph_digest": "sha256:94b8b2e6aae1689fb46ce3755f5d788f2b220a99fb882bbb83036ee79ca9e29d", "r1_status": "QUALIFIED", "r1_graph_digest": "sha256:42bc421a3df26c3a6a03c7a324b35c389e2e633f867dba7038bbd803b9f31872"},
+      {"doc": "products", "lang": "de", "urp_graph_digest": "sha256:64931f22767bae7f027ca5e3ababf4acd7335dc599f94ae76448d6c084101c74", "r1_status": "QUALIFIED", "r1_graph_digest": "sha256:7d071afcf5d4d8868cc80de3667fd666e3a9704ebe36a26891c3916792a11ddb"},
+      {"doc": "products", "lang": "en", "urp_graph_digest": "sha256:112aa58c610af89ffdc8034eb14ddecebec79536e5f04ba913c0fae145d4cd4f", "r1_status": "QUALIFIED", "r1_graph_digest": "sha256:d519cf424e226188e25dffe2001bd716d432fd06677998483d111e5c05f3c954"},
+      {"doc": "invoices", "lang": "pl", "urp_graph_digest": "sha256:99ccc640d39d89d3b8c9c5f8bd08a2bf5bdd6f7296969dc25dd9f23332204d6a", "r1_status": "QUALIFIED", "r1_graph_digest": "sha256:e661231d5849348b2272faeeca50b8e7e015e7f99c446cd44526a443d0cd08e7"},
+      {"doc": "invoices", "lang": "de", "urp_graph_digest": "sha256:71ba16872b4d0a4e6b8043728ee30cea3162d0dfa1855fa5fe2cda57707d4c86", "r1_status": "QUALIFIED", "r1_graph_digest": "sha256:7b65584c804b9ab05869783041fa027dde4802120de8cce73360e50d902065bb"},
+      {"doc": "invoices", "lang": "en", "urp_graph_digest": "sha256:0d884f6aa3b431c1f65018ceada99a91c87bcbfc64d51bba192ed8a6a495ef27", "r1_status": "QUALIFIED", "r1_graph_digest": "sha256:1edcac952fca61a2b7004c61d17be6e8d5303c22e76cf32c69558e1fe8a6539c"}
+    ],
+    "negative_results": {
+      "missing": {"rejected": true, "expected_token": "missing_reference"},
+      "incompatible": {"rejected": true, "expected_token": "type_conflict"},
+      "unknown-runtime": {"rejected": true, "expected_token": "unknown_runtime"}
+    }
+  },
+  "component_test_suites": {
+    "urireactor": {"ran": 380, "skipped": 1, "errors": 0, "failures": 0, "duration_s": 9.393, "wall_ms": 10233.4, "cold_ms": null, "warm_ms": null, "cost_usd": null},
+    "uribench": {"ran": 23, "errors": 0, "failures": 0, "duration_s": 0.394},
+    "uriprocess": {"ran": 49, "errors": 0, "failures": 0, "duration_s": 0.374, "bundle_verified": true},
+    "scope": {"ran": 70, "errors": 0, "failures": 0, "duration_s": 1.082},
+    "report_return_bundle": {"ran": 5, "errors": 0, "failures": 0, "duration_s": 0.013},
+    "planfile_reconcile": {"passed": 40, "failed": 0, "duration_s": 13.11},
+    "apifit_frontend_contract": {"passed": 31, "failed": 0, "duration_s": 0.30}
+  },
+  "pr_merge_readback": [
+    {"repository": "uritime/urireactor", "pr": 59, "merge_commit": "251913bd45bae55ff622a4e0dbb93dfee0b80e83", "merged_at": "2026-12-29T09:11:40Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "uritime/urireactor", "pr": 60, "merge_commit": "fb266e9c6d9bd4764fdeaf3e3b82a03a2d92206e", "merged_at": "2026-12-29T09:30:49Z", "merged_by": "tom-sapletta-com", "classification": "manual-owner-override"},
+    {"repository": "cotutorial/cotutorial", "pr": 360, "merge_commit": "64c30be06a534262c85eaa48d608adcc2115db44", "merged_at": "2026-12-29T09:34:55Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "cotutorial/cotutorial", "pr": 361, "merge_commit": "b730ab521964f514e6e4764c99014b26395371b9", "merged_at": "2026-12-29T09:44:10Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "cotutorial/cotutorial", "pr": 362, "merge_commit": "05485b9e0a40e110fc6a2394b07cca56be3409fc", "merged_at": "2026-12-29T09:48:47Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "tellmesh/uri2flow", "pr": 4, "merge_commit": "aeb1b177d226b26ab9d64c11125220a9ee7af353", "merged_at": "2026-12-29T09:30:15Z", "merged_by": "tom-sapletta-com", "classification": "manual-owner-override"},
+    {"repository": "wellmanifest/uriprocess", "pr": 19, "merge_commit": "253ef3d6dac108bfde6d2901985959afa8a0d3f7", "merged_at": "2026-12-29T09:55:57Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "wellmanifest/uribench", "pr": 3, "merge_commit": "bbb74f0e70e7711543db3e5d45e10a0b5ec0f603", "merged_at": "2026-12-29T09:40:29Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "wellmanifest/scope", "pr": 19, "merge_commit": "e0dc040eff44916156bb7ea462953d3b3acbb7f9", "merged_at": "2026-12-29T09:36:45Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "wellmanifest/report", "pr": 15, "merge_commit": "c502206ae7710291cd57c7586627d1613c424f8e", "merged_at": "2026-12-29T09:45:52Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "semcod/planfile", "pr": 677, "merge_commit": "151e1e12fa0389940264c2b889b0e8639a58322e", "merged_at": "2026-12-29T09:22:37Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "semcod/planfile", "pr": 678, "merge_commit": "340df9306ea2ee35e819dfaad7b2b8c2db7caad2", "merged_at": "2026-12-29T09:43:15Z", "merged_by": "tom-sapletta-com", "classification": "manual-owner-override"},
+    {"repository": "semcod/apifit", "pr": 45, "merge_commit": "fa2db3ff24baf195dc94798ca76069f9bab5e169", "merged_at": "2026-12-29T09:11:41Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"},
+    {"repository": "uritime/uribus", "pr": 62, "merge_commit": "5ed3eb14111b2628fc2bc3ca0609bea8a0df5c04", "merged_at": "2026-12-29T08:22:30Z", "merged_by": "app/ifuri-validator-agent", "classification": "autonomous-validator-proof"}
+  ]
+}
