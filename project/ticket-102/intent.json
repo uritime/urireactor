@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-102",
+  "summary": "test-dockuri-prior-item-dedupe-keys-two-snapshot",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-102/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c2def82412185f2cff5e65040f6215e03f038b9e",
+    "targetBranch": "main",
+    "outcome": "Add test_qualify_nxdo_advisory_proposal_accepts_prior_item_dedupe_keys_two_snapshot asserting closed schema acceptance, cross-snapshot item suppression, and identical snapshot replay suppression with HOLD invariants.",
+    "nonGoals": [
+      "No edits to src/urireactor/* or operations/dockuri.json",
+      "No execution or acceptance authority granted"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Regression test in existing tests/test_dockuri_manifest.py with optional jsonschema check.",
+      "components": [
+        {
+          "name": "urireactor-dockuri-tests",
+          "paths": [
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "No public interface changes; test-only coverage."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests -p 'test_dockuri_manifest.py' -v",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-102/README.md"
+      }
+    ]
+  }
+}
