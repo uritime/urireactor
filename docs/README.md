@@ -1,6 +1,9 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.43 Reactor R0-R4 continuity audit and P01 URIBus fd789c1 qualification](analysis/atlas-r643-r0-r4-and-p01-uribus-qualification.md) ([JSON](analysis/atlas-r643-r0-r4-and-p01-uribus-qualification.report.json))
+- [Atlas r6.39 post-closure readback and 48/48 Reactor observer continuity](analysis/atlas-r639-post-closure-readback-and-48-slot-continuity.md) ([JSON](analysis/atlas-r639-post-closure-readback-and-48-slot-continuity.report.json))
+- [Atlas r6.39 O02 Reactor continuity and O01-O04 cross-check readback](analysis/atlas-r639-o02-reactor-continuity-and-portfolio-readback.md) ([JSON](analysis/atlas-r639-o02-reactor-continuity-and-portfolio-readback.report.json))
 - [Atlas r6.38 N02 Reactor observer recovery and N01-N06 cross-check readback](analysis/atlas-r638-n02-observer-recovery-and-readback.md) ([JSON](analysis/atlas-r638-n02-observer-recovery-and-readback.report.json))
 - [Atlas r6.37 M03 Reactor and URIReflect comparable historical fixtures readback](analysis/atlas-r637-m03-reactor-urireflect-comparable-readback.md) ([JSON](analysis/atlas-r637-m03-reactor-urireflect-comparable-readback.report.json))
 - [Atlas r6.35 K06 URIReflect observation credibility and historical comparison](analysis/atlas-r635-k06-urireflect-readback.md) ([JSON](analysis/atlas-r635-k06-urireflect-readback.report.json))
