@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.68: zamknięcie okna obserwacji przed upływem 48 godzin](analysis/atlas-r668-observation-window-closure.md)
 - [Atlas r6.69 wave 1: P0 three-way autonomy qualification, P1 native NXDO #193 -> Reactor, ApiFit #56 compat-gate, and CoTutorial c3c8a0e runtime parity across 24 repos](analysis/atlas-r669-wave1-autonomy-3way-nxdo-reactor-and-runtime-parity-qualification.md) ([JSON](analysis/atlas-r669-wave1-autonomy-3way-nxdo-reactor-and-runtime-parity-qualification.report.json))
 - [Atlas r6.68 wave 12: uritime/urtlog 6/6 closed outputSchemas (#357/#358) and 22-repo / 196-op 4-partition CoTutorial 04be0a6 scaling](analysis/atlas-r668-wave12-urtlog-closure-and-22repo-4partition-scaling.md) ([JSON](analysis/atlas-r668-wave12-urtlog-closure-and-22repo-4partition-scaling.report.json))
 - [Atlas r6.68 wave 11: wellmanifest/poa 8/8 closed outputSchemas (#29), wellmanifest/autonomy#55 readback, and 19-repo CoTutorial 04be0a6 set parity](analysis/atlas-r668-wave11-poa-autonomy-closure-and-19repo-set-parity.md) ([JSON](analysis/atlas-r668-wave11-poa-autonomy-closure-and-19repo-set-parity.report.json))
