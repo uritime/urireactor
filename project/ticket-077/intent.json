@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-077",
+  "summary": "Publish criterion evidence live-observation.json for uriprocess dev-004",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-077/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/live-observation.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b8cc5f198d866f101bc1b43a96e80266e32e5a6e",
+    "targetBranch": "main",
+    "outcome": "Publish versioned v1alpha1 criterion evidence file docs/evidence/live-observation.json binding wellmanifest/uriprocess/dev-004#primary:1bd6a7a676dfa796 and wellmanifest/uriprocess/dev-004#history-0:d62f5bf7efa7c301 to independently approved wellmanifest/uriprocess PR #14 (merge_commit aa996357c01876f7c0be95018a0289c3c29efada, review PRR_kwDOUT8tUc8AAAABgx92eA) with non-authority HOLD posture.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign worktrees.",
+      "Granting execution authority, acceptance_granted, or changing production_gate from HOLD."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add docs/evidence/live-observation.json conforming to wellmanifest.urg/criterion-evidence-record/v1alpha1 with fixture_files pinned to exact wellmanifest/uriprocess merge_commit blob SHA-256 digests.",
+      "components": [
+        {
+          "name": "criterion-evidence-readback",
+          "paths": [
+            "docs/evidence/live-observation.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/evidence/live-observation.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/evidence/live-observation.json"
+      }
+    ]
+  }
+}

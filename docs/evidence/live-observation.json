@@ -1,0 +1,45 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/uriprocess/dev-004",
+  "repository": "wellmanifest/uriprocess",
+  "pr_number": 14,
+  "pr_url": "https://github.com/wellmanifest/uriprocess/pull/14",
+  "head_sha": "9d9fc574acd2b22ac3df88e277083fc8203053c5",
+  "merge_commit": "aa996357c01876f7c0be95018a0289c3c29efada",
+  "review_id": "PRR_kwDOUT8tUc8AAAABgx92eA",
+  "fixture_files": {
+    "operations/conformance.py": "9d6789753820e0fe50d02009e86c035574d8db215e57eaabb3aacce71367c88d",
+    "schemas/package.schema.json": "dd1a4fec1caea50d25e5f52b1352ee835259d6b95f1da02e774a55cf5dc486d0",
+    "tests/test_packaging_boundary.py": "4934d8899bd8718033de87687fff0b17809bcfd37a9a98c59df91200bac60a33"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/uriprocess/dev-004#primary:1bd6a7a676dfa796",
+      "criterion_version": 1,
+      "criterion_sha256": "1bd6a7a676dfa796dc0820b54bee6508ca4cc976439ec2d1bd1fc08f1d0ea6ef",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/uriprocess/pull/14@aa996357c01876f7c0be95018a0289c3c29efada",
+      "observed_at": "2026-12-24T10:33:29Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "verification_command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    },
+    {
+      "criterion_id": "wellmanifest/uriprocess/dev-004#history-0:d62f5bf7efa7c301",
+      "criterion_version": 1,
+      "criterion_sha256": "d62f5bf7efa7c3017ecb8ad26a35ebb625db65ceaef91d8e70f4458e2a84b33f",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/uriprocess/pull/14@aa996357c01876f7c0be95018a0289c3c29efada",
+      "observed_at": "2026-12-24T10:33:29Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "verification_command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}
