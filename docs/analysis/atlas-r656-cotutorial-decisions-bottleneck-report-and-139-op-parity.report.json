@@ -1,0 +1,351 @@
+{
+  "schema": "uritime.urireactor/atlas-r656-cotutorial-bottleneck-readback/v1alpha1",
+  "ticket": "ticket-070",
+  "release": "r6.56",
+  "delta_revision": "20261229-131347Z",
+  "as_of": "2026-12-29T13:32:00Z",
+  "source_revision": "12e015c6ef5f7bd4ea32784c04b8d4b28009c17f",
+  "posture": {
+    "new_canonical_atlas_ids": 0,
+    "execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "canonical_criteria_unknown": 564,
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  },
+  "cotutorial_decisions": {
+    "wellman_reactor_gate": {
+      "query": "Verify Wellman Reactor read-only acceptance gate on isolated compliant and noncompliant fixtures and generate read-only bottleneck report for Atlas r6.56",
+      "returncode": 0,
+      "schema": "cotutorial.decision/v1",
+      "decision": {
+        "schema": "wellmanifest.system-one-decision/v2",
+        "status": "proposed",
+        "execution_allowed": false,
+        "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+        "risk_score": 1
+      },
+      "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+      "risk_score": 1,
+      "execution_allowed": true,
+      "blocked_by_constraint": null,
+      "decision_source": "local-deterministic"
+    },
+    "va_ticket_024_lease": {
+      "query": "Settle released change lease ticket-024 in wellmanifest/validation-attestation",
+      "returncode": 2,
+      "schema": "cotutorial.decision/v1",
+      "decision": {
+        "schema": "wellmanifest.system-one-decision/v2",
+        "status": "blocked",
+        "execution_allowed": false,
+        "reason": "POLICY-AUTONOMY-SUGGEST-GATE"
+      },
+      "selected_uri": "proc://lockerless/leases/issue",
+      "risk_score": 3,
+      "execution_allowed": false,
+      "blocked_by_constraint": "POLICY-AUTONOMY-SUGGEST-GATE",
+      "decision_source": "local-deterministic"
+    },
+    "bottleneck_report": {
+      "query": "Build read-only bottleneck report from Planfile, URG, and multi-agent readback receipts for Atlas r6.56",
+      "returncode": 0,
+      "schema": "cotutorial.decision/v1",
+      "decision": {
+        "schema": "wellmanifest.system-one-decision/v2",
+        "status": "proposed",
+        "execution_allowed": false,
+        "selected_uri": "proc://cotutorial/agent/context",
+        "risk_score": 1
+      },
+      "selected_uri": "proc://cotutorial/agent/context",
+      "risk_score": 1,
+      "execution_allowed": true,
+      "blocked_by_constraint": null,
+      "decision_source": "local-deterministic"
+    }
+  },
+  "cotutorial_pr370_scenario": {
+    "repository": "cotutorial/cotutorial",
+    "pr": 370,
+    "source_commit": "a50674dc0f10c00cc046975ccaaffac281407316",
+    "scenario_id": "wellman-reactor-acceptance-gate-draft",
+    "steps_count": 6,
+    "owner_review_requires_grant": true
+  },
+  "wellman_git_fixtures": {
+    "compliant": {
+      "check_returncode": 0,
+      "valid": true,
+      "error_count": 0,
+      "warning_count": 1,
+      "finding_codes": [
+        "GOV-LOCK-MISSING",
+        "GOV-BENEFIT-002"
+      ],
+      "specification_status": "passed",
+      "fleet_check_returncode": 0,
+      "fleet_check_run_id": "run_wellman-fleet-check_e46989d3",
+      "fleet_check_status": "completed",
+      "fleet_check_digest": "sha256:3066b8e3ea66721feabc5636f53942722dce1e5efd5332e0ba847d307e330514"
+    },
+    "noncompliant": {
+      "check_returncode": 1,
+      "valid": false,
+      "error_count": 1,
+      "warning_count": 1,
+      "finding_codes": [
+        "GOV-MANIFEST-JSON",
+        "GOV-AGENT-001",
+        "GOV-BENEFIT-002"
+      ],
+      "specification_status": "failed",
+      "fleet_check_returncode": 1,
+      "fleet_check_run_id": "run_wellman-fleet-check_f4af3737",
+      "fleet_check_status": "blocked",
+      "fleet_check_digest": "sha256:8b76470811fd6e9e391c84a625863cdf33c5da75272644b6d32695931f865871"
+    }
+  },
+  "report_pr24_bottleneck_operation": {
+    "repository": "wellmanifest/report",
+    "pr": 24,
+    "ticket": "ticket-022",
+    "operation_id": "build_bottleneck_report",
+    "uri": "proc://wellmanifest-report/build-bottleneck-report/v1",
+    "effects": [
+      "pure"
+    ],
+    "catalog_ops_before": 6,
+    "catalog_ops_after": 7,
+    "head_sha": "f99c908ca7c824ad1b81a4b994d3d59c60bf873c",
+    "merge_commit": "34d6b8e59cdf0dde192ac6f56f3fde8ed7d8f1c9",
+    "approval_id": "6545559963",
+    "merged_by": "app/ifuri-validator-agent",
+    "receipt_ref": "receipt:github-pr:wellmanifest/report:24"
+  },
+  "real_bottleneck_report": {
+    "schema": "wellmanifest.report/bottleneck-report/v1",
+    "status": "PASS",
+    "valid": true,
+    "exchange": {
+      "release": "r6.56",
+      "revision": "20261229-131347Z",
+      "deltaSha": "2c05d041fe4745da785242e695c76f194c9af4f07eca2821629c7398688ad947"
+    },
+    "window_hours": 2.0,
+    "coverage": {
+      "state": "complete",
+      "expected": 7,
+      "observed": 7,
+      "missing_repos": []
+    },
+    "overall": {
+      "record_count": 17,
+      "stage_counts": {
+        "ACCEPTED": 0,
+        "BLOCKED": 3,
+        "CLAIMED": 0,
+        "CREATED": 0,
+        "EVIDENCE_BOUND": 0,
+        "HOLD": 0,
+        "MERGED": 13,
+        "TESTED": 0,
+        "UNKNOWN": 1
+      },
+      "wip_count": 0,
+      "rework_count": 0,
+      "missing_timestamp_count": 4,
+      "elapsed_n": 13,
+      "p50_seconds": 126.0,
+      "p90_seconds": 142.0,
+      "oldest_blocked_age_seconds": 4174.0,
+      "blocker_counts": {
+        "missing_data": 1,
+        "missing_evidence_ref": 1,
+        "missing_text": 1,
+        "unretired_worktree": 1
+      },
+      "accepted_unique_criteria": 0,
+      "accepted_per_hour": 0.0
+    },
+    "blocker_counts": {
+      "missing_data": 1,
+      "missing_evidence_ref": 1,
+      "missing_text": 1,
+      "unretired_worktree": 1
+    },
+    "report_digest": "8da08cc954c6ddc37f5a0ad327c5c9dd6fccfa03afd39a406077280ba16bca26",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "cotutorial_40_discovery": {
+    "schema": "cotutorial.repo-registry/v1",
+    "catalog_schema": "urtlog.apifit-catalog/v1",
+    "catalog_digest": "sha256:ae8514b03fb4f73afb90a65fb02a0b19de2a41693b250e565ce8140ce2bc8498",
+    "execution_allowed": false,
+    "repo_count": 6,
+    "total_discovered_operations": 40,
+    "obsolete_report_uri_present": false,
+    "bottleneck_report_uri_present": true,
+    "validate_criterion_report_uri_present": true,
+    "repositories": [
+      {
+        "repo": "legal-lifecycle",
+        "revision": "c8ce403625ba1771b714636bb282ad5f7a948934",
+        "operation_count": 6,
+        "operations": [
+          "legal-lifecycle:proc://wellmanifest-legal-lifecycle/conformance/run-all/v1",
+          "legal-lifecycle:proc://wellmanifest-legal-lifecycle/validate/document/v1",
+          "legal-lifecycle:proc://wellmanifest-legal-lifecycle/validate/pack/v1",
+          "legal-lifecycle:proc://wellmanifest-legal-lifecycle/validate/request/v1",
+          "legal-lifecycle:proc://wellmanifest-legal-lifecycle/validate/obligation/v1",
+          "legal-lifecycle:proc://wellmanifest-legal-lifecycle/validate/receipt/v1"
+        ]
+      },
+      {
+        "repo": "poa",
+        "revision": "f6689de1b16b7adfecad080ebe3f89fc4c886deb",
+        "operation_count": 8,
+        "operations": [
+          "poa:proc://wellmanifest-poa/conformance/run-all/v1",
+          "poa:proc://wellmanifest-poa/validate/process/v1",
+          "poa:proc://wellmanifest-poa/validate/request/v1",
+          "poa:proc://wellmanifest-poa/operation/validate/v1",
+          "poa:proc://wellmanifest-poa/operation/sha256/v1",
+          "poa:proc://wellmanifest-poa/operation/conformance/v1",
+          "poa:proc://wellmanifest-poa/urlni/validate-mapping/v1",
+          "poa:proc://wellmanifest-poa/urlni/resolve-binding/v1"
+        ]
+      },
+      {
+        "repo": "report",
+        "revision": "34d6b8e59cdf0dde192ac6f56f3fde8ed7d8f1c9",
+        "operation_count": 7,
+        "operations": [
+          "report:proc://wellmanifest-report/validate-report-v2/v1",
+          "report:proc://wellmanifest-report/build-return-bundle-manifest/v1",
+          "report:proc://wellmanifest-report/verify-return-bundle-zip/v1",
+          "report:proc://wellmanifest-report/validate-report-return-package/v1",
+          "report:proc://wellmanifest-report/consolidate-multi-agent-readback/v1",
+          "report:proc://wellmanifest-report/validate-criterion-report/v1",
+          "report:proc://wellmanifest-report/build-bottleneck-report/v1"
+        ]
+      },
+      {
+        "repo": "saas-lifecycle",
+        "revision": "6a2fb8877ba7f9eda2c6c7d42c4d2244e1c99d70",
+        "operation_count": 6,
+        "operations": [
+          "saas-lifecycle:proc://wellmanifest-saas-lifecycle/conformance/run-all/v1",
+          "saas-lifecycle:proc://wellmanifest-saas-lifecycle/validate/offer/v1",
+          "saas-lifecycle:proc://wellmanifest-saas-lifecycle/validate/request/v1",
+          "saas-lifecycle:proc://wellmanifest-saas-lifecycle/validate/lifecycle/v1",
+          "saas-lifecycle:proc://wellmanifest-saas-lifecycle/validate/receipt/v1",
+          "saas-lifecycle:proc://wellmanifest-saas-lifecycle/usage/project-ledger/v1"
+        ]
+      },
+      {
+        "repo": "urg",
+        "revision": "881b280249caa55bcc08e53cf59eb8e8c0e10c75",
+        "operation_count": 7,
+        "operations": [
+          "urg:proc://wellmanifest-urg/validate-gap/v1",
+          "urg:proc://wellmanifest-urg/assess-gap/v1",
+          "urg:proc://wellmanifest-urg/replay-gap-history/v1",
+          "urg:proc://wellmanifest-urg/verify-lifecycle-history/v1",
+          "urg:proc://wellmanifest-urg/read-evidence-gaps/v1",
+          "urg:proc://wellmanifest-urg/extract-criterion-evidence-gaps/v1",
+          "urg:proc://wellmanifest-urg/audit-criterion-evidence-files/v1"
+        ]
+      },
+      {
+        "repo": "validation-attestation",
+        "revision": "d8c787ccbdbb32f0c4319ea8f7ee082d409b1dca",
+        "operation_count": 6,
+        "operations": [
+          "validation-attestation:proc://wellmanifest-validation-attestation/validate-return-package/v1",
+          "validation-attestation:proc://wellmanifest-validation-attestation/validate-return-zip/v1",
+          "validation-attestation:proc://wellmanifest-validation-attestation/verify-pre-publication-gate/v1",
+          "validation-attestation:proc://wellmanifest-validation-attestation/verify-publication-readback/v1",
+          "validation-attestation:proc://wellmanifest-validation-attestation/verify-soak-window-receipts/v1",
+          "validation-attestation:proc://wellmanifest-validation-attestation/verify-soak-window-files/v1"
+        ]
+      }
+    ]
+  },
+  "ecosystem_dockuri_parity_139": {
+    "manifest_count": 24,
+    "operation_count": 139,
+    "repo_heads": {
+      "anonflow-com/anonflow-handoff": "6c0f9e4fef4d",
+      "semcod/apifit": "b0521bb1a150",
+      "semcod/planfile": "e8da8853cd11",
+      "uritime/uribus": "a048008f0a7f",
+      "uritime/urireactor": "12e015c6ef5f",
+      "uritime/urtlog": "4f43e074d31a",
+      "wellmanifest/conversation-atlas": "cc8819292349",
+      "wellmanifest/conversation-protocol": "31fa0f94c210",
+      "wellmanifest/dsl": "0cfe8bcac4ec",
+      "wellmanifest/legal-lifecycle": "c8ce403625ba",
+      "wellmanifest/lifecycle": "c8b5ed6365e1",
+      "wellmanifest/opportunity-lifecycle": "3bee8ceb18da",
+      "wellmanifest/oql": "d300595448f3",
+      "wellmanifest/poa": "f6689de1b16b",
+      "wellmanifest/policy-dsl": "ffddb5cbcd3b",
+      "wellmanifest/registry": "361260ff1948",
+      "wellmanifest/report": "34d6b8e59cdf",
+      "wellmanifest/saas-lifecycle": "6a2fb8877ba7",
+      "wellmanifest/scope": "4d349389ebdf",
+      "wellmanifest/taskand": "685cc2caee7b",
+      "wellmanifest/urg": "881b280249ca",
+      "wellmanifest/uribench": "8b463a2bb10a",
+      "wellmanifest/uriprocess": "a2085cc4b7a9",
+      "wellmanifest/validation-attestation": "d8c787ccbdbb"
+    },
+    "bare": {
+      "registry_status": "COMPLETE",
+      "registry_counts": {
+        "resolved": 139,
+        "gaps": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "compare_status": "PARITY_PASS",
+      "matched_uris_count": 139,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [],
+      "authority_findings": [],
+      "report_digest": "sha256:40690e704790b32a951e7d06931846e4e52f47a9555019216938d4828503109b",
+      "production_gate": "HOLD"
+    },
+    "app_qualified": {
+      "registry_status": "COMPLETE",
+      "registry_counts": {
+        "resolved": 139,
+        "gaps": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "compare_status": "PARITY_PASS",
+      "matched_uris_count": 139,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [],
+      "authority_findings": [],
+      "report_digest": "sha256:40690e704790b32a951e7d06931846e4e52f47a9555019216938d4828503109b",
+      "production_gate": "HOLD"
+    }
+  }
+}
