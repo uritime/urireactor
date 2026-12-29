@@ -102,6 +102,103 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
         }
         self.assertTrue(expected_nxdo.items() <= actual.items())
 
+    def test_qualify_nxdo_advisory_proposal_accepts_prior_item_dedupe_keys_two_snapshot(
+        self,
+    ) -> None:
+        manifest = _load_strict(MANIFEST_PATH)
+        op = next(
+            o for o in manifest["operations"] if o["id"] == "qualify_nxdo_advisory_proposal"
+        )
+        input_schema = op["inputSchema"]
+        self.assertIs(input_schema["additionalProperties"], False)
+        self.assertNotIn("prior_item_dedupe_keys", input_schema["required"])
+        self.assertEqual(
+            input_schema["properties"]["prior_item_dedupe_keys"],
+            {"type": "array", "items": {"type": "string"}},
+        )
+
+        import sys
+
+        src_dir = str(ROOT / "src")
+        if src_dir not in sys.path:
+            sys.path.insert(0, src_dir)
+        from urireactor.nxdo_advisory_readback import qualify_nxdo_advisory_proposal
+
+        now = "2026-12-29T18:30:00Z"
+        r1 = {
+            "grant_ref": "grant:urireactor:nxdo-r668-test",
+            "snapshot_digest": "sha256:" + ("a" * 64),
+            "strategy_digest": "sha256:" + ("b" * 64),
+            "policy_digest": "sha256:" + ("c" * 64),
+            "producer_digest": "sha256:" + ("d" * 64),
+            "observed_at": "2026-12-29T18:25:00Z",
+            "ttl_seconds": 600,
+            "effect": "read_only",
+            "items": [
+                {
+                    "dedupe_key": "wellmanifest/scope:item-1",
+                    "repository": "wellmanifest/scope",
+                    "target_ref": "ticket-049",
+                    "strategy_rank": 1,
+                    "backlog_state": "OPEN",
+                    "source_reasons": ["verified gap in contract"],
+                }
+            ],
+        }
+        q1 = qualify_nxdo_advisory_proposal(ranking_report=r1, now_utc=now)
+        self.assertEqual(q1["status"], "QUALIFIED")
+        self.assertEqual(len(q1["proposals"]), 1)
+        self.assertEqual(q1["production_gate"], "HOLD")
+
+        r2 = {
+            **r1,
+            "snapshot_digest": "sha256:" + ("e" * 64),
+            "items": [
+                r1["items"][0],
+                {
+                    "dedupe_key": "wellmanifest/uriprocess:item-2",
+                    "repository": "wellmanifest/uriprocess",
+                    "target_ref": "ticket-028",
+                    "strategy_rank": 2,
+                    "backlog_state": "OPEN",
+                    "source_reasons": ["new verified gap"],
+                },
+            ],
+        }
+        payload_2 = {
+            "ranking_report": r2,
+            "now_utc": now,
+            "prior_proposal_digests": [q1["proposal_dedupe_key"]],
+            "prior_item_dedupe_keys": ["wellmanifest/scope:item-1"],
+        }
+        try:
+            from jsonschema import Draft202012Validator
+
+            self.assertEqual(list(Draft202012Validator(input_schema).iter_errors(payload_2)), [])
+        except ImportError:
+            self.assertTrue(set(payload_2).issubset(input_schema["properties"]))
+
+        q2 = qualify_nxdo_advisory_proposal(**payload_2)
+        self.assertEqual(q2["status"], "QUALIFIED")
+        self.assertIs(q2["suppressed_duplicate"], False)
+        self.assertEqual(
+            [item["dedupe_key"] for item in q2["proposals"]],
+            ["wellmanifest/uriprocess:item-2"],
+        )
+        self.assertEqual(q2["counts"]["skipped_protected"], 1)
+        self.assertEqual(q2["production_gate"], "HOLD")
+
+        replay = qualify_nxdo_advisory_proposal(
+            ranking_report=r1,
+            now_utc=now,
+            prior_proposal_digests=[q1["proposal_dedupe_key"]],
+            prior_item_dedupe_keys=["wellmanifest/scope:item-1"],
+        )
+        self.assertEqual(replay["status"], "DUPLICATE_PROPOSAL")
+        self.assertIs(replay["suppressed_duplicate"], True)
+        self.assertEqual(replay["proposals"], [])
+        self.assertEqual(replay["production_gate"], "HOLD")
+
 
 if __name__ == "__main__":
     unittest.main()
