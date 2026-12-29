@@ -1,0 +1,551 @@
+{
+  "schema": "atlas-r653-independent-soak-verifier-and-dockuri-parity-readback/v1",
+  "release": "r6.53",
+  "ticket": "ticket-066",
+  "repository": "uritime/urireactor",
+  "source_revision": "0cf94cb74ff938f4e4c2804dbcc7065f0c9914fd",
+  "captured_at": "2026-12-29T12:20:00Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "p0_soak_audit": {
+    "schema": "urireactor.r4.soak-audit/v1",
+    "exit_code": 0,
+    "audit_digest": "sha256:dae708258837b11e8afa3aedbe0c0d7e002c958fa20b75bf2ca810f5ed9f4b09",
+    "window": {
+      "absent_slots": 0,
+      "budget_exhausted_count": 0,
+      "elapsed_hours": 25.2492,
+      "elapsed_us": 90896995598,
+      "expected_slots": 102,
+      "expired_count": 0,
+      "first_observed_at": "2026-12-28T11:00:14.901894+00:00",
+      "first_seq": 240,
+      "incomplete_slots": 0,
+      "last_observed_at": "2026-12-29T12:15:11.897492+00:00",
+      "last_seq": 543,
+      "latency_s": {
+        "last_s": 10.81,
+        "max_s": 44.63,
+        "min_s": 6.03,
+        "p50_s": 9.05,
+        "p95_s": 22.89,
+        "samples": 102
+      },
+      "read_errors_count": 0,
+      "repeated_entries": 1,
+      "unique_slots": 102,
+      "window": ":240..:543"
+    },
+    "metrics": {
+      "breakers_count": 0,
+      "budget_exhausted_count": 0,
+      "expired_count": 0,
+      "latest_receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:543",
+      "outbox_count": 543,
+      "reactions_attempts_max": 1,
+      "reactions_attempts_min": 1,
+      "reactions_done": 181,
+      "reactions_total": 181,
+      "read_errors_count": 0
+    },
+    "r4_qualification": {
+      "acceptance_granted": false,
+      "authority": "observation_only_no_execution_grant",
+      "clean_window": true,
+      "complete_slots": 102,
+      "elapsed_us": 90896995598,
+      "execution_allowed": false,
+      "findings": [],
+      "grants_execution_authority": false,
+      "meets_target_duration": true,
+      "production_gate": "HOLD",
+      "qualification_digest": "sha256:8ace946e1b5a77ab1f1464c0936828af54a17adae4e5fe543e45d9dc0ae3be85",
+      "qualified": true,
+      "requested_slots": 102,
+      "schema": "urireactor.r4.continuity-soak/v1",
+      "status": "QUALIFIED_OBSERVATION",
+      "target_hours": 24,
+      "target_us": 86400000000
+    },
+    "uribench_classification": {
+      "schema": "wellmanifest.uribench/anomaly-classification/v1",
+      "authority": "recommendation_only_not_execution_grant",
+      "grants_execution_authority": false,
+      "execution_allowed": false,
+      "production_gate": "HOLD",
+      "primary_class": null,
+      "matched_classes": [],
+      "fail_closed_halt": false,
+      "recommended_action": "no_anomaly_detected",
+      "classification_digest": "sha256:e55351b7ba4ff3f21f53a1b9e6038ea855bd681135883f8fd9b6eab261ab7992"
+    }
+  },
+  "p0_validation_attestation_verifier": {
+    "repository": "wellmanifest/validation-attestation",
+    "head_revision": "967d83069a5a",
+    "pr22_idempotent_replay_merged": true,
+    "raw_log_counts": {
+      "total_jsonl_lines": 107,
+      "accept_accepted_count": 103,
+      "accept_repeated_count": 4,
+      "seq_ge_240_lines": 103,
+      "seq_ge_240_unique": 102
+    },
+    "mode1_raw_unmodified_observer_log_and_latest_json": {
+      "schema": "wellmanifest.validation-attestation/soak-window-verdict/v1",
+      "soak_status": "VERIFIED_RECEIPTS",
+      "criteria_status": "FAIL",
+      "receipts_independently_recomputed": true,
+      "receipt_verification_scope": "raw_immutable_receipts_recomputed",
+      "meets_target_duration": true,
+      "clean_window": true,
+      "target_hours": 24,
+      "target_us": 86400000000,
+      "elapsed_us": 90896995598,
+      "producer_actor": "service:urireactor-atlas-r6182",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "recomputed_window": {
+        "first_seq": 240,
+        "last_seq": 543,
+        "unique_slots": 102,
+        "expected_slots": 102,
+        "absent_slots": 0,
+        "repeated_entries": 1,
+        "elapsed_us": 90896995598,
+        "expired_count": 0,
+        "budget_exhausted_count": 0,
+        "read_errors_count": 0,
+        "incomplete_slots": 0,
+        "receipts_digest": "0af68f2989339dd6634693c37552ad57349b7f247fd9607d079588b60d3b2364"
+      },
+      "criteria": {
+        "status": "FAIL",
+        "total": null,
+        "verified": 0,
+        "failed": 0,
+        "unknown": null,
+        "findings": [
+          "invalid_criteria_counts"
+        ]
+      },
+      "findings": [],
+      "authority": false,
+      "auto_import": false,
+      "execution_allowed": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "verdict_digest": "e28c42b29f1eb163d82e57b0a2888f224b17f6d12b81e6d59b9d68e7b639ea3c"
+    },
+    "mode2_summary_only_explicit_564_unknown": {
+      "schema": "wellmanifest.validation-attestation/soak-window-verdict/v1",
+      "soak_status": "VERIFIED_SUMMARY_ONLY",
+      "criteria_status": "UNKNOWN",
+      "receipts_independently_recomputed": false,
+      "receipt_verification_scope": "summary_only_raw_receipts_not_supplied",
+      "meets_target_duration": true,
+      "clean_window": true,
+      "target_hours": 24,
+      "target_us": 86400000000,
+      "elapsed_us": 90896995598,
+      "producer_actor": "service:urireactor-atlas-r6182",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "recomputed_window": null,
+      "criteria": {
+        "status": "UNKNOWN",
+        "total": 564,
+        "verified": 0,
+        "failed": 0,
+        "unknown": 564,
+        "findings": []
+      },
+      "findings": [
+        "raw_receipts_not_supplied"
+      ],
+      "authority": false,
+      "auto_import": false,
+      "execution_allowed": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "verdict_digest": "9a4131a8282e75124c0ea6db3ce20d090ee32ba0efefdd1c60058ca6fb771338"
+    },
+    "mode3_diagnostic_accept_accepted_only_explicit_564_unknown": {
+      "schema": "wellmanifest.validation-attestation/soak-window-verdict/v1",
+      "soak_status": "VERIFIED_RECEIPTS",
+      "criteria_status": "UNKNOWN",
+      "receipts_independently_recomputed": true,
+      "receipt_verification_scope": "raw_immutable_receipts_recomputed",
+      "meets_target_duration": true,
+      "clean_window": true,
+      "target_hours": 24,
+      "target_us": 86400000000,
+      "elapsed_us": 90896995598,
+      "producer_actor": "service:urireactor-atlas-r6182",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "recomputed_window": {
+        "first_seq": 240,
+        "last_seq": 543,
+        "unique_slots": 102,
+        "expected_slots": 102,
+        "absent_slots": 0,
+        "repeated_entries": 0,
+        "elapsed_us": 90896995598,
+        "expired_count": 0,
+        "budget_exhausted_count": 0,
+        "read_errors_count": 0,
+        "incomplete_slots": 0,
+        "receipts_digest": "0af68f2989339dd6634693c37552ad57349b7f247fd9607d079588b60d3b2364"
+      },
+      "criteria": {
+        "status": "UNKNOWN",
+        "total": 564,
+        "verified": 0,
+        "failed": 0,
+        "unknown": 564,
+        "findings": []
+      },
+      "findings": [],
+      "authority": false,
+      "auto_import": false,
+      "execution_allowed": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "verdict_digest": "b2c217674fa3c4fdf22b12ad869116eecfae64674ff1f6d2e9b0b5bed9c3b8e9"
+    }
+  },
+  "p2_registry_uriprocess_parity": {
+    "manifest_count": 17,
+    "operation_count": 89,
+    "repo_heads": {
+      "anonflow-com/anonflow-handoff": "6c0f9e4fef4d",
+      "semcod/apifit": "b0521bb1a150",
+      "semcod/planfile": "e8da8853cd11",
+      "uritime/uribus": "a048008f0a7f",
+      "uritime/urireactor": "0cf94cb74ff9",
+      "uritime/urtlog": "4f43e074d31a",
+      "wellmanifest/conversation-atlas": "cc8819292349",
+      "wellmanifest/conversation-protocol": "31fa0f94c210",
+      "wellmanifest/oql": "16b937fad787",
+      "wellmanifest/policy-dsl": "67124885be04",
+      "wellmanifest/registry": "361260ff1948",
+      "wellmanifest/report": "ee6334cd8e4e",
+      "wellmanifest/scope": "4d349389ebdf",
+      "wellmanifest/urg": "148a8b784d31",
+      "wellmanifest/uribench": "8b463a2bb10a",
+      "wellmanifest/uriprocess": "83625b87d8a6",
+      "wellmanifest/validation-attestation": "967d83069a5a"
+    },
+    "bare": {
+      "registry_status": "CONFLICT",
+      "registry_counts": {
+        "resolved": 87,
+        "gaps": 0,
+        "conflicts": 1,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "adapter_findings": 0,
+      "uriprocess_status": "PASS",
+      "uriprocess_collisions": {
+        "validate_return_package": [
+          "proc://wellmanifest-report/validate-return-package/v1",
+          "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+        ]
+      },
+      "compare_status": "PARITY_DIFF",
+      "matched_uris_count": 87,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [
+        "proc://wellmanifest-report/validate-return-package/v1",
+        "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+      ],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [
+        {
+          "logical_name": "validate_return_package",
+          "uriprocess_collision_uris": [
+            "proc://wellmanifest-report/validate-return-package/v1",
+            "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+          ],
+          "registry_status": "CONFLICT"
+        }
+      ],
+      "disambiguated_collisions": [],
+      "authority_findings": [],
+      "report_digest": "sha256:e32d71f55a3ddcf2a02513415018cd062100e07e992570bc29bb0c62040158f0",
+      "production_gate": "HOLD"
+    },
+    "app_qualified": {
+      "registry_status": "COMPLETE",
+      "registry_counts": {
+        "resolved": 89,
+        "gaps": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "deduped_bindings": 0
+      },
+      "adapter_findings": 0,
+      "uriprocess_status": "PASS",
+      "uriprocess_collisions": {
+        "validate_return_package": [
+          "proc://wellmanifest-report/validate-return-package/v1",
+          "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+        ]
+      },
+      "compare_status": "PARITY_PASS",
+      "matched_uris_count": 89,
+      "registry_only_uris": [],
+      "uriprocess_only_uris": [],
+      "urn_mismatches": [],
+      "effect_mismatches": [],
+      "collision_policy_diff": [],
+      "disambiguated_collisions": [
+        {
+          "logical_name": "validate_return_package",
+          "uriprocess_collision_uris": [
+            "proc://wellmanifest-report/validate-return-package/v1",
+            "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+          ],
+          "registry_status": "RESOLVED_DISAMBIGUATED",
+          "registry_logical_names_by_uri": {
+            "proc://wellmanifest-report/validate-return-package/v1": "wellmanifest-report:validate_return_package",
+            "proc://wellmanifest-validation-attestation/validate-return-package/v1": "wellmanifest-validation-attestation:validate_return_package"
+          }
+        }
+      ],
+      "authority_findings": [],
+      "report_digest": "sha256:620ff9e8b88e8c8af33d16978c52973cdf34fb4f7e0f5a4db73d14da39f8eb21",
+      "production_gate": "HOLD"
+    },
+    "callability": {
+      "callable_ok": 89,
+      "callable_total": 89,
+      "failures": [],
+      "notes": "82/89 with default sys.executable + repo root; 3/3 semcod/apifit callable with proto/ on sys.path; 4/4 wellmanifest/conversation-atlas callable with jsonschema runtime (urireactor .venv)."
+    }
+  },
+  "p2_real_synthetic_invocations": {
+    "isolated_subprocess_per_repo": true,
+    "total": 10,
+    "ok": 10,
+    "items": [
+      {
+        "repo": "wellmanifest/report",
+        "op_id": "validate_return_package",
+        "uri": "proc://wellmanifest-report/validate-return-package/v1",
+        "ok": true,
+        "schema": "wellmanifest.report/return-package-validation/v1",
+        "status": "FAIL",
+        "non_authority": {
+          "authority": "advisory_only",
+          "execution_allowed": false,
+          "auto_import": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "findings": [
+            "audience_mismatch",
+            "authority_violation",
+            "incomplete_coverage",
+            "invalid_artifacts",
+            "invalid_coverage",
+            "invalid_manifest_schema",
+            "invalid_publication_state",
+            "scope_mismatch"
+          ]
+        }
+      },
+      {
+        "repo": "wellmanifest/validation-attestation",
+        "op_id": "validate_return_package",
+        "uri": "proc://wellmanifest-validation-attestation/validate-return-package/v1",
+        "ok": true,
+        "schema": "wellmanifest.validation-attestation/return-package-verdict/v1",
+        "status": "FAIL",
+        "non_authority": {
+          "authority": false,
+          "execution_allowed": false,
+          "auto_import": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "findings": [
+            "manifest_unsupported_schema"
+          ],
+          "verdict_digest": "92c414b2d02ad7bd05d633aa8d4dfe03b2f7c03302bb07a16b74d5e98db12298"
+        }
+      },
+      {
+        "repo": "wellmanifest/validation-attestation",
+        "op_id": "verify_soak_window_receipts",
+        "uri": "proc://wellmanifest-validation-attestation/verify-soak-window-receipts/v1",
+        "ok": true,
+        "schema": "wellmanifest.validation-attestation/soak-window-verdict/v1",
+        "status": "VERIFIED_RECEIPTS",
+        "non_authority": {
+          "authority": false,
+          "execution_allowed": false,
+          "auto_import": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "criteria_status": "UNKNOWN",
+          "findings": [],
+          "verdict_digest": "d108a6abfffcb63e1bb7739f8c2bb79504aa7f46f62d940fc771634f88128237"
+        }
+      },
+      {
+        "repo": "wellmanifest/report",
+        "op_id": "consolidate_multi_agent_readback",
+        "uri": "proc://wellmanifest-report/consolidate-multi-agent-readback/v1",
+        "ok": true,
+        "schema": "wellmanifest.report/multi-agent-readback/v1",
+        "status": "UNKNOWN",
+        "non_authority": {
+          "authority": "advisory_only",
+          "execution_allowed": false,
+          "auto_import": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "valid": false,
+          "findings": [
+            "partial_readback_coverage"
+          ]
+        }
+      },
+      {
+        "repo": "wellmanifest/urg",
+        "op_id": "read_evidence_gaps",
+        "uri": "proc://wellmanifest-urg/read-evidence-gaps/v1",
+        "ok": true,
+        "schema": "wellmanifest.urg/evidence-gaps-readback/v1alpha1",
+        "status": "FAIL",
+        "non_authority": {
+          "authority": false,
+          "execution_allowed": false,
+          "auto_import": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "valid": false,
+          "findings": [
+            "invalid_scope"
+          ]
+        }
+      },
+      {
+        "repo": "wellmanifest/uriprocess",
+        "op_id": "resolve_registry_manifests",
+        "uri": "proc://wellmanifest-uriprocess/resolve-registry-manifests/v1",
+        "ok": true,
+        "schema": "wellmanifest.uriprocess/registry-resolution/v1",
+        "status": "PASS",
+        "non_authority": {
+          "authority": false,
+          "execution_allowed": false,
+          "auto_import": false,
+          "acceptance_granted": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "operation_count": 89,
+          "resolution_digest": "sha256:e3d650380af136a025ea87f4e3800ce8393faa9450daf2fb0e05c7075504a1e4"
+        }
+      },
+      {
+        "repo": "wellmanifest/uriprocess",
+        "op_id": "compare_three_urn_resolvers",
+        "uri": "proc://wellmanifest-uriprocess/compare-three-urn-resolvers/v1",
+        "ok": true,
+        "schema": "wellmanifest.uriprocess/resolver-parity/v1",
+        "status": "PASS",
+        "non_authority": {
+          "authority": false,
+          "execution_allowed": false,
+          "auto_import": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "registry_valid_count": 89,
+          "registry_invalid_count": 0
+        }
+      },
+      {
+        "repo": "wellmanifest/registry",
+        "op_id": "load_and_resolve_dockuri_manifests",
+        "uri": "proc://wellmanifest-registry/cross-repo/load-and-resolve/v1",
+        "ok": true,
+        "schema": "wellmanifest.registry/cross-repo-resolution/v1alpha1",
+        "status": "COMPLETE",
+        "non_authority": {
+          "authority": "catalog_only_no_execution_grant",
+          "grants_execution_authority": false,
+          "auto_import": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "counts": {
+            "resolved": 89,
+            "gaps": 0,
+            "conflicts": 0,
+            "invalid": 0,
+            "deduped_bindings": 0
+          }
+        }
+      },
+      {
+        "repo": "wellmanifest/registry",
+        "op_id": "compare_resolver_outputs",
+        "uri": "direct:wellmanifest_registry.cross_repo.compare_resolver_outputs",
+        "ok": true,
+        "schema": "wellmanifest.registry/resolver-parity-report/v1alpha1",
+        "status": "PARITY_PASS",
+        "non_authority": {
+          "authority": "catalog_only_no_execution_grant",
+          "grants_execution_authority": false,
+          "auto_import": false,
+          "production_gate": "HOLD"
+        },
+        "reason": null,
+        "summary": {
+          "matched_uris_count": 89,
+          "disambiguated_count": 1,
+          "report_digest": "sha256:620ff9e8b88e8c8af33d16978c52973cdf34fb4f7e0f5a4db73d14da39f8eb21"
+        }
+      },
+      {
+        "repo": "wellmanifest/scope",
+        "op_id": "criterion_readback",
+        "uri": "proc://wellmanifest-scope/criterion-readback/v1",
+        "ok": true,
+        "schema": null,
+        "status": "UNKNOWN",
+        "non_authority": {},
+        "reason": "INVALID_INPUT",
+        "summary": {
+          "items": []
+        }
+      }
+    ]
+  },
+  "docs_prepare_plan_sha256": "abc6b8ea03a2b0ef39123fb54b66ff5c99d13cc14bd232ff64575c78645e23a6"
+}
