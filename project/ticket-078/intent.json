@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-078",
+  "summary": "Record Atlas r6.58 Wave 2 14/564 evidence, CoTutorial 384/383 and Scope session continuity readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-078/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.md",
+    "docs/analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "93b1fe569bea778549259ee5c5fe1ba04ffbd22d",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.58 Wave 2 verified readback: wellmanifest/urg ALL-564 advanced 11->14/564 EVIDENCE_BOUND (saas-lifecycle#32 + urireactor#77, 0 CONFLICT, VALID_JSON_BOUND 8->10), 20-file merge_commit pin audit (19/20 OK_AT_MERGE, 0 duplicates), CoTutorial @ 7b880aa #384 join+guards & #383 two-window comparison (SCOPE_MISMATCH + COMPARABLE 89/89, wip_delta=+2), 9-repo/49-op DockURI discovery, Scope @ 20190a2 live session continuity findings (Luhn ownerSession FP + worktrees/v5 lease schema gap), Report #26 Markdown receipt PASS/FAIL check, and n=12 real lead-time cohort (p50=142.5 s).",
+    "nonGoals": [
+      "Modifying src/*, tests/*, cotutorial/*, wellmanifest/scope/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs analysis deliverable format with paired machine-readable .report.json and Polish docs:section markdown linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r658-wave2-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.md",
+            "docs/analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.md"
+      }
+    ]
+  }
+}
