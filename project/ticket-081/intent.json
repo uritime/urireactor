@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-081",
+  "summary": "Record Atlas r6.60 Wave 2 Conversation Atlas #23 InterSystem labels, URG #22 tamper verifier, and Scope #34 DockURI readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-081/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.md",
+    "docs/analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "39d51163fc4c21bcdf4e57b595064b2911c88856",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.60 Wave 2 verified readback: wellmanifest/conversation-atlas#23 (ticket-023, 9a40b62) InterSystem drift/source labels, license/visibility, and non-executable Markdown guard verified live on two real docs/README.md files (QUALIFIED, match=1/drifted=1, 889 B permutation-invariant, Report #26 PASS []), wellmanifest/urg @ d513005 (#22) external_source_index_verifier (VERIFIED on 89/5/84/0, 3/3 negative HOLD, demotion_count=1 on ur-01), canonical ALL-564 at 17/564 EVIDENCE_BOUND (547 UNKNOWN, 0 CONFLICT, VALID_JSON_BOUND: 13), 25-file pin audit (24/25 OK_AT_MERGE, 39 unique IDs, 0 duplicates), and 11-repo/59-op DockURI catalog including Scope #34.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, conversation-atlas/*, urg/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r660-wave2-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.md",
+            "docs/analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.md"
+      }
+    ]
+  }
+}
