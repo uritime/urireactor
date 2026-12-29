@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-099",
+  "summary": "Atlas r6.67 wave 1: Reactor NXDO gap hardening (#98), Fabless signed negative margin fix (#74), and r6.67-delta readback report",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-099/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r667-wave1-reactor-gaps-fabless-negative-margin-and-delta-readback.md",
+    "docs/analysis/atlas-r667-wave1-reactor-gaps-fabless-negative-margin-and-delta-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e067cc73df33b4d6da271b1346138f2073a3ddbf",
+    "targetBranch": "main",
+    "outcome": "Publish the Atlas r6.67 wave 1 readback analysis and paired Report #26 validated JSON attachment covering urireactor#98, fabless#74, r6.67-delta integrity (23/23 new, 1/1 old, 99.0391% archive savings), and read-only status of ticket-469 and wellmanifest/report.",
+    "nonGoals": [
+      "Modifying src/urireactor/*, operations/dockuri.json, tests/*, or any foreign repository/worktree.",
+      "Taking over semcod/planfile/ticket-469, modifying canonical Atlas IDs (256/564), or granting execution/acceptance/production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Repository-scoped wellmanifest/docs analysis deliverable paired with Report #26 validated JSON evidence.",
+      "components": [
+        {
+          "name": "atlas-r667-wave1-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r667-wave1-reactor-gaps-fabless-negative-margin-and-delta-readback.md",
+            "docs/analysis/atlas-r667-wave1-reactor-gaps-fabless-negative-margin-and-delta-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-099/README.md"
+      }
+    ]
+  }
+}
