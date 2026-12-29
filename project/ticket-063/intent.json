@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-063",
+  "summary": "Add read-only DockURI operations catalog for URIRreactor R1-R4",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-063/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "3e1612d41464b1f1152d1ef6f07b7a88479bb7ce",
+    "targetBranch": "main",
+    "outcome": "Declare closed read-only DockURI catalog manifest operations/dockuri.json binding 6 existing URIRreactor R1-R4 pure/read-only callables without granting execution, acceptance, or production authority.",
+    "nonGoals": [
+      "Modifying src/urireactor/* or monitor_history.py (MAX_SLOTS = 96).",
+      "Running a second soak or mutating any observer database/log/ledger.",
+      "Granting execution, auto-import, acceptance, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add operations/dockuri.json (wellmanifest.dockuri/manifest/v1, catalog_only_no_execution_grant, grants_execution_authority=false) cataloging the 6 existing R1-R4 pure/read-only callables with zero new runtime dependencies.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add read-only operations/dockuri.json catalog declaring proc://uritime-urireactor/.../v1 URIs."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests"
+        ],
+        "evidence": "Strict JSON and callable runtimeRef checks pass for all 6 R1-R4 operations; all unit tests pass."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "0 wellman errors and GOV-PASS."
+      }
+    ]
+  }
+}

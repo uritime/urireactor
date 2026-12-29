@@ -1,0 +1,218 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "uritime-urireactor",
+  "repository": "https://github.com/uritime/urireactor",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "verify_process_graph",
+      "name": "verify_process_graph",
+      "uri": "proc://uritime-urireactor/verify-process-graph/v1",
+      "desc": "Verify cross-contract process graph nodes and edges fail-closed (R1) without granting execution or production authority.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/evidence_qualification.py:verify_process_graph",
+      "tags": ["urireactor", "re-01", "r1", "process-graph", "readback"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nodes", "edges"],
+        "properties": {
+          "nodes": {"type": "array", "items": {"type": "object"}},
+          "edges": {"type": "array", "items": {"type": "object"}}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["status", "production_gate"],
+        "properties": {
+          "status": {"type": "string"},
+          "production_gate": {"type": "string"},
+          "grants_execution_authority": {"const": false},
+          "execution_allowed": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "qualify_evidence",
+      "name": "qualify_evidence",
+      "uri": "proc://uritime-urireactor/qualify-evidence/v1",
+      "desc": "Qualify an artifact claim against an optional independent proof at an explicit microsecond timestamp (R2) without granting execution authority.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/evidence_qualification.py:qualify_evidence",
+      "tags": ["urireactor", "re-01", "r2", "evidence", "readback"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "now_us"],
+        "properties": {
+          "claim": {"type": "object"},
+          "proof": {"type": ["object", "null"]},
+          "now_us": {"type": "integer", "minimum": 0}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["status", "production_gate"],
+        "properties": {
+          "status": {"type": "string"},
+          "production_gate": {"type": "string"},
+          "grants_execution_authority": {"const": false},
+          "execution_allowed": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "compare_benchmark_arms",
+      "name": "compare_benchmark_arms",
+      "uri": "proc://uritime-urireactor/compare-benchmark-arms/v1",
+      "desc": "Compare benchmark arm reports under pinned conditions (R3) fail-closed when arms are incomplete or incomparable.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/soak_comparability.py:compare_benchmark_arms",
+      "tags": ["urireactor", "re-03", "r3", "benchmark", "comparability"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["arms"],
+        "properties": {
+          "arms": {"type": "array", "items": {"type": "object"}},
+          "require_complete": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["status", "production_gate"],
+        "properties": {
+          "status": {"type": "string"},
+          "production_gate": {"type": "string"},
+          "grants_execution_authority": {"const": false},
+          "execution_allowed": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "qualify_continuity_soak",
+      "name": "qualify_continuity_soak",
+      "uri": "proc://uritime-urireactor/qualify-continuity-soak/v1",
+      "desc": "Qualify an observer continuity soak window against target duration and independent verifier requirements (R4) without granting production authority.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/soak_comparability.py:qualify_continuity_soak",
+      "tags": ["urireactor", "re-03", "r4", "soak", "continuity"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["history"],
+        "properties": {
+          "history": {"type": "object"},
+          "target_hours": {"type": "integer", "minimum": 1},
+          "observer": {"type": ["object", "null"]},
+          "producer_actor": {"type": ["string", "null"]},
+          "verifier_actor": {"type": ["string", "null"]},
+          "require_independent_verifier": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["schema", "status", "qualified", "production_gate"],
+        "properties": {
+          "schema": {"const": "urireactor.r4.continuity-soak/v1"},
+          "status": {"type": "string"},
+          "qualified": {"type": "boolean"},
+          "production_gate": {"type": "string"},
+          "grants_execution_authority": {"const": false},
+          "execution_allowed": {"const": false},
+          "acceptance_granted": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "audit_soak_window",
+      "name": "audit_soak_window",
+      "uri": "proc://uritime-urireactor/audit-soak-window/v1",
+      "desc": "Read-only audit of trailing 97+-slot observer windows (SQLite mode=ro + logs) invoking R4 qualification and UriBench signal projection.",
+      "effects": ["read"],
+      "runtimeRef": "src/urireactor/soak_audit.py:audit_soak_window",
+      "tags": ["urireactor", "re-03", "r4", "soak-audit", "readback"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state_dir", "log_dir"],
+        "properties": {
+          "state_dir": {"type": "string", "minLength": 1},
+          "log_dir": {"type": "string", "minLength": 1},
+          "min_seq": {"type": "integer", "minimum": 0},
+          "seq_step": {"type": "integer", "minimum": 1},
+          "target_hours": {"type": "integer", "minimum": 1},
+          "max_p95_latency_s": {"type": "number", "exclusiveMinimum": 0},
+          "producer_actor": {"type": "string", "minLength": 1},
+          "verifier_actor": {"type": ["string", "null"]},
+          "require_independent_verifier": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "schema",
+          "authority",
+          "grants_execution_authority",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate",
+          "window",
+          "metrics",
+          "r4_qualification",
+          "uribench_signals",
+          "audit_digest"
+        ],
+        "properties": {
+          "schema": {"const": "urireactor.r4.soak-audit/v1"},
+          "authority": {"const": "observation_only_no_execution_grant"},
+          "grants_execution_authority": {"const": false},
+          "execution_allowed": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"type": "string"},
+          "window": {"type": "object"},
+          "metrics": {"type": "object"},
+          "r4_qualification": {"type": "object"},
+          "uribench_signals": {"type": "object"},
+          "audit_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        }
+      }
+    },
+    {
+      "id": "build_uribench_signals",
+      "name": "build_uribench_signals",
+      "uri": "proc://uritime-urireactor/build-uribench-signals/v1",
+      "desc": "Project R4 soak qualification results and observer metrics into UriBench anomaly classifier signal inputs.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/soak_audit.py:build_uribench_signals",
+      "tags": ["urireactor", "re-03", "r4", "uribench", "signals"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["soak_result", "metrics"],
+        "properties": {
+          "soak_result": {"type": "object"},
+          "metrics": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "contract_drift",
+          "environment_unevaluable",
+          "failing_tests",
+          "halt_reasons",
+          "schema_errors"
+        ],
+        "properties": {
+          "contract_drift": {"type": "boolean"},
+          "environment_unevaluable": {"type": "boolean"},
+          "failing_tests": {"type": "integer", "minimum": 0},
+          "halt_reasons": {"type": "array", "items": {"type": "string"}},
+          "schema_errors": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  ]
+}
