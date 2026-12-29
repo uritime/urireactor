@@ -1,0 +1,199 @@
+{
+  "schema": "uritime.urireactor/atlas-r668-wave2-readback/v1",
+  "as_of": "2026-12-29T20:18:00Z",
+  "atlas_release": "r6.68",
+  "atlas_revision_timestamp_utc": "20261229-194633Z",
+  "base_revision": "2dffce59cbb018141d0b0b7c49ab256b647b3729",
+  "docs_prepare_plan_sha256": "55b9501d00c305cfb8d4e9756c7ba7ebf7996693b9fb6042a720e75f440e4b5a",
+  "document": {
+    "path": "docs/analysis/atlas-r668-wave2-apifit-typed-output-schema-cotutorial-ops-and-flow-readback.md",
+    "sha256": "d8a6088980c1b24f80ab3d51c8298de91e8ef1505b6027b56ad64a1c9a4d757f",
+    "bytes": 10542
+  },
+  "merged_prs": {
+    "semcod/apifit#50": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-049",
+      "workstream": "integration",
+      "kind": "FEATURE",
+      "head_sha": "f78a1ef7aa55c5081c960764ecdb0692069e4000",
+      "review_id": "PRR_kwDOWWCkic8AAAABhnWs6Q",
+      "approval_id": 6550826217,
+      "merge_commit": "346c67cb4a25d9d93e39575e2f84d5e9f0210f48",
+      "merged_at": "2026-12-29T20:16:04Z",
+      "post_merge_pytest": "328 passed, 37 subtests passed in 7.56s",
+      "dockuri_manifest_tests": "4/4 OK",
+      "closed_output_schemas": [
+        "compare_contracts",
+        "check_duplication_snapshot",
+        "check_snapshot_completeness"
+      ]
+    }
+  },
+  "cotutorial_ops": {
+    "cotutorial_source_head": "73214e615478e32d084334f299c7d79bbeac3608",
+    "partitioned_10_repo_scan": {
+      "domain": "atlas-r668-wave2",
+      "repositories": 10,
+      "operations": 108,
+      "partition_count": 2,
+      "max_operations_cap": 64,
+      "max_operations_per_partition": 64,
+      "complete_union_verified": true,
+      "duplicate_uri_count": 0,
+      "missing_operation_count": 0,
+      "union_uri_digest": "sha256:a12a9b75aeb3699bcead95f8c04e0f85f3ed4a032392bf6d603d4171387a3ef4",
+      "partition_digest": "sha256:e71d236258eac61e11462dfae9f92692e0c3d78707593e1e2109be212035a9be",
+      "authority": "advisory_only",
+      "production_gate": "HOLD",
+      "per_repo_ops": {
+        "apifit": 5,
+        "bottlenecks": 6,
+        "diagit": 6,
+        "planfile": 7,
+        "report": 8,
+        "scope": 26,
+        "urg": 21,
+        "uriprocess": 15,
+        "urireactor": 8,
+        "validation-attestation": 6
+      }
+    },
+    "wellman_gate_probe_apifit_rc": 0,
+    "decide_offline": {
+      "d1_apifit_wave2": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+        "risk_score": 1,
+        "inner_status": "proposed",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": true
+      },
+      "d2_11schema_status": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://cotutorial/twinerd/status/v1",
+        "risk_score": 1,
+        "inner_status": "proposed",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": true
+      }
+    }
+  },
+  "ecosystem_readonly": {
+    "urg_11th_schema_evidence_record_markdown": {
+      "validation_attestation": {
+        "head": "f780438",
+        "pr": 34,
+        "state": "MERGED"
+      },
+      "urg": {
+        "head": "b8f3037",
+        "open_pr": 47,
+        "title": "register 22nd DockURI op render_evidence_record_markdown"
+      },
+      "report": {
+        "head": "56ac881",
+        "open_pr": 48,
+        "note": "PR #49 merged; 11th schema pending"
+      },
+      "four_way_11schema_parity": "PENDING_REPORT_AND_URG_MERGE"
+    },
+    "fabless_5c135f3": {
+      "tests_directory_pytest": "84 passed in 0.89s",
+      "note": "Requires PYTHONPATH to semcod/apifit/proto; full suite hits ModuleNotFoundError without it"
+    },
+    "nxdo_offline_preview_v04": {
+      "path_name": "NXDO-offline-preview-v0.4",
+      "file_count": 51,
+      "actual_r666_inventory_keys": [
+        "acceptance_granted",
+        "archive_sha256",
+        "authenticity",
+        "auto_import",
+        "base_inventory_verified",
+        "base_release",
+        "bytes_saved",
+        "delta_added",
+        "delta_bytes",
+        "delta_changed",
+        "delta_members_verified",
+        "delta_sha256",
+        "embedded_evidence_files",
+        "execution_authority",
+        "fresh_receipt_hashes",
+        "full_bytes",
+        "full_members_verified",
+        "full_zip_sha256",
+        "inherited_wave_release",
+        "logical_delta_verified",
+        "logical_tree_sha256",
+        "manifest_files",
+        "native_comparison_history",
+        "native_incremental_digest",
+        "native_incremental_status",
+        "native_lineage",
+        "native_projection_match",
+        "native_receipts_verified",
+        "native_report_v2_verified",
+        "native_start_digest",
+        "observed_at",
+        "observed_counts_unverified_claims",
+        "production_gate",
+        "publisher_full_zip_byte_match",
+        "reason",
+        "receipt_status",
+        "release",
+        "reported_repository_coverage",
+        "review_join_allowed",
+        "revision",
+        "schema",
+        "start_header_verified",
+        "target_inventory_sha256",
+        "target_inventory_verified",
+        "timestamp_source",
+        "verified_scope"
+      ],
+      "native_inputs_keys": [
+        "backlog_content_sha256",
+        "candidates_sha256",
+        "context",
+        "priority_dsl",
+        "readings",
+        "snapshots"
+      ],
+      "read_only": true
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:d8a6088980c1b24f80ab3d51c8298de91e8ef1505b6027b56ad64a1c9a4d757f",
+    "index_digest": "sha256:e5b48f32d9b6e309f788a9f7cc0f611d60e71fd828065302ae5b1695d0a5f7cc",
+    "verdict_digest": "ec732052def0d96bb62c67d9e85ef80ceb924b299830d1277a384e476dd4015a",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
