@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.45 post-adoption 3-way contract parity and Reactor R0-R4 readback](analysis/atlas-r645-post-adoption-cross-contract-and-reactor-readback.md) ([JSON](analysis/atlas-r645-post-adoption-cross-contract-and-reactor-readback.report.json))
 - [Atlas r6.43 Reactor R0-R4 continuity audit and P01 URIBus fd789c1 qualification](analysis/atlas-r643-r0-r4-and-p01-uribus-qualification.md) ([JSON](analysis/atlas-r643-r0-r4-and-p01-uribus-qualification.report.json))
 - [Atlas r6.39 post-closure readback and 48/48 Reactor observer continuity](analysis/atlas-r639-post-closure-readback-and-48-slot-continuity.md) ([JSON](analysis/atlas-r639-post-closure-readback-and-48-slot-continuity.report.json))
 - [Atlas r6.39 O02 Reactor continuity and O01-O04 cross-check readback](analysis/atlas-r639-o02-reactor-continuity-and-portfolio-readback.md) ([JSON](analysis/atlas-r639-o02-reactor-continuity-and-portfolio-readback.report.json))

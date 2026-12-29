@@ -1,0 +1,341 @@
+{
+  "schema": "atlas-r645-post-adoption-cross-contract-and-reactor-readback/v1",
+  "release": "r6.45",
+  "ticket": "ticket-059",
+  "repository": "uritime/urireactor",
+  "source_revision": "f44314dc3c3015a0b97f04d2d5ae1dcb3d2963e1",
+  "captured_at": "2026-12-29T09:07:54Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "live_models_b5": "NOT_RUN",
+  "p01_and_r1_cross_contract_parity": {
+    "uri2flow_export": {
+      "revision": "7fa68fd3b86e61730898bbfc6f653e555a8f3fed",
+      "schema": "tellmesh.uri2flow.io-contract/v1",
+      "status": "VALIDATED_DRAFT",
+      "deployment_status": "NOT_DEPLOYED",
+      "executed_on_export": false,
+      "operation_count": 2,
+      "export_sha256": "8745badfdeb636605ba25c428684b2b4d024dc6a60138c317a769c5a0a6f506f"
+    },
+    "cotutorial_roundtrip": {
+      "revision": "c8a5b7bb1bdfbaf358db730640c3745ba8c29e53",
+      "plan_hash_1": "f0ea79136011eeaf5960e77f355f1c51d516a375628c980cb62fffb6509aab73",
+      "plan_hash_2": "f0ea79136011eeaf5960e77f355f1c51d516a375628c980cb62fffb6509aab73",
+      "deterministic": true,
+      "step_diffs": [],
+      "negative_checks": {
+        "missing_inputs_urn": {
+          "rejected": true,
+          "error": "ValueError: Step step-1: inputs_urn is required when require_urn_metadata=True"
+        },
+        "secret_key_in_runtime_ref": {
+          "rejected": true,
+          "error": "ValueError: Step step-1: forbidden secret field in runtimeRef: api_key"
+        },
+        "runtime_ref_mode_exec": {
+          "rejected": true,
+          "error": "ValueError: Step step-1: runtimeRef mode 'exec' is forbidden (metadata-only)"
+        },
+        "runtime_ref_execution_allowed_true": {
+          "rejected": true,
+          "error": "ValueError: Step step-1: runtimeRef must not grant execution_allowed=true"
+        }
+      }
+    },
+    "urireactor_r1": {
+      "revision": "f44314dc3c3015a0b97f04d2d5ae1dcb3d2963e1",
+      "positive": {
+        "schema": "urireactor.r1.graph-qualification/v1",
+        "qualified": true,
+        "status": "QUALIFIED",
+        "node_count": 2,
+        "edge_count": 1,
+        "findings": [],
+        "graph_digest": "sha256:113e582573227887e7d04bb25c0b87ed975e752f3526d0e40bcb119af4c42f43",
+        "metadata_only": true,
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      },
+      "negative": {
+        "schema": "urireactor.r1.graph-qualification/v1",
+        "qualified": false,
+        "status": "REJECTED",
+        "node_count": 2,
+        "edge_count": 2,
+        "findings": [
+          "type_transition_mismatch:step-1->step-2",
+          "urn_transition_mismatch:step-1->step-2",
+          "type_transition_mismatch:step-2->step-1",
+          "urn_transition_mismatch:step-2->step-1",
+          "graph_cycle_detected"
+        ],
+        "graph_digest": "sha256:1a5085e4f0b12738a9dd18702e223e905d80ab7f91c85b47ede69fe640a03b86",
+        "metadata_only": true,
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      }
+    }
+  },
+  "r2_evidence_qualification": {
+    "claim_task_id": "cotutorial#359",
+    "claim_criterion_id": "P01-URN-METADATA-PARITY",
+    "claim_source_revision": "c8a5b7bb1bdfbaf358db730640c3745ba8c29e53",
+    "cases": {
+      "valid_independent": {
+        "status": "QUALIFIED",
+        "qualified": true,
+        "findings": [],
+        "qualification_digest": "sha256:6fa4509e1a8ea8604c04be042f3b706d413bec06c8a5bfe918df0294d5dedda4",
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      },
+      "self_attestation": {
+        "status": "REJECTED",
+        "qualified": false,
+        "findings": ["self_attestation_forbidden"],
+        "qualification_digest": "sha256:3dff565ce79613e27bbea60074358e0e46e10b5bfcd29fc32af40379b21e75a9",
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      },
+      "stale_proof": {
+        "status": "STALE",
+        "qualified": false,
+        "findings": ["stale_proof"],
+        "qualification_digest": "sha256:f79c61171a9785a5a7f9d73e272105b0987f176799bedc4689264f0ed27c0386",
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      },
+      "missing_proof": {
+        "status": "UNKNOWN",
+        "qualified": false,
+        "findings": ["missing_independent_proof"],
+        "qualification_digest": "sha256:ab0a79b764b405cee9219cd2e29ef6f552e07ab7e0ec5e964d5508ac635955e5",
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      },
+      "failed_proof": {
+        "status": "FAILED",
+        "qualified": false,
+        "findings": ["outcome_failed"],
+        "qualification_digest": "sha256:ee0203433bbfe3e0b8528f8b7b12719e26c9f4d575df3a9f5a33bf2e17990e89",
+        "execution_allowed": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD"
+      }
+    }
+  },
+  "r0_observer_continuity": {
+    "service": "urireactor-atlas-r6182.service",
+    "exec_main_status": 0,
+    "memory_peak_bytes": 153571328,
+    "window": ":240..:504",
+    "unique_slot_count": 89,
+    "clean_slots": "89/89",
+    "observer_log_entries_in_window": 90,
+    "repeated_entries": 1,
+    "repeated_seq": 240,
+    "first_slot": {
+      "seq": 240,
+      "observed_at": "2026-12-28T11:00:14.901894+00:00"
+    },
+    "last_slot": {
+      "seq": 504,
+      "slot": 1798534800,
+      "started_at": "2026-12-29T09:00:02.488267+00:00",
+      "observed_at": "2026-12-29T09:00:17.664540+00:00",
+      "internal_duration_s": 15.18,
+      "inv_to_obs_duration_s": 16.58
+    },
+    "elapsed_hours": 22.0008,
+    "schedule_span_hours": 22.0,
+    "latency_inv_to_obs_s": {
+      "samples": 89,
+      "min_s": 6.03,
+      "p50_s": 8.93,
+      "p95_s": 22.92,
+      "max_s": 44.63,
+      "last_s": 16.58
+    },
+    "expired_count": 0,
+    "budget_exhausted_count": 0,
+    "read_errors_count": 0,
+    "reactions_done": 168,
+    "reactions_total": 168,
+    "reactions_attempts_min_max": [1, 1],
+    "breakers_count": 0,
+    "outbox_count": 504,
+    "latest_snapshot_504": {
+      "receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:504",
+      "execution_allowed": false,
+      "agents_authority": false,
+      "agents_bindings": {
+        "MATCH": 8,
+        "NOT_OBSERVED": 34,
+        "NO_ENTRY": 2,
+        "STALE": 63
+      },
+      "agents_checks": {
+        "KEEP_OWNER": 2,
+        "RECHECK_HANDOFF": 6,
+        "REFRESH_BOARD": 99
+      },
+      "board_states": {
+        "NOT_OBSERVED": 56,
+        "RECENT": 4,
+        "STALE": 44
+      },
+      "board_tickets": {
+        "ACTIVE": 2,
+        "IDLE_NO_WORKTREE": 5,
+        "IDLE_TAKEOVER_ELIGIBLE": 6
+      },
+      "bindings": {
+        "IDENTITY_GAP": 1,
+        "SINGLE": 255
+      },
+      "continuity_gaps": 4,
+      "native_status": {
+        "blocked": 2,
+        "done": 166,
+        "in_progress": 12,
+        "open": 68,
+        "review": 7
+      },
+      "criterion_states": {
+        "UNKNOWN": 564
+      },
+      "task_actions": {
+        "HOLD_FOR_READBACK": 256
+      },
+      "projects": 104,
+      "registered_tickets": 107,
+      "repositories_with_tickets": 41,
+      "tasks": 256
+    }
+  },
+  "r3_r4_tests_and_host": {
+    "urireactor_unittest": {
+      "ran": 371,
+      "skipped": 1,
+      "errors": 0,
+      "failures": 0,
+      "duration_s": 8.515,
+      "wall_ms": 9279.6,
+      "cold_ms": null,
+      "warm_ms": null,
+      "cost_usd": null
+    },
+    "uri2flow_pytest": {
+      "passed": 43,
+      "failed": 0,
+      "duration_s": 0.43
+    },
+    "host_autonomy_health_receipt": {
+      "run_id": "run_autonomy-planfile-ecosystem-health_380da5f8",
+      "tutorial_id": "autonomy-planfile-ecosystem-health",
+      "steps_passed": 9,
+      "steps_total": 9
+    },
+    "systemd_failed_user_units": ["onmykey-monitor.service"],
+    "disk_root_use_percent": 99,
+    "disk_root_avail": "22G"
+  },
+  "portfolio_merge_readback": [
+    {
+      "repository": "cotutorial/cotutorial",
+      "pr": 358,
+      "merge_commit": "0e59e30d1c396ef0b4baea40fb5476c1e736ee20",
+      "merged_at": "2026-12-29T08:48:03Z",
+      "merged_by": "app/ifuri-validator-agent",
+      "approvals": ["ifuri-validator-agent"],
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "cotutorial/cotutorial",
+      "pr": 359,
+      "merge_commit": "c8a5b7bb1bdfbaf358db730640c3745ba8c29e53",
+      "merged_at": "2026-12-29T09:02:46Z",
+      "merged_by": "app/ifuri-validator-agent",
+      "approvals": ["ifuri-validator-agent"],
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "uritime/urireactor",
+      "pr": 57,
+      "merge_commit": "3b1a8baac3ca0b713170c3f2875bc826d5e096e0",
+      "merged_at": "2026-12-29T08:07:53Z",
+      "merged_by": "app/ifuri-validator-agent",
+      "approvals": ["ifuri-validator-agent"],
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "uritime/urireactor",
+      "pr": 58,
+      "merge_commit": "f44314dc3c3015a0b97f04d2d5ae1dcb3d2963e1",
+      "merged_at": "2026-12-29T08:59:53Z",
+      "merged_by": "app/ifuri-validator-agent",
+      "approvals": ["ifuri-validator-agent"],
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "tellmesh/uri2flow",
+      "pr": 2,
+      "merge_commit": "5192e12b13395ed3e37ac00638550301b1bce755",
+      "merged_at": "2026-12-29T08:33:42Z",
+      "merged_by": "tom-sapletta-com",
+      "approvals": [],
+      "classification": "manual-owner-override"
+    },
+    {
+      "repository": "tellmesh/uri2flow",
+      "pr": 3,
+      "merge_commit": "7fa68fd3b86e61730898bbfc6f653e555a8f3fed",
+      "merged_at": "2026-12-29T08:33:47Z",
+      "merged_by": "tom-sapletta-com",
+      "approvals": [],
+      "classification": "manual-owner-override"
+    },
+    {
+      "repository": "semcod/apifit",
+      "pr": 44,
+      "merge_commit": "872f738e954a91d24c0fdb97555261a00759e7ad",
+      "merged_at": "2026-12-29T08:33:11Z",
+      "merged_by": "app/ifuri-validator-agent",
+      "approvals": ["ifuri-validator-agent"],
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "prototypowanie/fabless",
+      "pr": 46,
+      "merge_commit": "269ceb1570ef5be092fb8ae9ec143173805cd1cb",
+      "merged_at": "2026-12-29T09:01:57Z",
+      "merged_by": "app/ifuri-validator-agent",
+      "approvals": ["ifuri-validator-agent"],
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "subactor/platform",
+      "pr": 874,
+      "merge_commit": "afa00be88b1ec145e21605a8434552b7754609fe",
+      "merged_at": "2026-12-29T08:15:36Z",
+      "merged_by": "tom-sapletta-com",
+      "approvals": [],
+      "classification": "manual-owner-override"
+    }
+  ],
+  "untouched_parallel_worktrees": {
+    "prototypowanie/fabless": ["ticket-001", "ticket-003", "ticket-004", "ticket-005", "ticket-006", "ticket-007", "ticket-016", "ticket-050"],
+    "dockuri/willapx": ["ticket-143", "ticket-145", "ticket-207", "ticket-230", "ticket-231", "ticket-232", "ticket-233", "ticket-234"]
+  }
+}
