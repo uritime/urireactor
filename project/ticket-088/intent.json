@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-088",
+  "summary": "record atlas r6.64 wave 2 incremental readback renderer scope 42 and fleet readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-088/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.md",
+    "docs/analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "11a0578f99058711c7b50d02adb3e0d51324d535",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.64 wave 2 verified readback: wellmanifest/report#30 (autonomous-validator-proof, deterministic render_incremental_readback_markdown, 490 lines), live 5/5 native READBACK-EFFICIENCY shadow cases (incl. START.md typo r6.63-161415Z HOLD) with tampered-digest rejection, live full-fleet C5/B5 59-manifest/9-group split (315 ops, max 49/64, scope#42 deterministic MD), CoTutorial #389 (--markdown/--partitioned), urg#31 (14 ops), scope#42 (16 ops), 42/42 ZERO-DRIFT pin audit (83/83 OK_AT_MERGE, 222/222 fixtures matched, 8 HEAD evolutions), and read-only archive SHA-256 checks.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, .planfile/* live store files, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json (Report #26 receipt check PASS [] / tampered FAIL) linked from docs/README.md, keeping qualified vs deployed, canonical vs expanded, and autonomous-validator-proof vs manual-owner-override strictly separate with production_gate: HOLD.",
+      "components": [
+        {
+          "name": "atlas-r664-wave2-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.md",
+            "docs/analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.md"
+      }
+    ]
+  }
+}

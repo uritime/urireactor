@@ -1,0 +1,284 @@
+{
+  "schema": "uritime.urireactor/atlas-r664-wave2-readback/v1",
+  "as_of": "2026-12-29T17:58:58Z",
+  "atlas_release": "r6.64",
+  "base_revision": "11a0578f99058711c7b50d02adb3e0d51324d535",
+  "docs_prepare_plan_sha256": "fcfd49c1b99dfedab7e25963f0e8b69172403fa70b4c4766b4995a8fdd70aed1",
+  "new_canonical_atlas_ids": 0,
+  "writes_live_store": false,
+  "ledger_presence_equals_accepted": false,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "native_merge_to_accepted_n": 0,
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "pr_provenance": {
+    "wellmanifest/report#30": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-028",
+      "head_sha": "9e74f6cb170ecc2b6935280d52949fee382fbb23",
+      "review_id": "PRR_kwDOUaUv_M8AAAABhluIPg",
+      "merge_commit": "67f3a6f4a250711e9c1025b4c23464ad099d14d4",
+      "merged_at": "2026-12-29T17:58:15Z"
+    },
+    "wellmanifest/report#29": {
+      "classification": "autonomous-validator-proof",
+      "merge_commit": "f5e493e3de6327f879077962bc87c0e78c399cc6"
+    },
+    "wellmanifest/scope#42": {
+      "classification": "autonomous-validator-proof",
+      "merge_commit": "d7c6eef"
+    },
+    "cotutorial/cotutorial#389": {
+      "classification": "autonomous-validator-proof",
+      "merge_commit": "1250b48"
+    }
+  },
+  "native_incremental_readback_shadow": {
+    "cases": {
+      "duplicate": {
+        "status": "DUPLICATE",
+        "lineage": "DUPLICATE_ARCHIVE",
+        "findings": [
+          "duplicate_archive_detected"
+        ]
+      },
+      "recompressed_equivalent": {
+        "status": "QUALIFIED",
+        "lineage": "RECOMPRESSED_EQUIVALENT_ARCHIVE",
+        "findings": []
+      },
+      "separate_lineage": {
+        "status": "HOLD",
+        "lineage": "SEPARATE_LINEAGE_DO_NOT_STACK",
+        "findings": [
+          "independent_delta_lineage_cannot_stack"
+        ]
+      },
+      "wrong_base_start_md_typo": {
+        "status": "HOLD",
+        "request_full_snapshot": true,
+        "findings": [
+          "wrong_or_missing_base"
+        ]
+      },
+      "fresh_qualified": {
+        "status": "QUALIFIED",
+        "lineage": "FRESH_DELTA",
+        "full_vs_incremental_exact_match": true,
+        "efficiency_metrics": {
+          "full_bytes": 55175,
+          "delta_bytes": 2417,
+          "bytes_saved": 52758,
+          "savings_ratio": 0.9562,
+          "duplicate_upload_count": 0,
+          "merge_to_accepted_seconds": null
+        },
+        "counts_summary": {
+          "canonical": 27,
+          "expanded": 83,
+          "priority": 17,
+          "accepted": 0
+        },
+        "report_digest": "ce9c4d1fcdbd45a8beb314bb7118f844d046b9114f68eb0169854c86e31b8461"
+      }
+    },
+    "markdown_renderer_sha256": "sha256:fd98dc2841eebfab8ca5482eb11e4ec7382ad84f1150234b4cbd63d2ce4ad2dd",
+    "markdown_deterministic": true,
+    "markdown_tampered_rejected": true
+  },
+  "c5_b5_full_fleet_9group_live": {
+    "deployed_status": "UNDEPLOYED_STILL_4_DOMAIN_UNSPLIT",
+    "qualified_proposal_status": "QUALIFIED_9_GROUPS_READ_ONLY",
+    "positive_9_group": {
+      "valid": true,
+      "status": "QUALIFIED",
+      "counts": {
+        "source_manifests": 59,
+        "source_operations": 315,
+        "domain_groups": 9,
+        "grouped_operations": 315,
+        "unique_grouped_uris": 315,
+        "missing_uris": 0,
+        "duplicate_uris": 0,
+        "metadata_drifts": 0,
+        "intra_group_bare_id_collisions": 0,
+        "groups_over_cap": 0,
+        "max_group_operations": 49,
+        "max_group_bytes_observed": 19340
+      },
+      "groups": [
+        {
+          "group_id": "atlas-autonomy-runtime",
+          "operation_count": 35,
+          "within_operation_cap": true,
+          "encoded_bytes": 13075,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:2848f86ccd6432dac9ead74829d7295a508481cbed482ebe784e2fe6fcf94629",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-ecosystem-standards-1",
+          "operation_count": 48,
+          "within_operation_cap": true,
+          "encoded_bytes": 17304,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:ee7caf88d149dc9e29b8e887763a6b52a3eb5ef7e078bd97a265bd5e688114a7",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-ecosystem-standards-2",
+          "operation_count": 46,
+          "within_operation_cap": true,
+          "encoded_bytes": 16594,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:cbc3d100f6e3c639b94bef6415989a6e33aa0451a93e7c4b1646bd8f36da03af",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-governance-core-1",
+          "operation_count": 49,
+          "within_operation_cap": true,
+          "encoded_bytes": 19340,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:88b05a0821d8499b9833fd1af5e50aa229841268707b47a97b760837eaeef56d",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-governance-core-2",
+          "operation_count": 15,
+          "within_operation_cap": true,
+          "encoded_bytes": 6200,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:8fdf64e4cc4f508c14dbd08036595372db62aae8b9518214ecf7e216d38bf045",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-lifecycle-core",
+          "operation_count": 41,
+          "within_operation_cap": true,
+          "encoded_bytes": 15882,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:5a7436fd685474aa3678477715540233833d2cfcebf07b817e41cd24b510014f",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-planfile-delivery",
+          "operation_count": 19,
+          "within_operation_cap": true,
+          "encoded_bytes": 7348,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:cadb9db651159161089569d2933f5aef175198819053aace03c35afcb2f16da6",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-policy-runtime",
+          "operation_count": 25,
+          "within_operation_cap": true,
+          "encoded_bytes": 9126,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:6ee29ef0d26051cfc653b7c25784d1365e185c48810048accd85576517e9b69c",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-standard-contracts",
+          "operation_count": 37,
+          "within_operation_cap": true,
+          "encoded_bytes": 13697,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:fd044f1f261fe663ac83a373dc269c1feacc217baa2e7c4200298dabf693ab93",
+          "status": "PASS"
+        }
+      ],
+      "findings": [],
+      "report_digest": "sha256:c353b16e17c3473e3d602156c39ea64a362c95dabbe5b7ded910b0d5178833a9",
+      "markdown_sha256": "sha256:c4afed910d14cb919bf3534b77341c05ad633caae0fbe1854468833b9def4493"
+    },
+    "negative_unsplit_4domain": {
+      "valid": false,
+      "status": "HOLD",
+      "findings": [
+        "group_exceeds_operation_cap"
+      ],
+      "max_group_operations": 66
+    }
+  },
+  "ecosystem_versions": {
+    "cotutorial_389": {
+      "head_sha": "1250b4825526fc161eb7c1cf1776a49cac00532e",
+      "has_markdown_flag": true,
+      "has_partitioned_flag": true
+    },
+    "wellmanifest_urg_ops": 14,
+    "wellmanifest_scope_ops": 16
+  },
+  "scope_39_pin_audit": {
+    "evidence_files_found_live": 42,
+    "valid": true,
+    "status": "AUDITED",
+    "counts": {
+      "total_records": 83,
+      "unique_criterion_ids": 83,
+      "unique_file_refs": 42,
+      "ok_at_merge": 83,
+      "drift_or_mismatch": 0,
+      "hold_invalid_record": 0,
+      "fixture_checks_total": 222,
+      "fixture_checks_matched": 222,
+      "fixture_checks_mismatched": 0,
+      "accepted_granted": 0
+    },
+    "findings": [],
+    "head_vs_merge_fixture_evolution_count": 8
+  },
+  "archives_verified_readonly": {
+    "r664_173426": {
+      "name": "Atlas-r6.64-return-bundle-20261229-173426.zip",
+      "bytes": 55175,
+      "sha256": "1720fdb9d31ecc1152a38321002ab3bb83e38203d93fd26ed6af176d338a786c",
+      "files": 18
+    },
+    "r654_odbior_p04": {
+      "name": "Atlas-r6.54-odbior-P04-122226Z.zip",
+      "bytes": 1394719,
+      "sha256": "4817e9febb4ea7588bff6c61bd9e1e5d97dcdd8f7a616f79960e6da1e335cd98"
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:bcab81909f89c3f8038c6839baff5b1cffba63bd3093238277d09f1ad4d8a444",
+    "index_digest": "sha256:3cd9e6fb98629a562c24b5e48743129bbc4c24854bc17d1597a76bd3fd8b6b7a",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "writes_live_store": false,
+    "ledger_presence_equals_accepted": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN",
+    "qualified_proposal_separated_from_deployed": true,
+    "canonical_and_expanded_kept_separate": true,
+    "autonomous_vs_manual_provenance_separated": true,
+    "zero_pin_drifts": true,
+    "evidence_bound_not_accepted": true,
+    "host_path_leak": false
+  }
+}
