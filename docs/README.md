@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.62 wave 2: ZERO-DRIFT 39/39 v1alpha1 pin audit (212/212 fixtures), personauth/docs#23, planfile#682 (106 DockURI ops), and 7695/7695 full r6.62 readback](analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.md) ([JSON](analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.report.json))
 - [Atlas r6.62 wave 1: Planfile #681 merged status, UR-01 owner/reviewer dossier & missing persistence contract, URG #24 18 text-gap classifications, and 15-repo/105-op DockURI readback](analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.md) ([JSON](analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.report.json))
 - [Atlas r6.60 wave 3: gitev#122 & gesture-control#18 v1alpha1 evidence, 25/564 canonical & 56/564 expanded EVIDENCE_BOUND, Scope #35 qualifier, and 14-repo/97-op DockURI readback](analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.md) ([JSON](analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.report.json))
 - [Atlas r6.60 wave 2: Conversation Atlas #23 InterSystem labels/drift, URG #22 external tamper verifier, 17/564 EVIDENCE_BOUND, and Scope #34 DockURI readback](analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.md) ([JSON](analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.report.json))
