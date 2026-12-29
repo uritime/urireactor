@@ -1,0 +1,80 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-095",
+  "summary": "Atlas r6.66 wave 2: tighten 8-op DockURI test and readback report",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-095/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.md",
+    "docs/analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.report.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "310b0ca52d7b364b091a624f90e01126a5e46841",
+    "targetBranch": "main",
+    "outcome": "Tighten tests/test_dockuri_manifest.py to assert all 8 registered operations (6 R1-R4 + 2 NXDO advisory readback) and publish the Atlas r6.66 wave 2 readback analysis and paired Report #26 validated JSON attachment.",
+    "nonGoals": [
+      "Modifying operations/dockuri.json or src/urireactor/*.",
+      "Modifying canonical Atlas IDs (256/564), granting acceptance, or touching foreign worktrees."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Application-workstream test tightening plus repository-scoped wellmanifest/docs analysis deliverable paired with Report #26 validated JSON evidence.",
+      "components": [
+        {
+          "name": "atlas-r666-wave2-readback",
+          "paths": [
+            "tests/test_dockuri_manifest.py",
+            "docs/analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.md",
+            "docs/analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.report.json",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-095/README.md"
+      }
+    ]
+  }
+}
