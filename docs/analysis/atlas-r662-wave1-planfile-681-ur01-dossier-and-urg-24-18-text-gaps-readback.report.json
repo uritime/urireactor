@@ -1,0 +1,897 @@
+{
+  "schema": "uritime.urireactor/atlas-r662-wave1-readback/v1",
+  "as_of": "2026-12-29T16:33:00Z",
+  "atlas_release": "r6.62",
+  "atlas_revision_timestamp_utc": "20261229-163020Z",
+  "base_revision": "02a9bef0b4ca727e03a1b035c0969e9057d35cef",
+  "docs_prepare_plan_sha256": "678a1c484145ad2d2ebe3b168a32fcd1f3cc1b622ec91265b08cf1a3e87683a2",
+  "new_canonical_atlas_ids": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "native_merge_to_accepted_n": 0,
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "delta_verify": {
+    "target_release": "r6.62",
+    "revision_timestamp_utc": "20261229-163020Z",
+    "base_release": "r6.61",
+    "base_revision_timestamp_utc": "20261229-161415Z",
+    "base_tree_inventory_count": 7648,
+    "base_tree_inventory_sha256_match": true,
+    "full_target_sha256": "fc176479b40feb0b3427053cd9fa3a138c7a008ace7c9c2b34c4ddf0d2fa197f",
+    "old_hashes_ok": 1,
+    "new_hashes_ok": 48,
+    "total_files": 48,
+    "mismatches": []
+  },
+  "b0_planfile_681": {
+    "pr_number": 681,
+    "ticket": "ticket-464",
+    "state": "MERGED",
+    "head_sha": "1968997b0b3979e2bf9f031e39a60433c8d3aedb",
+    "merge_commit": "dbe0e6e306d6d0362ca8862c4165314f3077390e",
+    "merged_at": "2026-12-29T16:31:04Z",
+    "review_id": "PRR_kwDORxWgPs8AAAABhkn_PA",
+    "review_actor": "ifuri-validator-agent",
+    "onedev_local_verify": "FAILURE",
+    "foreign_active_worktree_untouched": "ticket-465--register-acceptance-mapping-dockuri",
+    "isolated_mapping": {
+      "real_pr12_code_review": {
+        "status": "HOLD",
+        "valid": false,
+        "writes_live_store": false,
+        "acceptance_granted": false,
+        "findings": [
+          "code_review_not_criterion_acceptance"
+        ]
+      },
+      "synthetic_complete": {
+        "status": "READY_FOR_OWNER_AUTHORIZATION",
+        "valid": false,
+        "writes_live_store": false,
+        "acceptance_granted": false,
+        "production_gate": "HOLD",
+        "findings": [
+          "missing_owner_authorization"
+        ]
+      },
+      "neg_self_approval": {
+        "status": "HOLD",
+        "findings": [
+          "self_review_forbidden"
+        ]
+      },
+      "neg_replay_nonce": {
+        "status": "HOLD",
+        "findings": [
+          "replay_nonce_conflict"
+        ]
+      },
+      "neg_stale_commit": {
+        "status": "HOLD",
+        "findings": [
+          "stale_revision_commit_mismatch"
+        ]
+      }
+    },
+    "actual_native_store": {
+      "store_ref": "wellmanifest/uriprocess/.planfile/sprints/history-2026-12-24.yaml",
+      "ticket_id": "PLF-005",
+      "ticket_status": "done",
+      "accepted": false,
+      "writes_performed": 0
+    }
+  },
+  "b2_missing_persistence_contract": {
+    "gap_code": "MISSING_NATIVE_ACCEPTANCE_WRITER",
+    "planfile_dockuri_ops_count": 5,
+    "planfile_dockuri_ops": [
+      "proc://semcod-planfile/read-ticket-proposals/v1",
+      "proc://semcod-planfile/build-proposal-snapshot/v1",
+      "proc://semcod-planfile/compare-three-snapshots/v1",
+      "proc://semcod-planfile/build-change-materials/v1",
+      "proc://semcod-planfile/create-return-package/v1"
+    ],
+    "has_native_acceptance_writer": false,
+    "detail": "semcod/planfile exposes only read/proposal operations and pure evaluate_attestation_acceptance_mapping; no supported native store writer exists for recording an independent criterion-acceptance decision."
+  },
+  "b1_ur01_dossier": {
+    "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+    "version": 1,
+    "criterion_sha256": "bf37a4b65351e835031f294f51e210f3105dcb0980df87432e617b154cf66dca",
+    "evidence_ref": "wellmanifest/uriprocess/docs/evidence/PR-12.json",
+    "evidence_file_sha256": "b4d96b2692902c5fb80c632c7b081ef804be762f773fdf84b5251ebb2753b5ca",
+    "source_commit": "ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+    "fixtures_verified": "2/2",
+    "va_27_verifier": {
+      "real_no_decision": {
+        "status": "CODE_REVIEW_ONLY",
+        "acceptance_granted": false,
+        "findings": [
+          "pr_code_review_not_criterion_acceptance"
+        ]
+      },
+      "neg_self_approval": {
+        "status": "REJECTED",
+        "findings": [
+          "self_approval_forbidden"
+        ]
+      },
+      "synthetic_independent": {
+        "status": "VERIFIED_PASS",
+        "acceptance_granted": false,
+        "production_gate": "HOLD",
+        "findings": []
+      }
+    },
+    "cp_28_envelope": {
+      "pr_code_review": {
+        "status": "HOLD",
+        "acceptance_granted": false,
+        "findings": [
+          "non_criterion_decision_basis",
+          "pr_code_review_not_criterion_acceptance"
+        ]
+      },
+      "synthetic_independent": {
+        "status": "HOLD",
+        "acceptance_granted": false,
+        "production_gate": "HOLD",
+        "merge_to_review_seconds": 459004.0,
+        "merge_to_decision_seconds": 459304.0
+      }
+    },
+    "missing_prerequisites": [
+      "owner_designated_independent_reviewer",
+      "explicit_owner_authorization",
+      "supported_native_planfile_acceptance_writer"
+    ]
+  },
+  "b4_urg_24_18_text_gaps": {
+    "valid": true,
+    "status": "HOLD",
+    "counts": {
+      "total_gaps": 18,
+      "no_source_ref": 18,
+      "missing_source_file": 0,
+      "file_lacks_criterion_id": 0,
+      "alternative_verified_source": 0,
+      "verified_source_match": 0,
+      "hold_invalid_entry": 0,
+      "done_cards_preserved": 6,
+      "open_cards": 1,
+      "promoted_criteria": 0
+    },
+    "promotes_criteria": 0,
+    "auto_reopen_done_cards": false,
+    "blanket_import_allowed": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD",
+    "cards_summary": [
+      {
+        "repo": "cotutorial/docs",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "do_not_reopen": true
+      },
+      {
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false
+      },
+      {
+        "repo": "semcod/apifit",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "do_not_reopen": true
+      },
+      {
+        "repo": "semcod/apifit",
+        "card_id": "PLF-005",
+        "card_status": "done",
+        "do_not_reopen": true
+      },
+      {
+        "repo": "wellmanifest/policy-dsl",
+        "card_id": "PDSL-008",
+        "card_status": "done",
+        "do_not_reopen": true
+      },
+      {
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "do_not_reopen": true
+      },
+      {
+        "repo": "wellmanifest/validation-attestation",
+        "card_id": "PLF-003",
+        "card_status": "done",
+        "do_not_reopen": true
+      }
+    ],
+    "entries": [
+      {
+        "criterion_id": "cotutorial/docs/ct-01#r6101-reuse:507c08804d001411",
+        "repo": "cotutorial/docs",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": "docs/evidence/PR-23.json",
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "cotutorial/docs/ct-01#r681-business-flow:82a93faf49803b83",
+        "repo": "cotutorial/docs",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": "docs/evidence/PR-23.json",
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "semcod/apifit/ap-01#r611-residual:e28392bdf9cf1a76",
+        "repo": "semcod/apifit",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": "docs/evidence/PR-33.json",
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "semcod/apifit/ap-02#r611-residual:9679bc5b199a161f",
+        "repo": "semcod/apifit",
+        "card_id": "PLF-005",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": "docs/evidence/PR-25.json",
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "wellmanifest/validation-attestation/va-readback-01#r64-contract-receipt:1235570b27af9994",
+        "repo": "wellmanifest/validation-attestation",
+        "card_id": "PLF-003",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": "docs/evidence/PR-18.json",
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r610-guidance:a785376c4a0121a0",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r6101-reuse:17120af31078a575",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r611-residual:28faf3d836c15024",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r64-next-gaps-heyasa2:8f0f2cb8fedc5bff",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r66-agent-approval-1226:af9870b654a3db05",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r66-telemetry:894674a4c50e4a0c",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r67-replay:661b580b967b0f8c",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r681-business-flow:097331d7439a4b4b",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "do_not_reopen": false,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#history-1:146b87ce5402c0c6",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#r611-residual:a24799a9e74586e7",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#r66-decision-memory-1226:c8399163e37a2910",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#r66-telemetry:894674a4c50e4a0c",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": null,
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      },
+      {
+        "criterion_id": "wellmanifest/policy-dsl/p-02#r681-business-flow:8d99af35251dddaf",
+        "repo": "wellmanifest/policy-dsl",
+        "card_id": "PDSL-008",
+        "card_status": "done",
+        "do_not_reopen": true,
+        "classification": "NO_SOURCE_REF",
+        "source_ref": null,
+        "alternative_source_ref": "docs/evidence/PR-45.json",
+        "text_digest_verified": true,
+        "findings": [
+          "missing_source_ref"
+        ],
+        "promoted": false
+      }
+    ],
+    "local_metadata": [
+      {
+        "criterion_id": "cotutorial/docs/ct-01#r6101-reuse:507c08804d001411",
+        "repo": "cotutorial/docs",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-24.yaml",
+          "docs/evidence/PR-23.json"
+        ],
+        "ev_mention_exists": true,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "cotutorial/docs/ct-01#r681-business-flow:82a93faf49803b83",
+        "repo": "cotutorial/docs",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-24.yaml",
+          "docs/evidence/PR-23.json"
+        ],
+        "ev_mention_exists": true,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "semcod/apifit/ap-01#r611-residual:e28392bdf9cf1a76",
+        "repo": "semcod/apifit",
+        "card_id": "PLF-004",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-24.yaml",
+          "docs/evidence/PR-33.json"
+        ],
+        "ev_mention_exists": true,
+        "ev_mention_contains_cid": true,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "semcod/apifit/ap-02#r611-residual:9679bc5b199a161f",
+        "repo": "semcod/apifit",
+        "card_id": "PLF-005",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-24.yaml",
+          "docs/evidence/PR-25.json"
+        ],
+        "ev_mention_exists": true,
+        "ev_mention_contains_cid": true,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "wellmanifest/validation-attestation/va-readback-01#r64-contract-receipt:1235570b27af9994",
+        "repo": "wellmanifest/validation-attestation",
+        "card_id": "PLF-003",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-25.yaml",
+          "docs/evidence/PR-18.json"
+        ],
+        "ev_mention_exists": true,
+        "ev_mention_contains_cid": true,
+        "non_released_leases": 2
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r610-guidance:a785376c4a0121a0",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r6101-reuse:17120af31078a575",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r611-residual:28faf3d836c15024",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r64-next-gaps-heyasa2:8f0f2cb8fedc5bff",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r66-agent-approval-1226:af9870b654a3db05",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r66-telemetry:894674a4c50e4a0c",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r67-replay:661b580b967b0f8c",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "heyasa/ecosystem-hi/hi-01#r681-business-flow:097331d7439a4b4b",
+        "repo": "heyasa/ecosystem-hi",
+        "card_id": "PLF-001",
+        "card_status": "open",
+        "native_mentions": [
+          ".planfile/sprints/current.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#history-1:146b87ce5402c0c6",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-25.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#r611-residual:a24799a9e74586e7",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-25.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#r66-decision-memory-1226:c8399163e37a2910",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-25.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "wellmanifest/uribench/benchmark-binding-01#r66-telemetry:894674a4c50e4a0c",
+        "repo": "wellmanifest/uribench",
+        "card_id": "PLF-001",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-25.yaml"
+        ],
+        "ev_mention_exists": false,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 0
+      },
+      {
+        "criterion_id": "wellmanifest/policy-dsl/p-02#r681-business-flow:8d99af35251dddaf",
+        "repo": "wellmanifest/policy-dsl",
+        "card_id": "PDSL-008",
+        "card_status": "done",
+        "native_mentions": [
+          ".planfile/sprints/history-2026-12-24.yaml",
+          ".planfile/sprints/history-2026-12-26.yaml",
+          "docs/evidence/PR-45.json"
+        ],
+        "ev_mention_exists": true,
+        "ev_mention_contains_cid": false,
+        "non_released_leases": 8
+      }
+    ]
+  },
+  "urg_canonical_564": {
+    "counts": {
+      "total": 564,
+      "evidence_bound": 25,
+      "unknown": 539,
+      "conflict": 0
+    },
+    "task_counts": {
+      "total_tasks": 256,
+      "by_file_status": {
+        "ABSENT_FILE": 125,
+        "MISSING_REF": 94,
+        "NON_JSON_EVIDENCE": 13,
+        "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 5,
+        "VALID_JSON_BOUND": 19
+      }
+    },
+    "report_digest": "sha256:608e9c4eb671913e007be15e06cfa9e0a516a0063419ba3a2f5dd6701a9a4fe2"
+  },
+  "urg_expanded_564": {
+    "counts": {
+      "total": 564,
+      "evidence_bound": 66,
+      "unknown": 498,
+      "conflict": 0
+    },
+    "task_counts": {
+      "total_tasks": 256,
+      "by_file_status": {
+        "ABSENT_FILE": 115,
+        "MISSING_REF": 87,
+        "NON_JSON_EVIDENCE": 13,
+        "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 11,
+        "VALID_JSON_BOUND": 30
+      }
+    },
+    "report_digest": "sha256:9b0648e2c578b734ed57dc1302b06ad9a9b03d562834068096bd5e329fda2a09"
+  },
+  "pin_audit": {
+    "total_files": 36,
+    "ok_at_merge_files": 35,
+    "drifts": [
+      {
+        "evidence_file": "wellmanifest/policy-dsl/docs/evidence/PR-45.json",
+        "fixture_path": "tests/test_validation_path.py",
+        "pinned_sha12": "4501a9467671",
+        "merge_commit_sha12": "ef2d589144a1"
+      }
+    ],
+    "scope_39_summary": {
+      "valid": true,
+      "status": "AUDITED",
+      "counts": {
+        "total_records": 66,
+        "unique_criterion_ids": 66,
+        "unique_file_refs": 36,
+        "ok_at_merge": 65,
+        "drift_or_mismatch": 1,
+        "hold_invalid_record": 0,
+        "fixture_checks_total": 172,
+        "fixture_checks_matched": 171,
+        "fixture_checks_mismatched": 1,
+        "accepted_granted": 0
+      },
+      "duplicate_criterion_ids": [],
+      "findings": [
+        "fixture_hash_mismatch"
+      ]
+    }
+  },
+  "dockuri_15repo": {
+    "repo_count": 15,
+    "manifests_found": 15,
+    "total_ops": 105,
+    "bare_id_collisions": {},
+    "per_repo": {
+      "wellmanifest/report": {
+        "manifest": "operations/dockuri.json",
+        "ops": 8
+      },
+      "wellmanifest/urg": {
+        "manifest": "operations/dockuri.json",
+        "ops": 11
+      },
+      "wellmanifest/uriprocess": {
+        "manifest": "operations/dockuri.json",
+        "ops": 9
+      },
+      "wellmanifest/validation-attestation": {
+        "manifest": "profiles/dockuri.json",
+        "ops": 6
+      },
+      "wellmanifest/conversation-atlas": {
+        "manifest": "operations/dockuri.json",
+        "ops": 6
+      },
+      "wellmanifest/conversation-protocol": {
+        "manifest": "operations/dockuri.json",
+        "ops": 11
+      },
+      "wellmanifest/saas-lifecycle": {
+        "manifest": "standard/dockuri.json",
+        "ops": 6
+      },
+      "wellmanifest/twin-lifecycle": {
+        "manifest": "standard/dockuri.json",
+        "ops": 4
+      },
+      "wellmanifest/lifecycle": {
+        "manifest": "profiles/dockuri.json",
+        "ops": 7
+      },
+      "wellmanifest/scope": {
+        "manifest": "operations/dockuri.json",
+        "ops": 13
+      },
+      "wellmanifest/llm": {
+        "manifest": "operations/dockuri.json",
+        "ops": 4
+      },
+      "wellmanifest/uribench": {
+        "manifest": "operations/dockuri.json",
+        "ops": 4
+      },
+      "wellmanifest/code-dsl": {
+        "manifest": "spec/dockuri.json",
+        "ops": 7
+      },
+      "wellmanifest/gesture-control": {
+        "manifest": "standard/dockuri.json",
+        "ops": 4
+      },
+      "semcod/planfile": {
+        "manifest": "operations/dockuri.json",
+        "ops": 5
+      }
+    },
+    "queries": {
+      "resolve text gap sources": [
+        "proc://wellmanifest-urg/resolve-text-gap-sources/v1",
+        "proc://wellmanifest-urg/validate-gap/v1",
+        "proc://wellmanifest-urg/assess-gap/v1",
+        "proc://wellmanifest-urg/replay-gap-history/v1",
+        "proc://wellmanifest-urg/prioritize-planfile-text-gaps/v1"
+      ],
+      "criterion acceptance envelope": [
+        "proc://wellmanifest-conversation-protocol/validate-criterion-acceptance-envelope/v1",
+        "proc://wellmanifest-scope/qualify-independent-criterion-acceptance/v1",
+        "proc://wellmanifest-scope/render-independent-criterion-acceptance-markdown/v1",
+        "proc://wellmanifest-report/validate-criterion-report/v1",
+        "proc://wellmanifest-urg/extract-criterion-evidence-gaps/v1"
+      ],
+      "audit source pin records": [
+        "proc://wellmanifest-scope/audit-source-pins/v1",
+        "proc://wellmanifest-urg/audit-criterion-evidence-files/v1",
+        "proc://wellmanifest-urg/verify-external-source-index/v1",
+        "proc://wellmanifest-conversation-atlas/project-urtlog-records/v1",
+        "proc://wellmanifest-lifecycle/audit/compaction/v1"
+      ]
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:28afab31a0999d30a9ca1e21d85c3c71f35128b57a55bdb634ec0235db6d19ae",
+    "index_digest": "sha256:aa36d75dc655ecdc552a9b9f0a04df9a7d5f558bdd38228fc81a4f7edbf8abe4",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "isolated_mapping_and_native_store_kept_separate": true,
+    "canonical_and_expanded_kept_separate": true,
+    "evidence_bound_not_accepted": true,
+    "accepted_count": 0,
+    "new_canonical_atlas_ids": 0,
+    "host_path_leak": false
+  }
+}

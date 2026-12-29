@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-083",
+  "summary": "record atlas r6.62 wave 1 planfile-681 ur-01 dossier urg-24 18-text-gaps and dockuri readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-083/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.md",
+    "docs/analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "02a9bef0b4ca727e03a1b035c0969e9057d35cef",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.62 Wave 1 read-only verification readback: delta verification (1/1 old, 48/48 new), semcod/planfile#681 merged status and isolated UR-01 mapping vs untouched native store (PLF-005, accepted=false, MISSING_NATIVE_ACCEPTANCE_WRITER), UR-01 owner/reviewer handoff dossier (VA#27 + CP#28/#29), all 18 URG#24 text-gap classifications (18/18 NO_SOURCE_REF, 6/7 done cards preserved, 0 promoted), separated canonical (25/564) vs expanded (66/564) ALL-564 counts, scope#39 36-file pin audit (35/36 OK_AT_MERGE, 66 unique IDs, 0 duplicates), and 15-repo/105-op multi-path DockURI catalog with 0 collisions and 3/3 top-1 narrow_choices hits.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, native Planfile stores, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json linked from docs/README.md, keeping isolated mapping vs actual store and canonical vs expanded ALL-564 strictly separate with production_gate: HOLD.",
+      "components": [
+        {
+          "name": "atlas-r662-wave1-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.md",
+            "docs/analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r662-wave1-planfile-681-ur01-dossier-and-urg-24-18-text-gaps-readback.md"
+      }
+    ]
+  }
+}
