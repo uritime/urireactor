@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.56 CoTutorial decisions, Git-context Wellman gate pass/block, bottleneck report, and 139-op parity](analysis/atlas-r656-cotutorial-decisions-bottleneck-report-and-139-op-parity.md) ([JSON](analysis/atlas-r656-cotutorial-decisions-bottleneck-report-and-139-op-parity.report.json))
 - [Atlas r6.55 Report #23, VA Wellman gate verifier, CoTutorial #368 discovery, 138-op parity, and Procache #42 FD readback](analysis/atlas-r655-va-wellman-gate-cotutorial-discovery-and-procache-fd-readback.md) ([JSON](analysis/atlas-r655-va-wellman-gate-cotutorial-discovery-and-procache-fd-readback.report.json))
 - [Atlas r6.55 Wellman 0.29.1 gate fixtures, native URG/Report composition, and 24-manifest/137-op DockURI parity](analysis/atlas-r655-wellman-gate-fixture-and-24-manifest-parity-readback.md) ([JSON](analysis/atlas-r655-wellman-gate-fixture-and-24-manifest-parity-readback.report.json))
 - [Atlas r6.54 Priority A criterion evidence gaps (P01-P05 & 564), live VA @ 3be8c10 readback, and 91-op DockURI parity](analysis/atlas-r654-priority-a-evidence-gaps-and-91-op-dockuri-readback.md) ([JSON](analysis/atlas-r654-priority-a-evidence-gaps-and-91-op-dockuri-readback.report.json))
