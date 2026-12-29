@@ -229,7 +229,8 @@
         "properties": {
           "ranking_report": {"type": "object"},
           "now_utc": {"type": "string", "minLength": 1},
-          "prior_proposal_digests": {"type": "array", "items": {"type": "string"}}
+          "prior_proposal_digests": {"type": "array", "items": {"type": "string"}},
+          "prior_item_dedupe_keys": {"type": "array", "items": {"type": "string"}}
         }
       },
       "outputSchema": {
