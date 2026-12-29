@@ -54,9 +54,9 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
         self.assertIs(manifest["grants_execution_authority"], False)
 
         ops = manifest["operations"]
-        self.assertEqual(len(ops), 6)
-        self.assertEqual(len({op["id"] for op in ops}), 6)
-        self.assertEqual(len({op["uri"] for op in ops}), 6)
+        self.assertGreaterEqual(len(ops), 6)
+        self.assertEqual(len({op["id"] for op in ops}), len(ops))
+        self.assertEqual(len({op["uri"] for op in ops}), len(ops))
 
         for op in ops:
             self.assertTrue(op["uri"].startswith("proc://uritime-urireactor/"))
@@ -85,7 +85,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
             "build_uribench_signals": "src/urireactor/soak_audit.py:build_uribench_signals",
         }
         actual = {op["id"]: op["runtimeRef"] for op in manifest["operations"]}
-        self.assertEqual(actual, expected)
+        self.assertTrue(expected.items() <= actual.items())
 
 
 if __name__ == "__main__":
