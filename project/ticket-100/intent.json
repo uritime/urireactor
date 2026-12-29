@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-100",
+  "summary": "Atlas r6.67 wave 2: CoTutorial ops and 100% 4-way 9-schema Report/VA parity readback report",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-100/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r667-wave2-cotutorial-ops-and-report-va-9-schema-parity.md",
+    "docs/analysis/atlas-r667-wave2-cotutorial-ops-and-report-va-9-schema-parity.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "dbf26f8a8903b91d811df4cf851a846f10a8bd78",
+    "targetBranch": "main",
+    "outcome": "Publish the Atlas r6.67 wave 2 readback analysis and paired Report #26 validated JSON attachment covering CoTutorial operational/decision runs, Report#46 & VA#32 hygiene parity fixes, 100% 4-way 9-schema parity (22/22 pos, 9/9 neg), and Atlas-r6.67-return-bundle verification.",
+    "nonGoals": [
+      "Modifying src/urireactor/*, operations/dockuri.json, tests/*, or any foreign repository/worktree.",
+      "Modifying canonical Atlas IDs (256/564) or granting execution/acceptance/production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Repository-scoped wellmanifest/docs analysis deliverable paired with Report #26 validated JSON evidence.",
+      "components": [
+        {
+          "name": "atlas-r667-wave2-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r667-wave2-cotutorial-ops-and-report-va-9-schema-parity.md",
+            "docs/analysis/atlas-r667-wave2-cotutorial-ops-and-report-va-9-schema-parity.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-100/README.md"
+      }
+    ]
+  }
+}
