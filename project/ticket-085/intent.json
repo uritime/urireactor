@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-085",
+  "summary": "record atlas r6.62 wave 3 catalog split b4 text gaps and 107-op readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-085/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.md",
+    "docs/analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "7c418da49a8383a9a12e010749d47914ae4c42ad",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.62-164131Z wave 3 verified readback: 7754/7754 full inventory OK, wellmanifest/scope#40 (autonomous-validator-proof, qualify_bounded_domain_catalog_split), explicit manual-owner-override classification for uritime/urireactor#84, live B4 3/18 ALTERNATIVE_VERIFIED_SOURCE / 15/18 NO_SOURCE_REF / 5 done cards preserved (urg#24), live B5 bounded 4-domain 15-repo/107-op split (max 34/64) plus negative unsplit/override probes, ZERO-DRIFT 39/39 v1alpha1 pin audit (78/78 OK_AT_MERGE, 212/212 fixtures matched, 8 HEAD evolutions), separated canonical (27/564) vs expanded (78/564) ALL-564 counts, and 4/4 top-1 narrow_choices hits.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign/released worktrees.",
+      "Creating canonical Atlas IDs, repeating CoTutorial #386 matrix, or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json (Report #26 receipt check PASS [] / tampered FAIL) linked from docs/README.md, keeping canonical vs expanded ALL-564 and autonomous-validator-proof vs manual-owner-override strictly separate with production_gate: HOLD.",
+      "components": [
+        {
+          "name": "atlas-r662-wave3-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.md",
+            "docs/analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.md"
+      }
+    ]
+  }
+}
