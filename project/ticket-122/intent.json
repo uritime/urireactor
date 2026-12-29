@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-122",
+  "summary": "Atlas r6.69 unified release-gate report: NXDO #196 x Reactor #120 joint qualification, F1-F2 status, and owner attribution",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-122/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.md",
+    "docs/analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

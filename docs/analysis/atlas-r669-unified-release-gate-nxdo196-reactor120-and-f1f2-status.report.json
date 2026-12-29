@@ -1,0 +1,268 @@
+{
+  "schema": "uritime.urireactor/atlas-r669-unified-release-gate/v1",
+  "as_of": "2026-12-29T23:05:00Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "7a30677e764f5f70a24a3806cc9069ddaf6b6411",
+  "document": {
+    "path": "docs/analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.md",
+    "sha256": "41c44e9a9354e11e3827293ca8fd550729f07f17958c471d5641ea643f4da1a3",
+    "bytes": 11561
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:41c44e9a9354e11e3827293ca8fd550729f07f17958c471d5641ea643f4da1a3",
+    "index_digest": "sha256:fb9b9f67e3c43fece2855679007b42f1305ed5643cb707361eb1855c7a3f8646",
+    "section_count": 10,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status",
+    "revision": "7a30677e764f5f70a24a3806cc9069ddaf6b6411",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 10,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "d43a7639af6c5ec7cc87d9cb824bfb1e1bed7cc3c45ac05aaa4a284bfaf7c97e",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "pillars": {
+    "component_versions": "HOLD",
+    "contract_compatibility": "PASS",
+    "isolated_qualification_nxdo196_reactor120": "PASS",
+    "f1_f2_planfile_main": "FAIL",
+    "live_models_and_conversation": "NOT_RUN",
+    "missing_approvals_ur01": "HOLD"
+  },
+  "components": [
+    {
+      "name": "nxdo",
+      "repository": "semcod/nxdo",
+      "source_sha": "a5e5a6c861c901fd49445cd714d869f074bfd800",
+      "system_python_version": "0.2.26"
+    },
+    {
+      "name": "urireactor",
+      "repository": "uritime/urireactor",
+      "source_sha": "7a30677e764f5f70a24a3806cc9069ddaf6b6411",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "apifit",
+      "repository": "semcod/apifit",
+      "source_sha": "43e80dbd57d02ce16bc44a437031e7acc9073c0c",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "wellman",
+      "repository": "wellmanifest/wellman",
+      "source_sha": "ab422c311436027fe7b694ec596e3fe59c0154e6",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "autonomy",
+      "repository": "wellmanifest/autonomy",
+      "source_sha": "f03adbdb0f440c678ac1a98add654e8ee7276e85",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "planfile",
+      "repository": "semcod/planfile",
+      "source_sha": "5a5ba78794ad37de1ba97bc12f507f48264f6a43",
+      "system_python_version": "0.1.132"
+    },
+    {
+      "name": "cotutorial",
+      "repository": "cotutorial/cotutorial",
+      "source_sha": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "report",
+      "repository": "wellmanifest/report",
+      "source_sha": "05d0dd75b1890e571971b5e6c812b66644a072c1",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "validation-attestation",
+      "repository": "wellmanifest/validation-attestation",
+      "source_sha": "f78043835e63bfb6c3633699285bb7d20672ed12",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "urg",
+      "repository": "wellmanifest/urg",
+      "source_sha": "41dfb7a86b710bca68f48363b525510a48d46492",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "bottlenecks",
+      "repository": "semcod/bottlenecks",
+      "source_sha": "6c65895d2d5edc2574266526ab969dbb8b0ebe66",
+      "system_python_version": "not_installed_in_system_python"
+    },
+    {
+      "name": "uriprocess",
+      "repository": "wellmanifest/uriprocess",
+      "source_sha": "e9b775f6d57d6a2b8facf197fa26f8aa0b3f4abd",
+      "system_python_version": "not_installed_in_system_python"
+    }
+  ],
+  "environment_state": {
+    "wellman_version": {
+      "rc": 0,
+      "out": "wellman 0.29.1"
+    },
+    "wellman_intake": {
+      "rc": 2,
+      "out": "usage: wellman [-h] [--version]"
+    },
+    "cotutorial_version": {
+      "rc": 0,
+      "out": "cotutorial 0.12.0 (source=0.12.0@unknown, installed=0.12.0[wheel], dist=no-local-dist-wheel, sorust:sorust-wheel abi=v1 "
+    },
+    "nxdo_shim": {
+      "rc": 1,
+      "out": "Traceback (most recent call last):"
+    },
+    "planfile_version": {
+      "rc": -1,
+      "out": "Command '['planfile', '--version']' timed out after 5 seconds"
+    }
+  },
+  "contract_compatibility": {
+    "apifit_match": {
+      "rc": 0,
+      "decision": "pass",
+      "digest": "sha256:9fb738ed63db58c116bc31a117dfeb00d19e7e2045e2ae70be53ddbf19d2bc24"
+    },
+    "apifit_drift_v01": {
+      "rc": 1,
+      "decision": "block",
+      "mismatches_caught": 1,
+      "digest": "sha256:bb02509f91ee28e0b4a89ca5a1aa35f8465c590878c7d992428ef0131f7c81c5"
+    }
+  },
+  "isolated_qualification": {
+    "nxdo_196_x_reactor_120": {
+      "verdict": "PASS",
+      "passed": 14,
+      "total": 14,
+      "failed": [],
+      "v02_producer_digest": "sha256:56b79c6d5a60d1f74cabeb9a4dc2a89b4614f735b5b2ce1cfa0b5d97ec863335",
+      "checks": {
+        "schema_match_v02": true,
+        "case1_v02_positive": true,
+        "case2_local_remote_hold": true,
+        "case3_observed_at_mismatch": true,
+        "case4_repository_mismatch": true,
+        "case5_v01_schema_downgrade": true,
+        "case6a_tampered_observed_at": true,
+        "case6b_tampered_repository": true,
+        "case7a_conflicting_evidence_hold": true,
+        "case7b_missing_provider_unknown": true,
+        "case7c_stale_provider_hold": true,
+        "case7d_bad_oid41_hold": true,
+        "case7e_authority_escalation_hold": true,
+        "case7f_cross_snapshot_dedupe": true
+      }
+    }
+  },
+  "f1_f2_status": {
+    "schema": "uritime.atlas-r669.planfile-main-f1f2-probe/v1",
+    "planfile_origin_main_sha": "5a5ba78794ad37de1ba97bc12f507f48264f6a43",
+    "planfile_pr690_state": "OPEN",
+    "planfile_pr690_head": "30436174bfdf08cfa1f84874bca5a0b9d6d5f0b6",
+    "planfile_pr690_onedev": "PLANFILE_DEPENDENCY_PIN_MISMATCH",
+    "f1_admission_gate_hits_on_main": [],
+    "f2_object_pairs_hook_in_autonomous_intake": false,
+    "f2_nan_guard_in_autonomous_intake": false,
+    "f1_status_on_main": "FAIL",
+    "f2_status_on_main": "FAIL"
+  },
+  "cotutorial_decisions": {
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "total": 3,
+    "rc_zero_count": 3
+  },
+  "missing_approvals": [
+    "UR-01 (PLF-005) independent reviewer decision and native Planfile persistence authorization",
+    "Human/operator approval before any live LLM (live_oqllm, B5) or native conversation execution"
+  ],
+  "findings_by_owner": [
+    {
+      "id": "F1-F2",
+      "status": "FAIL_ON_MAIN_HOLD_ON_PR690",
+      "owner": "semcod/planfile",
+      "existing_ref": "https://github.com/semcod/planfile/pull/690",
+      "active_lease": "agent:claude / ticket-473",
+      "blocker": "onedev/local-verify: PLANFILE_DEPENDENCY_PIN_MISMATCH",
+      "auto_create_ticket": false
+    },
+    {
+      "id": "F3",
+      "status": "HOLD",
+      "owner": "host-environment / wellmanifest/wellman / cotutorial/cotutorial / semcod/nxdo",
+      "detail": "wellman 0.29.1 lacks intake; cotutorial 0.12.0[wheel] PARITY_BLOCKED; nxdo shim rc=1 (system 0.2.26 vs .venv 0.2.27); planfile --version timeout",
+      "auto_create_ticket": false
+    },
+    {
+      "id": "F4",
+      "status": "HOLD",
+      "owner": "wellmanifest/autonomy",
+      "existing_ref": "wellmanifest/autonomy#56",
+      "detail": "JSON Schema vs checker discrepancy",
+      "auto_create_ticket": false
+    },
+    {
+      "id": "UR-01",
+      "status": "HOLD",
+      "owner": "independent-reviewer / wellmanifest/uriprocess",
+      "detail": "UNACCEPTED (0/564); requires independent reviewer decision and native store authorization",
+      "auto_create_ticket": false
+    },
+    {
+      "id": "LIVE-MODELS",
+      "status": "NOT_RUN",
+      "owner": "uritime/urireactor / operator",
+      "detail": "live_oqllm, live_models_b5, native_conversation_integration not run",
+      "auto_create_ticket": false
+    },
+    {
+      "id": "DOCKURI-OPEN-8",
+      "status": "HOLD",
+      "owner": "wellmanifest/conversation-protocol (ticket-013) / wellmanifest/docs (ticket-028)",
+      "detail": "8 known non-closed URIs held behind existing worktrees",
+      "auto_create_ticket": false
+    }
+  ],
+  "invariants": {
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "new_canonical_ids": 0,
+    "formal_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "auto_create_tickets": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
