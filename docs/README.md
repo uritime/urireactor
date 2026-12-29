@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.49 first live 24h+ QUALIFIED_OBSERVATION R4 continuity soak readback (:240..:531)](analysis/atlas-r649-24h-qualified-r4-soak-readback.md) ([JSON](analysis/atlas-r649-24h-qualified-r4-soak-readback.report.json))
 - [Atlas r6.49 live 97-slot R4 soak audit (:240..:528) and 6-repo read-only DockURI catalog readback](analysis/atlas-r649-r4-soak-and-dockuri-catalog-readback.md) ([JSON](analysis/atlas-r649-r4-soak-and-dockuri-catalog-readback.report.json))
 - [Atlas r6.47 full-stack qualification, 4-way contract parity, and live R4 soak readback](analysis/atlas-r647-full-stack-qualification-and-r4-soak-readback.md) ([JSON](analysis/atlas-r647-full-stack-qualification-and-r4-soak-readback.report.json))
 - [Atlas r6.45 post-adoption 3-way contract parity and Reactor R0-R4 readback](analysis/atlas-r645-post-adoption-cross-contract-and-reactor-readback.md) ([JSON](analysis/atlas-r645-post-adoption-cross-contract-and-reactor-readback.report.json))
