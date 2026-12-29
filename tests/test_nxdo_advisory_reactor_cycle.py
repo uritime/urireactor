@@ -318,6 +318,104 @@ class NxdoAdvisoryReactorCycleTests(unittest.TestCase):
                 res_b["markdown_receipt"]["markdown"],
             )
 
+    def test_unknown_state_and_duplicate_in_report_fail_closed_in_reactor(self) -> None:
+        harness = nxdo_advisory_harness()
+        bad_cases = {
+            "unknown_state": _ranking_report(
+                items=[
+                    {
+                        "dedupe_key": "repo:item-eligible",
+                        "backlog_state": "UNKNOWN",
+                        "source_reasons": ["state unresolved"],
+                    }
+                ]
+            ),
+            "duplicate_item": _ranking_report(
+                items=[
+                    {
+                        "dedupe_key": "repo:item-eligible",
+                        "backlog_state": "OPEN",
+                        "source_reasons": ["first copy"],
+                    },
+                    {
+                        "dedupe_key": "repo:item-eligible",
+                        "backlog_state": "OPEN",
+                        "source_reasons": ["second copy"],
+                    },
+                ]
+            ),
+        }
+        for label, bad_report in bad_cases.items():
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as tmp:
+                engine = self._new_reactor(tmp)
+                ev = _event(1, {"ranking_report": bad_report, "now_utc": NOW_UTC})
+                engine.accept(ev)
+                engine.step(_allow_policy, _make_route(), _valid_grant, harness)
+                self.assertEqual(engine.state(ev["id"]), "failed")
+                result = self._last_receipt(engine)["data"]["result"]
+                self.assertEqual(result["receipt"]["status"], "HOLD")
+                self.assertEqual(result["receipt"]["proposals"], [])
+                self.assertIsNone(result["markdown_receipt"])
+                self._assert_hold_invariants(result)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = self._new_reactor(tmp)
+            valid_ev = _event(1, {"ranking_report": _ranking_report(), "now_utc": NOW_UTC})
+            engine.accept(valid_ev)
+            engine.step(_allow_policy, _make_route(), _valid_grant, harness)
+            self.assertEqual(engine.state(valid_ev["id"]), "done")
+            valid_receipt = self._last_receipt(engine)["data"]["result"]["receipt"]
+            self.assertEqual(valid_receipt["status"], "QUALIFIED")
+            self.assertEqual([p["dedupe_key"] for p in valid_receipt["proposals"]], ["repo:item-eligible"])
+
+    def test_changed_snapshot_suppresses_already_proposed_finding(self) -> None:
+        harness = nxdo_advisory_harness()
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = self._new_reactor(tmp)
+            ev1 = _event(1, {"ranking_report": _ranking_report(), "now_utc": NOW_UTC})
+            engine.accept(ev1)
+            engine.step(_allow_policy, _make_route(), _valid_grant, harness)
+            first = self._last_receipt(engine)["data"]["result"]["receipt"]
+            self.assertEqual(first["status"], "QUALIFIED")
+            self.assertEqual([p["dedupe_key"] for p in first["proposals"]], ["repo:item-eligible"])
+
+            changed_report = _ranking_report(
+                snapshot_digest="sha256:" + "e" * 64,
+                items=[
+                    {
+                        "dedupe_key": "repo:item-eligible",
+                        "repository": "wellmanifest/report",
+                        "target_ref": "task-101",
+                        "strategy_rank": 1,
+                        "backlog_state": "OPEN",
+                        "source_reasons": ["same finding on newer snapshot"],
+                    },
+                    {
+                        "dedupe_key": "repo:item-new",
+                        "repository": "wellmanifest/report",
+                        "target_ref": "task-102",
+                        "strategy_rank": 2,
+                        "backlog_state": "OPEN",
+                        "source_reasons": ["new finding on newer snapshot"],
+                    },
+                ],
+            )
+            ev2 = _event(2, {"ranking_report": changed_report, "now_utc": NOW_UTC})
+            engine.accept(ev2)
+            engine.step(_allow_policy, _make_route(), _valid_grant, harness)
+            second = self._last_receipt(engine)["data"]["result"]["receipt"]
+            self.assertEqual(second["status"], "QUALIFIED")
+            self.assertEqual([p["dedupe_key"] for p in second["proposals"]], ["repo:item-new"])
+            self.assertEqual(
+                [s["reason"] for s in second["skipped_protected"]],
+                ["duplicate_finding_across_snapshots"],
+            )
+            self.assertEqual(
+                [s["dedupe_key"] for s in second["skipped_protected"]],
+                ["repo:item-eligible"],
+            )
+            self._assert_hold_invariants(second)
+
 
 if __name__ == "__main__":
     unittest.main()
