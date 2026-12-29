@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-114",
+  "summary": "Publish Atlas r6.68 Wave 10 testless closure and CoTutorial 04be0a6 17-repo set parity",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-114/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r668-wave10-testless-closure-and-cotutorial-04be0a6-17repo-set-parity.md",
+    "docs/analysis/atlas-r668-wave10-testless-closure-and-cotutorial-04be0a6-17repo-set-parity.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
