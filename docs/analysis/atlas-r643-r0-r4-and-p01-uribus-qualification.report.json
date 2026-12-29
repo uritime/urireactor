@@ -1,0 +1,296 @@
+{
+  "schema": "atlas-r643-r0-r4-and-p01-uribus-qualification/v1",
+  "release": "r6.43",
+  "ticket": "ticket-057",
+  "repository": "uritime/urireactor",
+  "source_revision": "0bcdb1a63b3aea6cb60102bf31906a69921f3a00",
+  "captured_at": "2026-12-29T08:04:14Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "production_soak_24h": "NOT_RUN",
+  "real_models": "NOT_RUN",
+  "r0_observer_continuity": {
+    "service": "urireactor-atlas-r6182.service",
+    "result": "success",
+    "exec_main_status": 0,
+    "memory_peak_bytes": 158404608,
+    "window": ":240..:492",
+    "slot_count": 85,
+    "clean_slots": "85/85",
+    "first_slot": {
+      "slot": 1798455600,
+      "seq": 240,
+      "at": "2026-12-28T11:00:14.949232+00:00"
+    },
+    "last_slot": {
+      "slot": 1798531200,
+      "seq": 492,
+      "at": "2026-12-29T08:00:12.407567+00:00",
+      "duration_s": 10.13
+    },
+    "elapsed_hours": 21.0,
+    "duration_samples": 84,
+    "min_s": 5.38,
+    "p50_s": 7.51,
+    "p95_s": 21.63,
+    "max_s": 43.01,
+    "non_done_count": 0,
+    "gap_non_null_count": 0,
+    "read_errors": 0,
+    "budget_exhausted": 0,
+    "reactions_done": 164,
+    "reactions_total": 164,
+    "reactions_attempts_min_max": [1, 1],
+    "breakers_count": 0,
+    "latest_snapshot_492": {
+      "receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:492",
+      "receipt_seq": 492,
+      "slot": 1798531200,
+      "observed_at": "urt:v1:instant:2026-12-29T08:00:12.364474Z",
+      "execution_allowed": false,
+      "agents_authority": false,
+      "agents_bindings": {
+        "NOT_OBSERVED": 33,
+        "STALE": 70
+      },
+      "agents_checks": {
+        "REFRESH_BOARD": 103
+      },
+      "board_states": {
+        "NOT_OBSERVED": 56,
+        "STALE": 48
+      },
+      "worker_states": {
+        "IDLE": 1,
+        "NOT_OBSERVED": 102,
+        "WAITING_INPUT": 1
+      },
+      "bindings": {
+        "IDENTITY_GAP": 1,
+        "SINGLE": 255
+      },
+      "native_status": {
+        "blocked": 2,
+        "done": 166,
+        "in_progress": 12,
+        "open": 68,
+        "review": 7
+      },
+      "criterion_states": {
+        "UNKNOWN": 564
+      },
+      "task_actions": {
+        "HOLD_FOR_READBACK": 256
+      },
+      "projects": 104,
+      "project_states": {
+        "NO_TASKS": 2,
+        "READ": 102
+      }
+    },
+    "host_observations_untouched": {
+      "root_disk_used_pct": 99,
+      "root_disk_available": "24G",
+      "failed_user_units": [
+        "cotutorial-autonomy-ops.service",
+        "onmykey-monitor.service",
+        "subactor-autonom-user.service",
+        "subactor-host-doctor.service"
+      ]
+    }
+  },
+  "p01_uribus_exact_revision_qualification": {
+    "repository": "uritime/uribus",
+    "exact_merged_head": "fd789c11eac8e50ad296f93835585af5424fd0e5",
+    "prs": [
+      {
+        "number": 60,
+        "state": "MERGED",
+        "head_ref_oid": "9b2fffd7770ea1e7b2b24a5225ae83be2a632edf",
+        "merge_commit": "e63c3c32e63fc0dc4160bc6e314da6557a635456",
+        "merged_by": "app/ifuri-validator-agent",
+        "validator_review": "APPROVED",
+        "evidence_class": "autonomous-validator-proof"
+      },
+      {
+        "number": 61,
+        "state": "MERGED",
+        "head_ref_oid": "25c3ae7a8b26d658a6d7c83381e680240121bbc0",
+        "merge_commit": "fd789c11eac8e50ad296f93835585af5424fd0e5",
+        "merged_by": "app/ifuri-validator-agent",
+        "validator_review": "APPROVED",
+        "evidence_class": "autonomous-validator-proof"
+      }
+    ],
+    "versions": {
+      "uribus": "0.3.0",
+      "uritime-urtlog": "0.4.3",
+      "apifit": "0.4.1",
+      "jsonschema": "4.26.0"
+    },
+    "import_paths_normalized": {
+      "uribus": "atlas-r643-uribus-target/uribus/__init__.py",
+      "urtlog": "site-packages/urtlog/__init__.py",
+      "apifit": "proto/apifit/__init__.py",
+      "apifit.engine": "proto/apifit/engine.py",
+      "jsonschema": "site-packages/jsonschema/__init__.py"
+    },
+    "positive_strict_zero_skip": {
+      "exit_code": 0,
+      "ready": true,
+      "zero_skip_ok": true,
+      "apifit_surface_available": true,
+      "passed": 214,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "subtests_passed": 39,
+      "execution_authority": false,
+      "acceptance_granted": false
+    },
+    "negative_missing_apifit_and_jsonschema": {
+      "probe_only_exit_code": 2,
+      "probe_ready": false,
+      "probe_missing_modules": [
+        "apifit",
+        "apifit.engine",
+        "apifit.mapping",
+        "jsonschema"
+      ],
+      "api_status_ready": false,
+      "api_status_missing": [
+        "apifit.engine",
+        "apifit.mapping",
+        "jsonschema"
+      ],
+      "prepare_query_error_name": "apifit",
+      "prepare_query_mentions_extra_and_requirements": true
+    },
+    "negative_apifit_present_jsonschema_absent": {
+      "api_status_ready": false,
+      "api_status_available": [
+        "apifit.engine",
+        "apifit.mapping"
+      ],
+      "api_status_missing": [
+        "jsonschema"
+      ],
+      "prepare_query_error_name": "jsonschema",
+      "prepare_query_mentions_extra_and_requirements": true
+    },
+    "ephemeral_target_removed": true
+  },
+  "r1_process_contracts_and_graph": {
+    "wellmanifest_uriprocess": {
+      "head": "48190d2",
+      "unittest": "Ran 37 tests in 0.378s OK"
+    },
+    "tellmesh_uri2flow": {
+      "head": "cb246f2",
+      "io_contract_pytest": "2 passed in 0.02s",
+      "full_pytest": "15 passed, 13 failed in 0.83s (missing examples/15_compact_uri_flow/weather.uri.flow.yaml fixture in checkout)"
+    },
+    "two_fixture_contract_probe": {
+      "fixture_valid": {
+        "verdict": "PASS",
+        "errors": [],
+        "executed": false
+      },
+      "fixture_invalid": {
+        "verdict": "REJECT",
+        "errors": [
+          "missing_or_empty:output_urn",
+          "execution_authority_forbidden",
+          "runtime_ref_must_be_metadata_only",
+          "edge_type_mismatch:read->verify"
+        ],
+        "executed": false
+      }
+    }
+  },
+  "r2_evidence_qualification_and_planfile_675": {
+    "planfile_675": {
+      "repository": "semcod/planfile",
+      "pull_request": 675,
+      "head_ref_oid": "cfb6905d606ef7fc54570cb5dbb67dfab985bd24",
+      "merge_commit": "53702e538d20cc97b93418e21446a72568e584a0",
+      "merged_by": "app/ifuri-validator-agent",
+      "validator_decision": "D-459-0497",
+      "validator_review_state": "APPROVED",
+      "validator_submitted_at": "2026-12-29T01:33:28Z",
+      "onedev_local_verify_state": "failure",
+      "onedev_local_verify_description": "PLANFILE_DEPENDENCY_PIN_MISMATCH",
+      "onedev_local_verify_at": "2026-12-29T01:12:45Z",
+      "required_checks_count": 7,
+      "required_checks_source": "protected registry + GitHub applied rules (env/request)",
+      "required_checks_all_passed": true,
+      "onedev_in_required_checks": false
+    },
+    "qualification_probe": {
+      "pinned_uribus_61": {
+        "verdict": "QUALIFIED_LOCAL_EVIDENCE",
+        "canonical_atlas_criterion_closed": false,
+        "reasons": []
+      },
+      "stale_incomplete_sample": {
+        "verdict": "REJECTED_STALE_OR_INCOMPLETE",
+        "canonical_atlas_criterion_closed": false,
+        "reasons": [
+          "head_sha_mismatch_or_stale",
+          "missing_validator_approval",
+          "missing_merge_actor",
+          "incomplete_test_evidence"
+        ]
+      }
+    }
+  },
+  "r3_metrics_and_timings": {
+    "urireactor_venv_unittest": {
+      "tests": 364,
+      "skipped": 1,
+      "duration_s": 11.347,
+      "wall_ms": 12532,
+      "result": "OK"
+    },
+    "urireactor_system_python_unittest": {
+      "tests": 364,
+      "skipped": 49,
+      "duration_s": 7.808,
+      "wall_ms": 9510,
+      "result": "OK"
+    },
+    "cold_ms": null,
+    "warm_ms": null,
+    "cost_usd": null
+  },
+  "r4_regressions_and_business_gates": {
+    "anonflow_handoff": {
+      "head": "7ee5dbf",
+      "unittest": "Ran 16 tests in 0.545s OK",
+      "wall_ms": 1087,
+      "live_exchange": "HOLD"
+    },
+    "fabless": {
+      "head": "7120ad4",
+      "pr_40_merge_commit": "7120ad493f28ef19a7546859cf1ad237e340cf84",
+      "pr_40_merged_by": "app/ifuri-validator-agent",
+      "pr_40_evidence_class": "autonomous-validator-proof",
+      "pr_40_review_history": [
+        "CHANGES_REQUESTED (9698d3ce)",
+        "CHANGES_REQUESTED (9698d3ce)",
+        "APPROVED (c975dab2)"
+      ],
+      "parallel_branch_untouched": "ticket/044-add-fail-closed-price-confirmation-ledger-and-faza-a-gate-tests",
+      "ticket_016": "HOLD",
+      "production": "HOLD"
+    }
+  },
+  "disjoint_parallel_work_untouched": [
+    "dockuri/willapx P02 (ticket-230, ticket-231)",
+    "prototypowanie/fabless (ticket-001..016, ticket-044, PR #1/#2)",
+    "cotutorial/cotutorial (live multi-LLM B5 NOT_RUN)"
+  ]
+}
