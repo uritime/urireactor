@@ -213,6 +213,88 @@
           "schema_errors": {"type": "integer", "minimum": 0}
         }
       }
+    },
+    {
+      "id": "qualify_nxdo_advisory_proposal",
+      "name": "qualify_nxdo_advisory_proposal",
+      "uri": "proc://uritime-urireactor/qualify-nxdo-advisory-proposal/v1",
+      "desc": "Qualify an NXDO advisory ranking report as a proposal-only readback receipt fail-closed without LLM calls or writes.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/nxdo_advisory_readback.py:qualify_nxdo_advisory_proposal",
+      "tags": ["urireactor", "nxdo", "advisory", "readback", "r666"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ranking_report", "now_utc"],
+        "properties": {
+          "ranking_report": {"type": "object"},
+          "now_utc": {"type": "string", "minLength": 1},
+          "prior_proposal_digests": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["schema", "valid", "status", "report_digest", "production_gate"],
+        "properties": {
+          "schema": {"const": "uritime.urireactor/nxdo-advisory-proposal-readback/v1"},
+          "valid": {"type": "boolean"},
+          "status": {"type": "string"},
+          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "authority": {"const": "advisory_only"},
+          "llm_invoked": {"const": false},
+          "writes_live_store": {"const": false},
+          "auto_import": {"const": false},
+          "execution_allowed": {"const": false},
+          "grants_execution_authority": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
+    },
+    {
+      "id": "render_nxdo_advisory_proposal_markdown",
+      "name": "render_nxdo_advisory_proposal_markdown",
+      "uri": "proc://uritime-urireactor/render-nxdo-advisory-proposal-markdown/v1",
+      "desc": "Render a deterministic, fail-closed Markdown receipt for a qualified NXDO advisory proposal readback.",
+      "effects": ["pure"],
+      "runtimeRef": "src/urireactor/nxdo_advisory_readback.py:render_nxdo_advisory_proposal_markdown",
+      "tags": ["urireactor", "nxdo", "advisory", "markdown", "r666"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["report"],
+        "properties": {
+          "report": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "schema",
+          "valid",
+          "status",
+          "report_digest",
+          "markdown_digest",
+          "markdown",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "uritime.urireactor/nxdo-advisory-proposal-readback-markdown/v1"},
+          "valid": {"type": "boolean"},
+          "status": {"type": "string"},
+          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown": {"type": "string"},
+          "authority": {"const": "advisory_only"},
+          "llm_invoked": {"const": false},
+          "writes_live_store": {"const": false},
+          "auto_import": {"const": false},
+          "execution_allowed": {"const": false},
+          "grants_execution_authority": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
