@@ -44,6 +44,9 @@ def _nxdo_sha256(payload: dict[str, Any]) -> str:
 
 def _make_intent_risk_report(
     *,
+    schema: str = NXDO_INTENT_RISK_SCHEMA,
+    observed_at: str | None = OBSERVED_AT,
+    repository: str | None = "uritime/urireactor",
     report_status: str = "READY",
     findings: list[str] | None = None,
     provider_statuses: dict[str, str] | None = None,
@@ -56,7 +59,7 @@ def _make_intent_risk_report(
     mutates_owners: bool = False,
 ) -> dict[str, Any]:
     body: dict[str, Any] = {
-        "schema": NXDO_INTENT_RISK_SCHEMA,
+        "schema": schema,
         "intent_version": "intent/v1",
         "ticket_id": "PLF-TEST-100",
         "report_status": report_status,
@@ -94,6 +97,10 @@ def _make_intent_risk_report(
         ),
         "suppressed_duplicates": list(suppressed_duplicates or []),
     }
+    if observed_at is not None:
+        body["observed_at"] = observed_at
+    if repository is not None:
+        body["repository"] = repository
     digest = _nxdo_sha256(body)
     return {
         **body,
@@ -125,6 +132,8 @@ class _FakeDataclassReport:
     schema: str
     intent_version: str
     ticket_id: str
+    observed_at: str
+    repository: str
     report_status: str
     findings: tuple[str, ...]
     visible_commit_count: int
@@ -208,6 +217,8 @@ class NxdoPlanAdapterTests(unittest.TestCase):
             schema=raw["schema"],
             intent_version=raw["intent_version"],
             ticket_id=raw["ticket_id"],
+            observed_at=raw["observed_at"],
+            repository=raw["repository"],
             report_status=raw["report_status"],
             findings=tuple(raw["findings"]),
             visible_commit_count=raw["visible_commit_count"],
@@ -497,6 +508,123 @@ class NxdoPlanAdapterTests(unittest.TestCase):
             )
             self.assertIs(r2["markdown_receipt"]["valid"], True)
             self._assert_hold_invariants(r2["receipt"])
+
+    def test_spoofed_observed_at_and_repository_binding_fail_closed(self) -> None:
+        old_time = "2026-11-29T22:00:00Z"
+        old_report = _make_intent_risk_report(observed_at=old_time)
+
+        # 1. Caller attempts to spoof fresh observed_at for a 30-day-old report -> HOLD
+        spoofed = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=old_report,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(spoofed["status"], "HOLD")
+        self.assertIsNone(spoofed["ranking_report"])
+        self.assertIn("observed_at_mismatch", spoofed["findings"])
+
+        # 2. Matching old observed_at still fails closed as stale_report in readback
+        stale_q = qualify_nxdo_intent_risk_plan(
+            intent_risk_report=old_report,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=old_time,
+            now_utc=NOW_UTC,
+        )
+        self.assertEqual(stale_q["status"], "HOLD")
+        self.assertIn("stale_report", stale_q["findings"])
+
+        # 3. Repository mismatch -> HOLD
+        other_repo_report = _make_intent_risk_report(repository="wellmanifest/uriprocess")
+        repo_mismatch = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=other_repo_report,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(repo_mismatch["status"], "HOLD")
+        self.assertIsNone(repo_mismatch["ranking_report"])
+        self.assertIn("repository_mismatch", repo_mismatch["findings"])
+
+        # 4. Legacy v0.1 schema rejected -> HOLD
+        legacy = _make_intent_risk_report(schema="nxdo.intent-regression-risk-preview/v0.1")
+        legacy_res = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=legacy,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(legacy_res["status"], "HOLD")
+        self.assertIn("invalid_intent_risk_schema", legacy_res["findings"])
+
+        # 5. Missing observed_at or repository -> HOLD
+        no_time = _make_intent_risk_report(observed_at=None)
+        no_time_res = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=no_time,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(no_time_res["status"], "HOLD")
+        self.assertIn("missing_report_observed_at", no_time_res["findings"])
+
+        no_repo = _make_intent_risk_report(repository=None)
+        no_repo_res = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=no_repo,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(no_repo_res["status"], "HOLD")
+        self.assertIn("missing_report_repository", no_repo_res["findings"])
+
+        # 6. Tampered observed_at / repository without recomputing report_digest -> HOLD
+        tampered_time = dict(_make_intent_risk_report(observed_at=old_time))
+        tampered_time["observed_at"] = OBSERVED_AT
+        t_time_res = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=tampered_time,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(t_time_res["status"], "HOLD")
+        self.assertIn("intent_risk_digest_mismatch", t_time_res["findings"])
+
+        tampered_repo = dict(_make_intent_risk_report(repository="wellmanifest/uriprocess"))
+        tampered_repo["repository"] = "uritime/urireactor"
+        t_repo_res = adapt_nxdo_plan_to_ranking_report(
+            intent_risk_report=tampered_repo,
+            grant_ref="urn:example:grant:1",
+            repository="uritime/urireactor",
+            snapshot_digest=DIG_SNAP_1,
+            strategy_digest=DIG_STRAT,
+            policy_digest=DIG_POL,
+            observed_at=OBSERVED_AT,
+        )
+        self.assertEqual(t_repo_res["status"], "HOLD")
+        self.assertIn("intent_risk_digest_mismatch", t_repo_res["findings"])
 
 
 if __name__ == "__main__":
