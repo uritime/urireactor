@@ -1,0 +1,118 @@
+{
+  "schema": "atlas-r649-24h-qualified-r4-soak-readback/v1",
+  "release": "r6.49",
+  "ticket": "ticket-065",
+  "repository": "uritime/urireactor",
+  "source_revision": "abace8859c99ab92b3fc575ca2650f407e04c0e2",
+  "captured_at": "2026-12-29T11:15:48Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "soak_audit": {
+    "schema": "urireactor.r4.soak-audit/v1",
+    "exit_code": 0,
+    "audit_digest": "sha256:b9b8298729ee3a5a51687ba1856b93988b617f3f766ee358ebf3af030e58b65f",
+    "window": {
+      "window": ":240..:531",
+      "first_seq": 240,
+      "last_seq": 531,
+      "first_observed_at": "2026-12-28T11:00:14.901894+00:00",
+      "last_observed_at": "2026-12-29T11:15:14.956356+00:00",
+      "unique_slots": 98,
+      "expected_slots": 98,
+      "absent_slots": 0,
+      "incomplete_slots": 0,
+      "repeated_entries": 1,
+      "expired_count": 0,
+      "budget_exhausted_count": 0,
+      "read_errors_count": 0,
+      "elapsed_hours": 24.25,
+      "elapsed_us": 87300054462,
+      "target_us": 86400000000,
+      "surplus_us": 900054462,
+      "latency_s": {
+        "samples": 98,
+        "min_s": 6.03,
+        "p50_s": 9.05,
+        "p95_s": 22.9,
+        "max_s": 44.63,
+        "last_s": 13.42
+      }
+    },
+    "metrics": {
+      "reactions_done": 177,
+      "reactions_total": 177,
+      "reactions_attempts_min": 1,
+      "reactions_attempts_max": 1,
+      "breakers_count": 0,
+      "outbox_count": 531,
+      "latest_receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:531",
+      "read_errors_count": 0,
+      "expired_count": 0,
+      "budget_exhausted_count": 0
+    },
+    "receipts_verification": {
+      "total_lines_ge_240": 99,
+      "unique_receipt_count": 98,
+      "duplicate_lines": 1,
+      "first_receipt": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:240",
+      "last_receipt": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:531",
+      "producer_actor": "service:urireactor-atlas-r6182",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "actors_independent": true
+    },
+    "r4_qualification": {
+      "schema": "urireactor.r4.continuity-soak/v1",
+      "status": "QUALIFIED_OBSERVATION",
+      "clean_window": true,
+      "meets_target_duration": true,
+      "qualified": true,
+      "findings": [],
+      "qualification_digest": "sha256:911d1f40535dc2af4b9107caa200dd5796ab5c50e05242267711608f0b9fa0b2",
+      "production_gate": "HOLD"
+    },
+    "uribench_classification": {
+      "schema": "wellmanifest.uribench/anomaly-classification/v1",
+      "primary_class": null,
+      "matched_classes": [],
+      "recommended_action": "no_anomaly_detected",
+      "fail_closed_halt": false,
+      "classification_digest": "sha256:e55351b7ba4ff3f21f53a1b9e6038ea855bd681135883f8fd9b6eab261ab7992",
+      "production_gate": "HOLD"
+    }
+  },
+  "latest_state": {
+    "criterion_states": {
+      "UNKNOWN": 564
+    },
+    "board_states": {
+      "NOT_OBSERVED": 56,
+      "RECENT": 10,
+      "STALE": 38
+    }
+  },
+  "today_p0_2_readback": {
+    "cotutorial_wheel": {
+      "version": "cotutorial 0.12.0 (source=0.12.0@unknown, installed=0.12.0[wheel], dist=no-local-dist-wheel, sorust:sorust-wheel abi=v1 rust=49240031db71)",
+      "catalog_help_json_ok": true,
+      "python_operations": 27,
+      "origin_main_head": "80ada42"
+    },
+    "urirun_connector_planfile": {
+      "head": "238bb4f",
+      "pytest_with_semcod_planfile": "22 passed in 8.70s",
+      "pytest_without_semcod_planfile": "20 passed, 2 skipped in 10.91s",
+      "historical_pr6_onedev_status": "failure: 2 failed, 18 passed, 2 skipped in 2.54s"
+    },
+    "conversation_atlas_pr13": {
+      "state": "MERGED",
+      "merge_commit": "404a95e3a25fd402d081624b5270fbc3f5f095b9",
+      "merged_at": "2026-12-29T11:11:39Z"
+    }
+  },
+  "docs_prepare_plan_sha256": "40eae28fa113fc4f18a0b2d798f7d08ce2943bf62767fb7e955dbd29374e5af4"
+}
