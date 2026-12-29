@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-075",
+  "summary": "Record Atlas r6.57 wave-4 11/564 EVIDENCE_BOUND and cotutorial #380/#381 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-075/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r657-wave4-lifecycle-policy-dsl-and-cotutorial-380-readback.md",
+    "docs/analysis/atlas-r657-wave4-lifecycle-policy-dsl-and-cotutorial-380-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "82b29c5c644fe3655c5acdd406c5af79bebe3c72",
+    "targetBranch": "main",
+    "outcome": "Record verified Atlas r6.57 wave-4 readback (11/564 EVIDENCE_BOUND, 553 UNKNOWN, 0 CONFLICT; VALID_JSON_BOUND: 8) after merging wellmanifest/lifecycle#25 (r62-readback.json) and wellmanifest/policy-dsl#58 (r62-readback.json), together with wellmanifest/report#26 DockURI discovery and live cotutorial @ a886dba (#380/#381) verification.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs analysis deliverable format with paired machine-readable .report.json and Polish docs:section markdown linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r657-wave4-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r657-wave4-lifecycle-policy-dsl-and-cotutorial-380-readback.md",
+            "docs/analysis/atlas-r657-wave4-lifecycle-policy-dsl-and-cotutorial-380-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/analysis/atlas-r657-wave4-lifecycle-policy-dsl-and-cotutorial-380-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r657-wave4-lifecycle-policy-dsl-and-cotutorial-380-readback.md"
+      }
+    ]
+  }
+}
