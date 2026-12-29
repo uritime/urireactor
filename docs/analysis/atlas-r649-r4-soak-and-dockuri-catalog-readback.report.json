@@ -1,0 +1,138 @@
+{
+  "schema": "atlas-r649-r4-soak-and-dockuri-catalog-readback/v1",
+  "release": "r6.49",
+  "ticket": "ticket-064",
+  "repository": "uritime/urireactor",
+  "source_revision": "7065d30f1c59e6bb7b8268e4afa58ebc393cb3d2",
+  "captured_at": "2026-12-29T11:00:57Z",
+  "new_canonical_ids_created": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "soak_audit": {
+    "schema": "urireactor.r4.soak-audit/v1",
+    "exit_code": 2,
+    "audit_digest": "sha256:e636fa34feae18b0efcbc95edb7c130d9b41f67f5406e576f40c8c3fa2628b65",
+    "window": {
+      "window": ":240..:528",
+      "first_seq": 240,
+      "last_seq": 528,
+      "first_observed_at": "2026-12-28T11:00:14.901894+00:00",
+      "last_observed_at": "2026-12-29T11:00:14.321863+00:00",
+      "unique_slots": 97,
+      "expected_slots": 97,
+      "absent_slots": 0,
+      "incomplete_slots": 0,
+      "repeated_entries": 1,
+      "expired_count": 0,
+      "budget_exhausted_count": 0,
+      "read_errors_count": 0,
+      "elapsed_hours": 23.9998,
+      "elapsed_us": 86399419969,
+      "target_us": 86400000000,
+      "shortfall_us": 580031,
+      "latency_s": {
+        "samples": 97,
+        "min_s": 6.03,
+        "p50_s": 9.01,
+        "p95_s": 22.9,
+        "max_s": 44.63,
+        "last_s": 13.25
+      }
+    },
+    "metrics": {
+      "reactions_done": 176,
+      "reactions_total": 176,
+      "reactions_attempts_min": 1,
+      "reactions_attempts_max": 1,
+      "breakers_count": 0,
+      "outbox_count": 528,
+      "latest_receipt_id": "urn:urireactor:monitor:1f10d1237f17ab820d3a1046f92ae70e9ff63b09486cee22693bf99c3f9fa8b3:528",
+      "read_errors_count": 0,
+      "expired_count": 0,
+      "budget_exhausted_count": 0
+    },
+    "r4_qualification": {
+      "schema": "urireactor.r4.continuity-soak/v1",
+      "status": "INCOMPLETE_DURATION",
+      "clean_window": true,
+      "meets_target_duration": false,
+      "qualified": false,
+      "findings": ["duration_below_target"],
+      "qualification_digest": "sha256:6b53471b0f02f2fe42f4347ab31aae001b956e9d443b598b74ae1862e37cce93",
+      "production_gate": "HOLD"
+    },
+    "uribench_classification": {
+      "schema": "wellmanifest.uribench/anomaly-classification/v1",
+      "primary_class": null,
+      "matched_classes": [],
+      "recommended_action": "no_anomaly_detected",
+      "fail_closed_halt": false,
+      "classification_digest": "sha256:e55351b7ba4ff3f21f53a1b9e6038ea855bd681135883f8fd9b6eab261ab7992",
+      "production_gate": "HOLD"
+    }
+  },
+  "dockuri_catalogs_audited": [
+    {
+      "repository": "wellmanifest/scope",
+      "ref_sha": "fb0952562c77faf77b3f4a80f4f2cc687bd1944c",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "authority": "catalog_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "operations_count": 6,
+      "effects": ["pure", "read"]
+    },
+    {
+      "repository": "wellmanifest/report",
+      "ref_sha": "1401fb66d664a77b135d0bb67a3cafbad776527c",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "authority": "catalog_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "operations_count": 3,
+      "effects": ["pure", "read"]
+    },
+    {
+      "repository": "semcod/planfile",
+      "ref_sha": "eb221000bfaefbe2a4b297097c757abbad1839ab",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "authority": "catalog_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "operations_count": 5,
+      "effects": ["pure", "read"]
+    },
+    {
+      "repository": "wellmanifest/conversation-protocol",
+      "ref_sha": "31fa0f94c210931ac94694338f493197fdb8b166",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "authority": "catalog_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "operations_count": 6,
+      "effects": ["pure"]
+    },
+    {
+      "repository": "wellmanifest/conversation-atlas",
+      "ref_sha": "deebf9520b2cef6a28dbe35b32c7fdc669e277b4",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "authority": "catalog_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "operations_count": 4,
+      "effects": ["pure"]
+    },
+    {
+      "repository": "uritime/urireactor",
+      "ref_sha": "7065d30f1c59e6bb7b8268e4afa58ebc393cb3d2",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "authority": "catalog_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "operations_count": 6,
+      "effects": ["pure", "read"]
+    }
+  ],
+  "total_catalogs": 6,
+  "total_cataloged_operations": 30,
+  "docs_prepare_plan_sha256": "ad1aa0d669d941dff9f878d7513ff1c9f838d16cd2989993ed263a5cf1012c28",
+  "criterion_states_unknown": 564
+}
