@@ -1,0 +1,460 @@
+{
+  "schema": "uritime.urireactor/atlas-r664-wave1-readback/v1",
+  "as_of": "2026-12-29T17:46:58Z",
+  "atlas_release": "r6.64",
+  "atlas_revision_timestamp_utc": "20261229-171633Z",
+  "base_revision": "da3478ca1578fd978901a36e01bcec27b0b900a5",
+  "docs_prepare_plan_sha256": "bd450192e9aa0c19d77777498561397f44aeb37d7b414112f54ea570d1190141",
+  "new_canonical_atlas_ids": 0,
+  "writes_live_store": false,
+  "ledger_presence_equals_accepted": false,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "native_merge_to_accepted_n": 0,
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "full_r664_inventory": {
+    "total": 7865,
+    "ok": 7865,
+    "bad": []
+  },
+  "pr_provenance": {
+    "semcod/planfile#686": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-470",
+      "head_sha": "f7c92ff408a416d83ea50635128545077a7b5362",
+      "review_id": "PRR_kwDORxWgPs8AAAABhlkW7A",
+      "reviewer": "ifuri-validator-agent",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit": "160fc875cac3ed77f2ae2b5d05dfa64e48c5f0b3",
+      "merged_at": "2026-12-29T17:45:53Z",
+      "onedev_local_verify": "failure (pre-existing PLANFILE_DEPENDENCY_PIN_MISMATCH; 7/7 GitHub check-runs passed)"
+    },
+    "semcod/planfile#685": {
+      "classification": "autonomous-validator-proof",
+      "merge_commit": "20f6c62c1c8ea0ef2fc667eea5d269d7b5381b8d"
+    },
+    "semcod/planfile#684": {
+      "classification": "autonomous-validator-proof",
+      "review_id": "PRR_kwDORxWgPs8AAAABhlNLww",
+      "merge_commit": "628e726044170c36d7cce22f22cbd94b3413cab2"
+    },
+    "uritime/urireactor#86": {
+      "classification": "autonomous-validator-proof",
+      "review_id": "PRR_kwDOWhxujc8AAAABhlQjxQ",
+      "merge_commit": "da3478ca1578fd978901a36e01bcec27b0b900a5"
+    },
+    "uritime/urireactor#85": {
+      "classification": "autonomous-validator-proof",
+      "review_id": "PRR_kwDOWhxujc8AAAABhlEdWg",
+      "merge_commit": "59f75e1628de5654a4ac54ad5dbbd39591729cbf"
+    },
+    "uritime/urireactor#84": {
+      "classification": "manual-owner-override",
+      "merged_by": "tom-sapletta-com",
+      "merge_commit": "7c418da49a8383a9a12e010749d47914ae4c42ad"
+    }
+  },
+  "c5_b5_full_fleet_9group_live": {
+    "deployed_status": "UNDEPLOYED_STILL_4_DOMAIN_UNSPLIT",
+    "qualified_proposal_status": "QUALIFIED_9_GROUPS_READ_ONLY",
+    "missing_repos": [],
+    "positive_9_group": {
+      "valid": true,
+      "status": "QUALIFIED",
+      "counts": {
+        "source_manifests": 59,
+        "source_operations": 314,
+        "domain_groups": 9,
+        "grouped_operations": 314,
+        "unique_grouped_uris": 314,
+        "missing_uris": 0,
+        "duplicate_uris": 0,
+        "metadata_drifts": 0,
+        "intra_group_bare_id_collisions": 0,
+        "groups_over_cap": 0,
+        "max_group_operations": 48,
+        "max_group_bytes_observed": 18879
+      },
+      "groups": [
+        {
+          "group_id": "atlas-autonomy-runtime",
+          "operation_count": 35,
+          "within_operation_cap": true,
+          "encoded_bytes": 13075,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:2848f86ccd6432dac9ead74829d7295a508481cbed482ebe784e2fe6fcf94629",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-ecosystem-standards-1",
+          "operation_count": 48,
+          "within_operation_cap": true,
+          "encoded_bytes": 17304,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:ee7caf88d149dc9e29b8e887763a6b52a3eb5ef7e078bd97a265bd5e688114a7",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-ecosystem-standards-2",
+          "operation_count": 46,
+          "within_operation_cap": true,
+          "encoded_bytes": 16594,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:cbc3d100f6e3c639b94bef6415989a6e33aa0451a93e7c4b1646bd8f36da03af",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-governance-core-1",
+          "operation_count": 48,
+          "within_operation_cap": true,
+          "encoded_bytes": 18879,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:b39a6a821d49e54c0b578444e26e5ae23d89beb2a4fbc5c93613b9eb4c68c4f7",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-governance-core-2",
+          "operation_count": 15,
+          "within_operation_cap": true,
+          "encoded_bytes": 6200,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:8fdf64e4cc4f508c14dbd08036595372db62aae8b9518214ecf7e216d38bf045",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-lifecycle-core",
+          "operation_count": 41,
+          "within_operation_cap": true,
+          "encoded_bytes": 15882,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:5a7436fd685474aa3678477715540233833d2cfcebf07b817e41cd24b510014f",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-planfile-delivery",
+          "operation_count": 19,
+          "within_operation_cap": true,
+          "encoded_bytes": 7348,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:cadb9db651159161089569d2933f5aef175198819053aace03c35afcb2f16da6",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-policy-runtime",
+          "operation_count": 25,
+          "within_operation_cap": true,
+          "encoded_bytes": 9126,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:6ee29ef0d26051cfc653b7c25784d1365e185c48810048accd85576517e9b69c",
+          "status": "PASS"
+        },
+        {
+          "group_id": "atlas-standard-contracts",
+          "operation_count": 37,
+          "within_operation_cap": true,
+          "encoded_bytes": 13697,
+          "within_byte_cap": true,
+          "uri_digests_sha256": "sha256:fd044f1f261fe663ac83a373dc269c1feacc217baa2e7c4200298dabf693ab93",
+          "status": "PASS"
+        }
+      ],
+      "missing_uris": [],
+      "duplicate_uris": [],
+      "findings": [],
+      "report_digest": "sha256:504a8372d667eedaae2981357897e56c28db564cb0c8257abfc8842d6533958f",
+      "cap_bypassed": false,
+      "new_resolver_created": false,
+      "production_gate": "HOLD"
+    },
+    "negative_unsplit_4domain": {
+      "valid": false,
+      "status": "HOLD",
+      "findings": [
+        "group_exceeds_operation_cap"
+      ],
+      "groups_over_cap": 1,
+      "max_group_operations": 66,
+      "cap_bypassed": false,
+      "production_gate": "HOLD"
+    }
+  },
+  "cotutorial_387_388_check": {
+    "head_sha": "46cc99c289284993cfc5ad369c10414274de3fa8",
+    "has_max_operations_64": true,
+    "has_partitioned_builder": true,
+    "cli_has_partitioned_flag": true
+  },
+  "narrow_choices_queries": {
+    "project criterion acceptances": [
+      "proc://semcod-planfile/project-criterion-acceptances/v1",
+      "proc://wellmanifest-report/validate-criterion-report/v1",
+      "proc://wellmanifest-scope/read-project-scope-revision/v1",
+      "proc://wellmanifest-scope/criterion-readback/v1",
+      "proc://wellmanifest-scope/qualify-independent-criterion-acceptance/v1"
+    ],
+    "evaluate attestation acceptance mapping": [
+      "proc://semcod-planfile/evaluate-attestation-acceptance-mapping/v1",
+      "proc://wellmanifest-validation-attestation/verify-soak-window-files/v1",
+      "proc://wellmanifest-scope/evaluate-session-continuity/v1",
+      "proc://wellmanifest-scope/qualify-independent-criterion-acceptance/v1",
+      "proc://wellmanifest-scope/render-independent-criterion-acceptance-markdown/v1"
+    ],
+    "qualify bounded domain catalog split": [
+      "proc://wellmanifest-scope/qualify-bounded-domain-catalog-split/v1",
+      "proc://wellmanifest-scope/render-domain-catalog-split-markdown/v1",
+      "proc://wellmanifest-uriprocess/qualify-synthetic-invocations/v1",
+      "proc://wellmanifest-scope/qualify-independent-criterion-acceptance/v1",
+      "proc://wellmanifest-urg/qualify-evidence-join/v1"
+    ],
+    "audit source pin records": [
+      "proc://wellmanifest-scope/audit-source-pins/v1",
+      "proc://wellmanifest-scope/render-source-pin-audit-markdown/v1",
+      "proc://wellmanifest-urg/verify-external-source-index/v1",
+      "proc://wellmanifest-lifecycle/audit/compaction/v1",
+      "proc://wellmanifest-policy-dsl/audit-compaction/v1"
+    ]
+  },
+  "planfile_live_store_check": {
+    "planfile_dockuri_ops": 7,
+    "store_file_count": 1835,
+    "journal_count": 1516,
+    "sample_journals": [
+      {
+        "journal": "semcod/planfile/.planfile/.koru/runs/queue-20260930T222336Z-4006289.jsonl",
+        "valid": false,
+        "qualified_acceptances": 0,
+        "writes_live_store": false
+      },
+      {
+        "journal": "semcod/planfile/.planfile/.koru/runs/queue-20261001T000758Z-1808483.jsonl",
+        "valid": false,
+        "qualified_acceptances": 0,
+        "writes_live_store": false
+      },
+      {
+        "journal": "semcod/planfile/.planfile/.koru/runs/queue-20261001T012907Z-3367823.jsonl",
+        "valid": false,
+        "qualified_acceptances": 0,
+        "writes_live_store": false
+      },
+      {
+        "journal": "semcod/planfile/.planfile/.koru/runs/queue-20261001T024519Z-695886.jsonl",
+        "valid": false,
+        "qualified_acceptances": 0,
+        "writes_live_store": false
+      },
+      {
+        "journal": "semcod/planfile/.planfile/.koru/runs/queue-20261005T134626Z-381801.jsonl",
+        "valid": false,
+        "qualified_acceptances": 0,
+        "writes_live_store": false
+      }
+    ],
+    "writes_live_store": false,
+    "ledger_presence_equals_accepted": false,
+    "formally_accepted": 0
+  },
+  "scope_39_pin_audit": {
+    "evidence_files_found_live": 42,
+    "valid": true,
+    "status": "AUDITED",
+    "counts": {
+      "total_records": 83,
+      "unique_criterion_ids": 83,
+      "unique_file_refs": 42,
+      "ok_at_merge": 83,
+      "drift_or_mismatch": 0,
+      "hold_invalid_record": 0,
+      "fixture_checks_total": 222,
+      "fixture_checks_matched": 222,
+      "fixture_checks_mismatched": 0,
+      "accepted_granted": 0
+    },
+    "duplicate_criterion_ids": [],
+    "findings": [],
+    "report_digest": "sha256:7cdd863309db82c4205e9e8aa51bc32d33fde23d0a3c9735e04cdefc189fec8a",
+    "head_vs_merge_fixture_evolution_count": 8
+  },
+  "readback_efficiency_shadow": {
+    "bundles": {
+      "170610": {
+        "zip_name": "Atlas-r6.63-return-bundle-20261229-170610.zip",
+        "zip_bytes": 62430,
+        "zip_sha256": "7adb0002eef05802560558f2fcc09d176fa78e791df19fc5446f34cffc4d26b6",
+        "declared_scope": "scope://github.com/semcod/planfile",
+        "declared_audience": "owner",
+        "verify_valid": false,
+        "verify_status": "UNKNOWN",
+        "verify_findings": [
+          "incomplete_coverage"
+        ],
+        "file_count": 19,
+        "declared_base": "r6.62-164131Z",
+        "declared_revision": "20261229-165608Z",
+        "fresh_r663_track_files": [
+          "r663-tracks/all-564-urg-criterion-audit.json",
+          "r663-tracks/b0-b3-ur01-reused-proof.json",
+          "r663-tracks/b4-18-text-gaps-reused-proof.json",
+          "r663-tracks/b5-9group-qualified-not-deployed.json",
+          "r663-tracks/c0-c5-assessment.json",
+          "r663-tracks/cp28-envelope-reused-proof.json",
+          "r663-tracks/fabless-r663-proposals.json",
+          "r663-tracks/item1-urg-and-pin-audit.json",
+          "r663-tracks/lane-e-multi-agent-consolidated-readback.json",
+          "r663-tracks/p01-p05-urg-criterion-audit.json",
+          "r663-tracks/provenance-separation.json"
+        ],
+        "inherited_r660_refs": []
+      },
+      "171057": {
+        "zip_name": "Atlas-r6.63-return-bundle-20261229-171057.zip",
+        "zip_bytes": 53993,
+        "zip_sha256": "9edf41e04fc9771e08d0f44e56415b293b07ddd4218c7f61b5cd277ebd2e102d",
+        "declared_scope": "scope://github.com/semcod/planfile",
+        "declared_audience": "owner",
+        "verify_valid": false,
+        "verify_status": "UNKNOWN",
+        "verify_findings": [
+          "incomplete_coverage"
+        ],
+        "file_count": 17,
+        "declared_base": "r6.62-164131Z",
+        "declared_revision": "20261229-165608Z",
+        "fresh_r663_track_files": [
+          "r663-tracks/all-564-urg-criterion-audit.json",
+          "r663-tracks/c0-c5-assessment.json",
+          "r663-tracks/c5-scope40-triple-layer-309ops.json",
+          "r663-tracks/item1-urg-and-pin-audit.json",
+          "r663-tracks/lane-e-multi-agent-consolidated-readback.json",
+          "r663-tracks/p01-p05-urg-criterion-audit.json",
+          "r663-tracks/planfile683-raw-ur01.json",
+          "r663-tracks/urg26-text-gaps.md",
+          "r663-tracks/urg26-text-gaps.meta.json"
+        ],
+        "inherited_r660_refs": []
+      },
+      "172648": {
+        "zip_name": "Atlas-r6.63-return-bundle-20261229-172648.zip",
+        "zip_bytes": 58707,
+        "zip_sha256": "85d89c8a0d2a2ad60baffc57b0123b96f2c1898395268ff5177a569e4f3538b2",
+        "declared_scope": "scope://github.com/semcod/planfile",
+        "declared_audience": "owner",
+        "verify_valid": false,
+        "verify_status": "UNKNOWN",
+        "verify_findings": [
+          "incomplete_coverage"
+        ],
+        "file_count": 20,
+        "declared_base": "r6.62-164131Z",
+        "declared_revision": "20261229-165608Z",
+        "fresh_r663_track_files": [
+          "r663-tracks/all-564-urg-criterion-audit.json",
+          "r663-tracks/c0-c5-assessment.json",
+          "r663-tracks/c5-scope40-triple-layer-309ops.json",
+          "r663-tracks/item1-urg-and-pin-audit.json",
+          "r663-tracks/lane-e-multi-agent-consolidated-readback.json",
+          "r663-tracks/p01-p05-urg-criterion-audit.json",
+          "r663-tracks/package-verify.json",
+          "r663-tracks/planfile683-raw-ur01.json",
+          "r663-tracks/redaction-scan.json",
+          "r663-tracks/urg26-text-gaps.md",
+          "r663-tracks/urg26-text-gaps.meta.json",
+          "r663-tracks/validator-merge-proofs-r3.json"
+        ],
+        "inherited_r660_refs": []
+      }
+    },
+    "duplicate_check": {
+      "compared": [
+        "170610",
+        "170610"
+      ],
+      "sha_equal": true,
+      "classification": "DUPLICATE_IDENTICAL_ZIP"
+    },
+    "lineage_check": {
+      "compared": [
+        "170610",
+        "171057",
+        "172648"
+      ],
+      "distinct_zip_shas": 3,
+      "classification": "SEPARATE_LINEAGE_NEVER_STACK"
+    },
+    "wrong_base_check": {
+      "declared_base": "r6.62-164131Z",
+      "probe_base": "r6.00-invalid-base",
+      "match": false,
+      "classification": "HOLD_BASE_MISMATCH"
+    },
+    "fresh_vs_inherited": {
+      "bundle": "172648",
+      "fresh_r663_track_count": 12,
+      "inherited_r660_file_count": 0,
+      "inherited_r660_refs": []
+    },
+    "incremental_metrics": {
+      "from": "170610",
+      "to": "172648",
+      "added_count": 7,
+      "changed_count": 12,
+      "removed_count": 6,
+      "unchanged_count": 1,
+      "full_zip_bytes": 58707,
+      "full_uncompressed_bytes": 520126,
+      "delta_manifest_bytes": 2417,
+      "delta_uncompressed_payload_bytes": 519520,
+      "bytes_saved_vs_full_zip_manifest_only": 56290,
+      "reduction_pct_vs_full_zip_manifest_only": 95.88,
+      "duplicate_uploads": 0,
+      "merge_to_accepted_seconds": null,
+      "actual_accepted": 0
+    }
+  },
+  "preserved_foreign_worktrees": [
+    "semcod/planfile/ticket-360, ticket-437, ticket-452, ticket-469",
+    "wellmanifest/urg/ticket-007",
+    "wellmanifest/conversation-protocol/ticket-013",
+    "wellmanifest/validation-attestation/ticket-014, 017, 024, 025, 026",
+    "wellmanifest/scope/registry-dsl--verify-registry-compat",
+    "cotutorial/cotutorial/ticket-*"
+  ],
+  "report_26_markdown_receipt_check": {
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:2391466fc498a13441edec154e133f8a94cc73d1f05497f1495fd3761a259acc",
+    "index_digest": "sha256:74be282828c91c4a6df9243cf08d27dfc1534284330de8df619b22d0d03236cb",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "writes_live_store": false,
+    "ledger_presence_equals_accepted": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN",
+    "qualified_proposal_separated_from_deployed": true,
+    "canonical_and_expanded_kept_separate": true,
+    "autonomous_vs_manual_provenance_separated": true,
+    "zero_pin_drifts": true,
+    "evidence_bound_not_accepted": true,
+    "host_path_leak": false
+  }
+}
