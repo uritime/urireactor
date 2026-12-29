@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-126",
+  "summary": "Register nxdo_plan_adapter v0.2 callables in DockURI manifest with closed outputSchemas",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-126/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "43bbabe426581a0651c49972e222e9136a099080",
+    "targetBranch": "main",
+    "outcome": "Register adapt_nxdo_plan_to_ranking_report and qualify_nxdo_intent_risk_plan from src/urireactor/nxdo_plan_adapter.py as pure read-only operations with closed inputSchema and outputSchema contracts in operations/dockuri.json (8 -> 10 ops) without granting execution, acceptance, or production authority.",
+    "nonGoals": [
+      "Modifying src/urireactor/* or tests/* (tests prepared in ticket-125).",
+      "Granting execution, auto-import, LLM, acceptance, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Expose existing pure stdlib v0.2 adapter callables through closed Draft 2020-12 inputSchema and outputSchema contracts carrying strict non-authority const bounds.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Expose proc://uritime-urireactor/adapt-nxdo-plan-to-ranking-report/v1 and proc://uritime-urireactor/qualify-nxdo-intent-risk-plan/v1 in operations/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert operations/dockuri.json."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -q"
+        ],
+        "evidence": "Full unittest suite validates all 10/10 live outputs against Draft 2020-12 outputSchemas and rejects extra keys and forged authority flags."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh",
+          "wellman check"
+        ],
+        "evidence": "Managed checks report zero errors."
+      }
+    ]
+  }
+}

@@ -907,6 +907,357 @@
           }
         }
       }
+    },
+    {
+      "id": "adapt_nxdo_plan_to_ranking_report",
+      "name": "adapt_nxdo_plan_to_ranking_report",
+      "uri": "proc://uritime-urireactor/adapt-nxdo-plan-to-ranking-report/v1",
+      "desc": "Adapt a verified NXDO IntentRiskReport (v0.2, digest-bound observed_at and repository) and optional TaskPlan into a typed Reactor ranking_report without executing or mutating state.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/urireactor/nxdo_plan_adapter.py:adapt_nxdo_plan_to_ranking_report",
+      "tags": [
+        "urireactor",
+        "nxdo",
+        "adapter",
+        "v0.2",
+        "r669"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "intent_risk_report",
+          "grant_ref",
+          "repository",
+          "snapshot_digest",
+          "strategy_digest",
+          "policy_digest",
+          "observed_at"
+        ],
+        "properties": {
+          "intent_risk_report": {
+            "type": "object"
+          },
+          "task_plan": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "grant_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshot_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "strategy_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "policy_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "active_owners": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "backlog_states": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "status",
+          "findings",
+          "producer_digest",
+          "ranking_report",
+          "preserved_items",
+          "suppressed_duplicates",
+          "authority",
+          "llm_invoked",
+          "writes_live_store",
+          "auto_import",
+          "execution_allowed",
+          "grants_execution_authority",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {
+            "const": "uritime.urireactor/nxdo-plan-ranking-adapter/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "HOLD",
+              "UNKNOWN"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "producer_digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ranking_report": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "preserved_items": {
+            "type": "array"
+          },
+          "suppressed_duplicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "llm_invoked": {
+            "const": false
+          },
+          "writes_live_store": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
+        }
+      }
+    },
+    {
+      "id": "qualify_nxdo_intent_risk_plan",
+      "name": "qualify_nxdo_intent_risk_plan",
+      "uri": "proc://uritime-urireactor/qualify-nxdo-intent-risk-plan/v1",
+      "desc": "Adapt and qualify a verified NXDO IntentRiskReport (v0.2) and optional TaskPlan through proposal-only Reactor advisory readback without granting execution or acceptance authority.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/urireactor/nxdo_plan_adapter.py:qualify_nxdo_intent_risk_plan",
+      "tags": [
+        "urireactor",
+        "nxdo",
+        "adapter",
+        "readback",
+        "v0.2",
+        "r669"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "intent_risk_report",
+          "grant_ref",
+          "repository",
+          "snapshot_digest",
+          "strategy_digest",
+          "policy_digest",
+          "observed_at",
+          "now_utc"
+        ],
+        "properties": {
+          "intent_risk_report": {
+            "type": "object"
+          },
+          "task_plan": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "grant_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshot_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "strategy_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "policy_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "now_utc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "active_owners": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "backlog_states": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "prior_proposal_digests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prior_item_dedupe_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "adapter",
+          "readback",
+          "status",
+          "valid",
+          "findings",
+          "preserved_items",
+          "suppressed_duplicates",
+          "authority",
+          "llm_invoked",
+          "writes_live_store",
+          "auto_import",
+          "execution_allowed",
+          "grants_execution_authority",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "adapter": {
+            "type": "object"
+          },
+          "readback": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preserved_items": {
+            "type": "array"
+          },
+          "suppressed_duplicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "llm_invoked": {
+            "const": false
+          },
+          "writes_live_store": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
+        }
+      }
     }
   ]
 }
