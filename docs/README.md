@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.60 wave 2: Conversation Atlas #23 InterSystem labels/drift, URG #22 external tamper verifier, 17/564 EVIDENCE_BOUND, and Scope #34 DockURI readback](analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.md) ([JSON](analysis/atlas-r660-wave2-intersystem-labels-urg-22-and-scope-34-readback.report.json))
 - [Atlas r6.60 wave 1: CoTutorial #386 external index, URG #20/#21 join qualifier, Conversation Atlas #21/#22 InterSystem projection, and 6-repo Scope readback](analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.md) ([JSON](analysis/atlas-r660-wave1-cotutorial-386-urg-21-intersystem-and-scope-readback.report.json))
 - [Atlas r6.58 wave 3: Scope #33 live collector fix (COLLECTED), CoTutorial #385/#386, 16/564 EVIDENCE_BOUND, and 11-repo/58-op DockURI readback](analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.md) ([JSON](analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.report.json))
 - [Atlas r6.58 wave 2: 14/564 EVIDENCE_BOUND (saas-lifecycle#32, urireactor#77), 19/20 merge-commit pins, CoTutorial #384/#383, and Scope #28/#30 session continuity readback](analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.md) ([JSON](analysis/atlas-r658-wave2-fourteen-criteria-cotutorial-384-and-scope-session-readback.report.json))
