@@ -1,0 +1,310 @@
+{
+  "schema": "uritime.urireactor/atlas-r668-wave1-readback/v1",
+  "as_of": "2026-12-29T20:07:00Z",
+  "atlas_release": "r6.68",
+  "atlas_revision_timestamp_utc": "20261229-194633Z",
+  "base_revision": "c2def82412185f2cff5e65040f6215e03f038b9e",
+  "docs_prepare_plan_sha256": "1595058bcd374b1ce1edab657b247312b73ccf33ad17bdcd7063c5cae51cd103",
+  "document": {
+    "path": "docs/analysis/atlas-r668-wave1-cotutorial-flow-qualification-and-10schema-parity.md",
+    "sha256": "436dd6d78deca9c973d73654d4c09e3a0dc1b4fb1cb46c7cc8115787dcbed060",
+    "bytes": 13368
+  },
+  "cotutorial_ops": {
+    "cotutorial_source_head": "73214e615478e32d084334f299c7d79bbeac3608",
+    "installed_version": "0.12.0",
+    "installed_partitioned_flags_rc": 2,
+    "partitioned_9_repo_scan": {
+      "domain": "atlas-r668-wave1",
+      "repositories": 9,
+      "operations": 82,
+      "partition_count": 2,
+      "max_operations_cap": 64,
+      "max_operations_per_partition": 64,
+      "complete_union_verified": true,
+      "duplicate_uri_count": 0,
+      "missing_operation_count": 0,
+      "union_uri_digest": "sha256:b88f6fc0001d1d206c56c219bf9eab760ac86df42cee24a44bca3c0a73b5127d",
+      "partition_digest": "sha256:bb34fe8990f8a128ed7b04e50d4c8049464665e922a41cf0cdcf5c03e51b7658",
+      "authority": "advisory_only",
+      "production_gate": "HOLD",
+      "per_repo_ops": {
+        "apifit": 5,
+        "bottlenecks": 6,
+        "diagit": 6,
+        "planfile": 7,
+        "report": 8,
+        "urg": 21,
+        "uriprocess": 15,
+        "urireactor": 8,
+        "validation-attestation": 6
+      }
+    },
+    "wellman_gate_probe_plan_rc0": "8/8",
+    "decide_offline": {
+      "d1_flow_qual": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://cotutorial/twinerd/share-plan/v1",
+        "risk_score": 1,
+        "inner_status": "proposed",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": true,
+        "reason": null
+      },
+      "d2_manifest_10schema": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://lockerless/secrets/verify",
+        "risk_score": 3,
+        "inner_status": "blocked",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": false,
+        "reason": "POLICY-AUTONOMY-CONFIRM-GATE"
+      },
+      "d3_ur01_hold": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+        "risk_score": 1,
+        "inner_status": "proposed",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": true,
+        "reason": null
+      }
+    }
+  },
+  "parity_10schema": {
+    "schema_count": 10,
+    "schemas": [
+      "wellmanifest.urg/assessment-markdown/v1alpha1",
+      "wellmanifest.urg/criterion-evidence-file-audit-markdown/v1alpha1",
+      "wellmanifest.urg/criterion-evidence-gaps-markdown/v1alpha1",
+      "wellmanifest.urg/evidence-gaps-readback-markdown/v1alpha1",
+      "wellmanifest.urg/evidence-join-qualification-markdown/v1alpha1",
+      "wellmanifest.urg/external-source-index-verification-markdown/v1alpha1",
+      "wellmanifest.urg/gap-definition-markdown/v1alpha1",
+      "wellmanifest.urg/lifecycle-summary-markdown/v1alpha1",
+      "wellmanifest.urg/planfile-gap-priority-markdown/v1alpha1",
+      "wellmanifest.urg/text-gap-source-resolution-markdown/v1alpha1"
+    ],
+    "positive_passed": "23/23",
+    "source_fail_blocked_4way": "3/3",
+    "negative_rejected_4way": "15/15",
+    "all_4way_agree": true
+  },
+  "flow_qualification_8_cases": {
+    "schema_local_enum_historical": {
+      "status": "QUALIFIED",
+      "parity": "23/23 pos, 3/3 source FAIL, 15/15 neg across 4 validators / 10 schemas"
+    },
+    "nested_event_envelope": {
+      "status": "QUALIFIED_ISOLATED_SYNTHETIC",
+      "writes_live_store": false,
+      "real_ur01_status": "EVIDENCE_BOUND",
+      "wrapped": {
+        "valid": true,
+        "status": "PROJECTED"
+      },
+      "flat": {
+        "valid": true,
+        "status": "PROJECTED"
+      },
+      "nonce_mismatch": {
+        "valid": false,
+        "status": "HOLD",
+        "findings": [
+          "envelope_nonce_mismatch"
+        ]
+      }
+    },
+    "missing_or_expired_observation": {
+      "apifit_completeness": {
+        "decision": "incomplete",
+        "complete": false,
+        "auto_apply_allowed": false,
+        "grants_execution_authority": false,
+        "finding_codes": [
+          "P01-SCAN-COUNT-MISSING",
+          "P01-SNAPSHOT-INCOMPLETE",
+          "P01-DIAGIT-INCOMPLETE-FLAG-MISSING"
+        ]
+      },
+      "urireactor_stale": {
+        "status": "HOLD",
+        "findings": [
+          "stale_report"
+        ]
+      }
+    },
+    "known_semantically_equivalent_version": {
+      "unjustified_decision": "no_fit",
+      "justified_decision": "review_required",
+      "auto_apply_allowed": false,
+      "mappings": [
+        {
+          "from": "id",
+          "to": "id",
+          "key": "id"
+        },
+        {
+          "from": "status",
+          "to": "status",
+          "key": "status"
+        }
+      ],
+      "grants_execution_authority": false
+    },
+    "unknown_or_failed_business_state": {
+      "urireactor_unknown": {
+        "status": "HOLD",
+        "findings": [
+          "unknown_backlog_state"
+        ]
+      },
+      "source_fail_blocked_4way": "3/3"
+    },
+    "same_finding_different_snapshot": {
+      "snap1": {
+        "status": "QUALIFIED",
+        "counts": {
+          "proposed": 1,
+          "skipped_protected": 3,
+          "rejected": 0
+        }
+      },
+      "snap2": {
+        "status": "QUALIFIED",
+        "counts": {
+          "proposed": 0,
+          "skipped_protected": 4,
+          "rejected": 0
+        }
+      },
+      "grants_execution_authority": false
+    },
+    "incomplete_inventory": {
+      "bundle": "Atlas-r6.68-return-bundle-20261229-195200.zip",
+      "scope": "scope://github.com/semcod/planfile",
+      "audience": "owner",
+      "report_md_sha256": "3e10febb76f91ec93e601081e3ba853cf69c22260d1c8a4b3055a779f1784fb3",
+      "manifest_v2_document_sha256": "3e10febb76f91ec93e601081e3ba853cf69c22260d1c8a4b3055a779f1784fb3",
+      "manifest_v2_doc_sha_matches": true,
+      "report_strict": {
+        "status": "UNKNOWN",
+        "findings": [
+          "incomplete_coverage"
+        ]
+      },
+      "report_partial": {
+        "status": "PASS",
+        "findings": []
+      },
+      "va_strict": {
+        "status": "UNKNOWN",
+        "findings": [
+          "incomplete_coverage"
+        ]
+      },
+      "va_partial": {
+        "status": "PASS",
+        "findings": []
+      }
+    },
+    "pipeline_latency_missing_end": {
+      "duration_coverage": {
+        "parsed_records": 4,
+        "matching_logs": 4,
+        "other_kinds": 0,
+        "outside_prefix": 0,
+        "missing_bounds": 2,
+        "invalid_bounds": 0,
+        "measured": 2
+      },
+      "events": {
+        "runs": 2,
+        "operations": 1,
+        "busy_seconds": 5.0,
+        "lineage_edges": 0,
+        "top_operations": {
+          "atlas/publish": {
+            "runs": 2,
+            "total_s": 5.0,
+            "share": 1.0,
+            "p50_s": 2.0,
+            "p95_s": 3.0,
+            "failed": 0
+          }
+        }
+      }
+    }
+  },
+  "report_45": {
+    "schema": "wellmanifest.report/acceptance-conformance-markdown/v1",
+    "valid_status": "PASS",
+    "valid_ok": true,
+    "bad_codes": [
+      "RPT-ACCEPTANCE-SCHEMA-001"
+    ]
+  },
+  "va_31": {
+    "valid_findings": null,
+    "bad_findings": [
+      "urg_criterion_invalid"
+    ],
+    "valid_checks": {
+      "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1": [],
+      "wellmanifest.urg/criterion-evidence-gaps/v1alpha1": []
+    }
+  },
+  "r668_delta": {
+    "base_release": "r6.67",
+    "target_release": "r6.68",
+    "files_count": 20,
+    "removed_count": 0
+  },
+  "observed_concurrent_external_pr": {
+    "repository": "uritime/urireactor",
+    "pull_request": 102,
+    "ticket": "ticket-102",
+    "classification": "autonomous-validator-proof",
+    "head_sha": "d390f30ed063f3203ca57153992f7185ea506dc4",
+    "review_id": "PRR_kwDOWhxujc8AAAABhnPHRA",
+    "merge_commit": "f13f82668678e0acfec413ceda4741f9a8111bc6",
+    "merged_at": "2026-12-29T20:05:58Z",
+    "touched_by_this_session": false
+  },
+  "host_disk": {
+    "free_gib": 29,
+    "used_percent": 99
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:436dd6d78deca9c973d73654d4c09e3a0dc1b4fb1cb46c7cc8115787dcbed060",
+    "index_digest": "sha256:ec85f36bc21a78edab0c34de625d9f17e62e515849296d3feffc39f3d2aa862c",
+    "verdict_digest": "b701ee6c9a84b65881dea0c28cb99b81f5d07f7ec48a8fbf063afefcc78cdb89",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
