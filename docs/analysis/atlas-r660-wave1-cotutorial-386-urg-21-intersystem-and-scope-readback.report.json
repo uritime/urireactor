@@ -1,0 +1,424 @@
+{
+  "schema": "uritime.urireactor/atlas-r660-wave1-readback/v1",
+  "as_of": "2026-12-29T15:46:00Z",
+  "atlas_release": "r6.60",
+  "base_revision": "611afb9ad66f8d243d429387a2d2df11809de1e8",
+  "docs_prepare_plan_sha256": "4495adf1c208caf9a44f7b821612ffeb76b2d558ca76a6db4cbbcbaa5efb8a1d",
+  "new_canonical_atlas_ids": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "component_revisions": {
+    "cotutorial/cotutorial": "7aa8d7135c1b75426512d76535143189838745bb",
+    "wellmanifest/urg": "c7f8663",
+    "wellmanifest/conversation-atlas": "c4cd74f",
+    "wellmanifest/scope": "5e6ec895bb55f69f0c291304f678d35f385178aa",
+    "wellmanifest/report": "13aacd6"
+  },
+  "urg_audit": {
+    "p01_p05": {
+      "counts": {
+        "total": 89,
+        "evidence_bound": 5,
+        "unknown": 84,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 25,
+        "by_file_status": {
+          "ABSENT_FILE": 7,
+          "MISSING_REF": 4,
+          "NON_JSON_EVIDENCE": 9,
+          "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 2,
+          "VALID_JSON_BOUND": 3
+        }
+      },
+      "report_digest": "sha256:e7e139293cd78b6aac436a78127f0cc092c95200120b45fbdbe961d57018969b",
+      "report_issues": [],
+      "dockuri_findings": []
+    },
+    "all_564": {
+      "counts": {
+        "total": 564,
+        "evidence_bound": 16,
+        "unknown": 548,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 256,
+        "by_file_status": {
+          "ABSENT_FILE": 134,
+          "MISSING_REF": 94,
+          "NON_JSON_EVIDENCE": 13,
+          "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 3,
+          "VALID_JSON_BOUND": 12
+        }
+      },
+      "report_digest": "sha256:b632859e54c3271f2b969b2e14a3848e4323489399012ce8152a8d96bedb182c",
+      "report_issues": [],
+      "dockuri_findings": []
+    }
+  },
+  "hist_disk_matches": {
+    "wellmanifest/uriprocess/docs/evidence/PR-12.json": {
+      "urg_local_sha12": "b4d96b269290",
+      "disk_sha12": "b4d96b269290",
+      "matches_disk": true
+    },
+    "wellmanifest/dsl/docs/evidence/PR-58.json": {
+      "urg_local_sha12": "6e2e6b8d9937",
+      "disk_sha12": "2bc0a091f974",
+      "matches_disk": false
+    },
+    "wellmanifest/policy-dsl/docs/evidence/PR-46.json": {
+      "urg_local_sha12": "ed2bd2f5b775",
+      "disk_sha12": "ed2bd2f5b775",
+      "matches_disk": true
+    }
+  },
+  "cotutorial_386_external_cli": {
+    "clean": {
+      "total": 89,
+      "unique_cids": 89,
+      "bound": 5,
+      "unknown": 84,
+      "accepted": 0,
+      "all_refs_and_hashes_and_actors_populated": true
+    },
+    "neg_tests": {
+      "neg_version_mismatch": {
+        "rejected": true,
+        "mode": "raised_value_error",
+        "error": "urg_audit:version"
+      },
+      "neg_sha_tamper_valid_hex64": {
+        "rejected": true,
+        "mode": "raised_value_error",
+        "error": "urg_audit:evidence_digest"
+      },
+      "neg_ref_mismatch": {
+        "rejected": true,
+        "mode": "raised_value_error",
+        "error": "urg_audit:evidence_ref"
+      },
+      "neg_digest_tamper": {
+        "rejected": true,
+        "mode": "raised_value_error",
+        "error": "urg_audit:report_digest"
+      },
+      "neg_missing_evidence_file": {
+        "rejected": true,
+        "mode": "raised_value_error",
+        "error": "urg_audit:evidence_digest"
+      },
+      "neg_duplicate_task_audit": {
+        "rejected": true,
+        "mode": "raised_value_error",
+        "error": "urg_audit:duplicate_task_ref"
+      }
+    }
+  },
+  "compare_windows_383_386": {
+    "positive_progression": {
+      "before_count": 89,
+      "after_count": 89,
+      "matched_count": 89,
+      "added_count": 0,
+      "removed_count": 0,
+      "same_cohort": true,
+      "matched_cohort_deltas": {
+        "accepted_delta": 0,
+        "wip_delta": 2,
+        "stage_advancements": 2,
+        "stage_regressions": 0
+      },
+      "before_lead_time_valid_count": 0,
+      "after_lead_time_valid_count": 0
+    },
+    "positive_status": "COMPARABLE",
+    "negative_regression": {
+      "before_count": 89,
+      "after_count": 89,
+      "matched_count": 89,
+      "added_count": 0,
+      "removed_count": 0,
+      "same_cohort": true,
+      "matched_cohort_deltas": {
+        "accepted_delta": 0,
+        "wip_delta": -2,
+        "stage_advancements": 0,
+        "stage_regressions": 2
+      },
+      "before_lead_time_valid_count": 0,
+      "after_lead_time_valid_count": 0
+    },
+    "negative_status": "COMPARABLE"
+  },
+  "urg_20_21_join_qualifier": {
+    "local_ok": {
+      "valid": false,
+      "findings": [
+        "scope_mismatch"
+      ]
+    },
+    "all_564_ok": {
+      "valid": true,
+      "findings": []
+    },
+    "neg_digest": {
+      "valid": false,
+      "findings": [
+        "scope_mismatch",
+        "file_digest_mismatch"
+      ]
+    },
+    "neg_version": {
+      "valid": false,
+      "findings": [
+        "scope_mismatch",
+        "criterion_version_mismatch"
+      ]
+    },
+    "neg_duplicate": {
+      "valid": false,
+      "findings": [
+        "scope_mismatch",
+        "duplicate_criterion_id"
+      ]
+    },
+    "local_ok_exact_scope": {
+      "expected_scope": "r657-p01-p05",
+      "valid": true,
+      "status": "QUALIFIED",
+      "unique_criteria": 89,
+      "evidence_bound": 3,
+      "unknown": 86,
+      "conflict": 0,
+      "accepted": 0,
+      "extra_task_only_rows": 0,
+      "findings": [],
+      "report_digest": "sha256:1b6b86c3e532002997649663ea8cf02a6c4177cb785ce6281a439dfade895027"
+    }
+  },
+  "conversation_atlas_21_22_intersystem": {
+    "valid": true,
+    "status": "QUALIFIED",
+    "cross_repo_shared_paths": [
+      {
+        "rel_path": "docs/README.md",
+        "repos": [
+          "uritime/urireactor",
+          "wellmanifest/scope"
+        ],
+        "distinct_byte_digests": 2,
+        "status": "QUALIFIED_DISTINCT_REPOS"
+      }
+    ],
+    "permutation_invariant": true,
+    "md_bytes": 688,
+    "md_sha256": "3b4c98a716af91900170639eb36f6ed4f400517095e57a2ab81369eef960aead",
+    "production_gate": "HOLD",
+    "report_26_verdict": {
+      "valid": true,
+      "status": "PASS",
+      "findings": []
+    },
+    "neg_probes": {
+      "one_repo_collision": {
+        "valid": false,
+        "status": "HOLD",
+        "findings": [
+          "same_repo_path_byte_conflict"
+        ]
+      },
+      "unapproved": {
+        "valid": false,
+        "status": "HOLD",
+        "findings": [
+          "unapproved_static_input"
+        ]
+      },
+      "traversal": {
+        "valid": false,
+        "status": "HOLD",
+        "findings": [
+          "artifact_path_traversal_forbidden"
+        ]
+      },
+      "digest_mismatch": {
+        "valid": false,
+        "status": "HOLD",
+        "findings": [
+          "input_digest_mismatch"
+        ]
+      }
+    }
+  },
+  "scope_6repo_session_continuity": {
+    "per_repo": {
+      "uritime/urireactor": {
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 66,
+        "leases_skipped": 64,
+        "snapshots": 2,
+        "findings": [],
+        "production_gate": "HOLD"
+      },
+      "wellmanifest/saas-lifecycle": {
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 7,
+        "leases_skipped": 4,
+        "snapshots": 3,
+        "findings": [],
+        "production_gate": "HOLD"
+      },
+      "wellmanifest/scope": {
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 26,
+        "leases_skipped": 26,
+        "snapshots": 0,
+        "findings": [],
+        "production_gate": "HOLD"
+      },
+      "wellmanifest/urg": {
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 19,
+        "leases_skipped": 17,
+        "snapshots": 2,
+        "findings": [],
+        "production_gate": "HOLD"
+      },
+      "wellmanifest/report": {
+        "valid": false,
+        "status": "HOLD",
+        "leases_scanned": 17,
+        "leases_skipped": 14,
+        "snapshots": 2,
+        "findings": [
+          "host_path_leak",
+          "invalid_lease_record"
+        ],
+        "production_gate": "HOLD"
+      },
+      "wellmanifest/conversation-atlas": {
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 22,
+        "leases_skipped": 20,
+        "snapshots": 2,
+        "findings": [],
+        "production_gate": "HOLD"
+      }
+    },
+    "total_snapshots": 11,
+    "combined": {
+      "valid": true,
+      "covered_repos": [
+        "uritime/urireactor",
+        "wellmanifest/conversation-atlas",
+        "wellmanifest/report",
+        "wellmanifest/saas-lifecycle",
+        "wellmanifest/urg"
+      ],
+      "findings": [
+        "stale_snapshot_unknown"
+      ],
+      "non_monotonic_present": false,
+      "recommendations": [
+        {
+          "proposal_id": "atlas-r660-w1-urireactor-080",
+          "repo": "uritime/urireactor",
+          "ticket_ref": "ticket-080",
+          "recommendation": "REVIEW_UNKNOWN",
+          "reason": "stale_or_unknown_snapshot_lease_preserved"
+        }
+      ],
+      "production_gate": "HOLD"
+    },
+    "md_byte_identical": true,
+    "md_bytes": 1154,
+    "md_sha256": "8cbfe7a63eba3dbdd49106da1081586774b9cdcabc26b23ff080a45a0dffed94",
+    "report_finding_detail": "wellmanifest/report ticket-001--report-manifest.json (wellmanifest.change-lease/v1) contains a real legacy host path inside worktreeId; collector correctly rejects fail-closed."
+  },
+  "evidence_22_file_merge_commit_audit": {
+    "total_files": 22,
+    "unique_criterion_ids": 36,
+    "duplicate_criterion_ids": 0,
+    "ok_at_merge": 21,
+    "drifts": [
+      {
+        "evidence_file": "wellmanifest/policy-dsl/docs/evidence/PR-45.json",
+        "fixture_path": "tests/test_validation_path.py",
+        "pinned_sha12": "4501a9467671",
+        "merge_commit_sha12": "ef2d589144a1"
+      }
+    ]
+  },
+  "dockuri_11repo_catalog": {
+    "repo_count": 11,
+    "total_ops": 58,
+    "per_repo": {
+      "wellmanifest/report": 8,
+      "wellmanifest/urg": 9,
+      "wellmanifest/uriprocess": 9,
+      "wellmanifest/validation-attestation": 0,
+      "wellmanifest/conversation-atlas": 6,
+      "wellmanifest/saas-lifecycle": 6,
+      "wellmanifest/twin-lifecycle": 4,
+      "wellmanifest/lifecycle": 0,
+      "wellmanifest/scope": 8,
+      "wellmanifest/llm": 4,
+      "wellmanifest/uribench": 4
+    },
+    "queries": {
+      "qualify evaluations task audit join": [
+        "proc://wellmanifest-urg/qualify-evidence-join/v1",
+        "proc://wellmanifest-urg/audit-criterion-evidence-files/v1",
+        "proc://wellmanifest-uriprocess/qualify-synthetic-invocations/v1",
+        "proc://wellmanifest-report/validate-report-v2/v1",
+        "proc://wellmanifest-report/build-return-bundle-manifest/v1"
+      ],
+      "intersystem artifact projection": [
+        "proc://wellmanifest-report/validate-markdown-artifact-receipt/v1",
+        "proc://wellmanifest-conversation-atlas/project-intersystem-artifacts/v1",
+        "proc://wellmanifest-report/validate-report-v2/v1",
+        "proc://wellmanifest-report/build-return-bundle-manifest/v1",
+        "proc://wellmanifest-report/verify-return-bundle-zip/v1"
+      ],
+      "session metadata continuity": [
+        "proc://wellmanifest-scope/evaluate-session-continuity/v1",
+        "proc://wellmanifest-scope/collect-local-session-metadata/v1",
+        "proc://wellmanifest-report/validate-report-v2/v1",
+        "proc://wellmanifest-report/build-return-bundle-manifest/v1",
+        "proc://wellmanifest-report/verify-return-bundle-zip/v1"
+      ]
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:90a582fa115f3d3072880becddd47a50a8ded6ae521289ffa904db4f88f9b8a0",
+    "index_digest": "sha256:a5ed0d399f9eac9761a908efe38b6927fec4a0824a928cdae4113c6c8ea95f8b",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "evidence_bound_not_accepted": true,
+    "accepted_count": 0,
+    "new_canonical_atlas_ids": 0,
+    "host_path_leak": false
+  }
+}
