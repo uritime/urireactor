@@ -1,0 +1,37 @@
+{
+  "authority": "advisory_only",
+  "excluded_future_commits": 0,
+  "excluded_out_of_window_commits": 0,
+  "findings": [],
+  "intent_version": "intent/v1",
+  "mutates_owners": false,
+  "mutates_tickets": false,
+  "observed_at": "2026-12-29T22:00:00Z",
+  "preserved_items": [
+    "DEMO-2:ACTIVE"
+  ],
+  "provider_digests": {
+    "urg": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "provider_statuses": {
+    "urg": "VERIFIED"
+  },
+  "recommendations": [
+    {
+      "bound_provider_digests": {
+        "urg": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "dedupe_key": "demo:1",
+      "reasons": [],
+      "status": "READY",
+      "ticket_ref": "DEMO-1"
+    }
+  ],
+  "report_digest": "sha256:02512adf393eb236c3d70025ad6721149a57404fd10c857b98d50ba434a27081",
+  "report_status": "READY",
+  "repository": "semcod/demo",
+  "schema": "nxdo.intent-regression-risk-preview/v0.2",
+  "suppressed_duplicates": [],
+  "ticket_id": "DEMO-0",
+  "visible_commit_count": 0
+}
