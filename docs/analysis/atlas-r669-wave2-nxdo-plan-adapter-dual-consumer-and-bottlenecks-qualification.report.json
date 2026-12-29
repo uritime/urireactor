@@ -1,0 +1,381 @@
+{
+  "schema": "uritime.urireactor/atlas-r669-wave2-3-qualification-readback/v1",
+  "as_of": "2026-12-29T22:55:00Z",
+  "atlas_release": "r6.69",
+  "release_timestamp_utc": "2026-12-29T22:29:27Z",
+  "supersedes": "2026-12-29T21:58:19Z",
+  "base_revision": "9fef082d2c414dac88e7e4185d452420db7393f7",
+  "document": {
+    "path": "docs/analysis/atlas-r669-wave2-nxdo-plan-adapter-dual-consumer-and-bottlenecks-qualification.md",
+    "sha256": "04fe8ab1eca446c639b4eac1d85954953b03419d4e64a6fae5c559adb542ecfd",
+    "bytes": 11352
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:04fe8ab1eca446c639b4eac1d85954953b03419d4e64a6fae5c559adb542ecfd",
+    "index_digest": "sha256:be803d04778f4a6cbc6bdae25ac8bbf49f5198e9371141e02ae5eac7dd209c3c",
+    "section_count": 9,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r669-wave2-nxdo-plan-adapter-dual-consumer-and-bottlenecks-qualification",
+    "revision": "9fef082d2c414dac88e7e4185d452420db7393f7",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 9,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "c9a958494e2b2589c4848dc258992e8ddc2bfae8e7f226663905eba2a5925149",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "tree_integrity": {
+    "full_inventory_ok": 8018,
+    "full_inventory_total": 8018,
+    "full_inventory_missing": 0,
+    "full_inventory_mismatch": 0,
+    "delta_files_ok": 13,
+    "delta_files_total": 13,
+    "delta_files_mismatch": 0,
+    "r669_inventory_file_sha256_matches_delta": true
+  },
+  "urireactor_pr119": {
+    "pr": 119,
+    "head_sha": "9520649bbf3fb7f8b06b8790178eaebb06bdc545",
+    "merge_commit": "9fef082d2c414dac88e7e4185d452420db7393f7",
+    "approval_id": "6552399178",
+    "actor": "ifuri-validator-agent[bot]",
+    "tests_passed": 415,
+    "tests_skipped": 49
+  },
+  "reactor_qualification_matrix": {
+    "row_1_complete_fresh_evidence": {
+      "status": "PASS",
+      "readback_status": "QUALIFIED",
+      "counts": {
+        "proposed": 1,
+        "skipped_protected": 3,
+        "rejected": 0
+      },
+      "producer_digest": "sha256:469d8f1b517931acb0794523431c3b623f5c22e09b33f2cafe82e135ddc2c4b7",
+      "markdown_valid": true,
+      "source_reasons_count": 4,
+      "inferred_notes": [
+        "task_plan:urireactor:#1:Check typed readback receipt"
+      ],
+      "duplicate_records": 0
+    },
+    "row_2_missing_stale_malformed_untrusted": {
+      "status": "PASS",
+      "missing_urg": {
+        "status": "UNKNOWN",
+        "findings": [
+          "intent_risk_report_unknown"
+        ]
+      },
+      "stale_apifit": {
+        "status": "HOLD",
+        "findings": [
+          "intent_risk_report_hold"
+        ],
+        "nxdo_findings": [
+          "stale_provider_evidence:apifit"
+        ]
+      },
+      "bad_oid_41": {
+        "status": "HOLD",
+        "findings": [
+          "intent_risk_report_hold"
+        ],
+        "nxdo_findings": [
+          "invalid_object_id"
+        ]
+      },
+      "tampered_digest": {
+        "status": "HOLD",
+        "findings": [
+          "intent_risk_digest_mismatch"
+        ]
+      },
+      "authority_escalation": {
+        "status": "HOLD",
+        "findings": [
+          "authority_escalation_detected"
+        ]
+      }
+    },
+    "row_3_protected_and_repeated_recommendation": {
+      "status": "PASS",
+      "active_owner_counts": {
+        "proposed": 0,
+        "skipped_protected": 4,
+        "rejected": 0
+      },
+      "snapshot_1_counts": {
+        "proposed": 1,
+        "rejected": 0,
+        "skipped_protected": 3
+      },
+      "identical_replay": {
+        "status": "DUPLICATE_PROPOSAL",
+        "suppressed_duplicate": true
+      },
+      "snapshot_2_changed_counts": {
+        "proposed": 0,
+        "rejected": 0,
+        "skipped_protected": 4
+      },
+      "snapshot_2_duplicate_reason_count": 1,
+      "duplicate_records": 0
+    },
+    "row_4_corrected_same_id_and_concurrent_submission": {
+      "status": "REFERENCED_PRIOR_WAVE1_P0B",
+      "p0b_reference": {
+        "evidence_ref": "r669-wave1/p0-autonomy-3way-qualification.json",
+        "keys": [
+          "acceptance_granted",
+          "grants_execution_authority",
+          "installed_vs_source_provenance",
+          "production_gate",
+          "scenarios",
+          "schema",
+          "sources",
+          "writes_live_store"
+        ],
+        "passed_count": null,
+        "total_scenarios": null,
+        "all_passed": null,
+        "grants_dispatch_authority": null
+      }
+    },
+    "row_5_missing_native_tool_or_skipped_comparison": {
+      "status": "NOT_RUN",
+      "live_oqllm": "NOT_RUN",
+      "live_models_b5": "NOT_RUN",
+      "native_conversation_integration": "NOT_RUN",
+      "installed_vs_source_drift": [
+        "nxdo pyenv shim ModuleNotFoundError vs source e328ad9 (ran via .venv/bin/python)",
+        "cotutorial 0.12.0[wheel] PARITY_BLOCKED vs source c3c8a0e",
+        "wellman 0.29.1 missing intake subcommand vs source ecb57ca"
+      ]
+    }
+  },
+  "dual_consumer_replay": {
+    "producer_schema": "wellmanifest.urg/evidence-record-markdown/v1alpha1",
+    "producer_evidence_digest": "sha256:251cc32a65286bab6b5abb318be821b0ddcd95d0e0cfad762b66bcc1d39dcece",
+    "producer_markdown_digest": "sha256:75e7b97663f18dc3e3b7bd9ad49194d46ccb247895f53990c6b400c246ebd8c7",
+    "all_cases_exact_parity": true,
+    "cases": {
+      "positive": {
+        "report_findings": [],
+        "va_findings": [],
+        "exact_parity": true
+      },
+      "tampered_markdown": {
+        "report_findings": [
+          "urg_markdown_digest_mismatch"
+        ],
+        "va_findings": [
+          "urg_markdown_digest_mismatch"
+        ],
+        "exact_parity": true
+      },
+      "wrong_schema": {
+        "report_findings": [
+          "urg_markdown_receipt_invalid"
+        ],
+        "va_findings": [
+          "urg_markdown_receipt_invalid"
+        ],
+        "exact_parity": true
+      },
+      "authority_escalation": {
+        "report_findings": [
+          "urg_markdown_receipt_invalid"
+        ],
+        "va_findings": [
+          "urg_markdown_receipt_invalid"
+        ],
+        "exact_parity": true
+      },
+      "hygiene_leak": {
+        "report_findings": [
+          "host_path_leak",
+          "secret_pattern_detected"
+        ],
+        "va_findings": [
+          "host_path_leak",
+          "secret_pattern_detected"
+        ],
+        "exact_parity": true
+      }
+    }
+  },
+  "apifit_57": {
+    "commit": "43e80dbd57d02ce16bc44a437031e7acc9073c0c",
+    "dockuri_ops_count": 6,
+    "all_ops_closed": true,
+    "has_evaluate_compat_gate": true,
+    "match_rc": 0,
+    "match_decision": "pass",
+    "match_digest": "sha256:e614b812581175df2b17930aaa9f2060172cefd1037a6a22c737419800b0b015",
+    "drift_rc": 1,
+    "drift_decision": "block",
+    "drift_digest": "sha256:2a4fd01251a5415a1a4e00d20a1d02a18cf0f08e2d9f1ccb280b10759ddc41bf",
+    "drift_mismatches_caught": 1
+  },
+  "bottlenecks_urg_blocking_stage": {
+    "sources": {
+      "semcod/bottlenecks": "6c65895d2d5edc2574266526ab969dbb8b0ebe66",
+      "wellmanifest/urg": "41dfb7a86b710bca68f48363b525510a48d46492",
+      "wellmanifest/uriprocess": "e9b775f6d57d6a2b8facf197fa26f8aa0b3f4abd"
+    },
+    "findings_count": 1,
+    "finding_kinds": [
+      "waiting_input"
+    ],
+    "finding_domains": [
+      "pipeline"
+    ],
+    "fixture_blobs_match": true,
+    "earliest_blocking_stage": "independent_reviewer_decision_and_native_store_authorization",
+    "ur01_formal_status": "UNACCEPTED"
+  },
+  "cotutorial_24repo_207op": {
+    "cotutorial_head": "c3c8a0e1d5604f672b2e8f9e45b0aebf9b5f5e4b",
+    "runtime_parity_verdict": "PARITY_BLOCKED",
+    "runtime_parity_drifts": [
+      {
+        "field": "manifestSha256",
+        "installed": null,
+        "kind": "unknown_manifestSha256",
+        "source": "eae9bab8f4baec17b162756c5b1e0db12864a4ce331afcb6d29202477a2f7500"
+      },
+      {
+        "field": "cliFlags",
+        "installed": [],
+        "kind": "cli_flags_mismatch",
+        "source": [
+          "--domain-name",
+          "--markdown",
+          "--max-operations-per-partition",
+          "--partitioned"
+        ]
+      }
+    ],
+    "registry": {
+      "keys": [
+        "acceptanceGranted",
+        "authority",
+        "autoImport",
+        "completeUnionVerified",
+        "domain",
+        "duplicateUriCount",
+        "executionAllowed",
+        "generatedAt",
+        "maxOperationsCap",
+        "maxOperationsPerPartition",
+        "missingOperationCount",
+        "nonClosedOperations",
+        "outputSchemaSummary",
+        "partitionCount",
+        "partitionDigest",
+        "partitions",
+        "productionGate",
+        "schema",
+        "totalOperations",
+        "totalRepositories",
+        "unionUriDigest"
+      ],
+      "total_operations": 207,
+      "partition_count": 4,
+      "partition_ops": {
+        "atlas-r669-wave3:part-01": 62,
+        "atlas-r669-wave3:part-02": 64,
+        "atlas-r669-wave3:part-03": 63,
+        "atlas-r669-wave3:part-04": 18
+      },
+      "complete_union_verified": true,
+      "duplicate_uri_count": 0,
+      "output_schema_summary": {
+        "total": 207,
+        "closed": 199,
+        "openObject": 3,
+        "openArray": 1,
+        "bareObject": 4,
+        "missing": 0
+      },
+      "union_uri_digest": "sha256:51296ecdeb112cd54692c10f13ad92096a544acfab7fa7fcf560a0ec5cb79d16",
+      "partition_digest": "sha256:081d26a0444207b50405c93a186b35cb21011ee882d960bc2cce6a596e8d21f4"
+    },
+    "strict_manifest_audit": {
+      "core_10_ops": 112,
+      "core_10_closed": 112,
+      "all_24_ops": 203,
+      "all_24_closed": 195,
+      "all_24_closed_pct": 96.1,
+      "all_24_recursive_closed": 72,
+      "all_24_recursive_closed_pct": 35.5,
+      "all_24_repos_100pct": 22,
+      "strict_non_closed_uris": [
+        "proc://wellmanifest-conversation-protocol/calibrate-forecast/v1",
+        "proc://wellmanifest-conversation-protocol/evaluate-exchange-lifecycle/v1",
+        "proc://wellmanifest-conversation-protocol/project-moderation-view/v1",
+        "proc://wellmanifest-conversation-protocol/project-view/v1",
+        "proc://wellmanifest-docs/check-repository/v1",
+        "proc://wellmanifest-docs/complete-delivery/v1",
+        "proc://wellmanifest-docs/prepare-delivery/v1",
+        "proc://wellmanifest-docs/validate-readiness-receipt/v1"
+      ],
+      "cotutorial_non_closed_uris": [
+        "proc://wellmanifest-conversation-protocol/calibrate-forecast/v1",
+        "proc://wellmanifest-conversation-protocol/evaluate-exchange-lifecycle/v1",
+        "proc://wellmanifest-conversation-protocol/project-moderation-view/v1",
+        "proc://wellmanifest-conversation-protocol/project-view/v1",
+        "proc://wellmanifest-docs/check-repository/v1",
+        "proc://wellmanifest-docs/complete-delivery/v1",
+        "proc://wellmanifest-docs/prepare-delivery/v1",
+        "proc://wellmanifest-docs/validate-readiness-receipt/v1"
+      ],
+      "non_closed_uri_set_exact_match": true
+    },
+    "wellman_gate_probe": {
+      "total": 21,
+      "ok": 21
+    },
+    "decisions_wave2": {
+      "total": 3,
+      "rc_zero_count": 3
+    },
+    "decisions_wave3": {
+      "total": 3,
+      "rc_zero_count": 3
+    }
+  },
+  "invariants": {
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "new_canonical_ids": 0,
+    "formal_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
