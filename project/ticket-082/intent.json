@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-082",
+  "summary": "record atlas r6.60 wave 3 gitev gesture-control scope-35 and dockuri readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-082/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.md",
+    "docs/analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "880f21c99c5c7788a091f9bcd19ee8d820ca74d5",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.60 Wave 3 verified readback: semcod/gitev#122 (D-112-8751, gv-01 & adopt-04), wellmanifest/gesture-control#18 (D-018-4276, gc-01..gc-03), URG ALL-564 canonical (25/564 EVIDENCE_BOUND) and expanded (56/564 EVIDENCE_BOUND) kept separate, 33-file merge_commit pin audit (32/33 OK_AT_MERGE, 56 unique IDs, 0 duplicates), wellmanifest/scope#35 independent acceptance qualifier live verification, and 14-repo/97-op multi-path DockURI catalog with 0 bare-ID collisions and 3/3 top-1 narrow_choices routing hits.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json linked from docs/README.md, keeping canonical and expanded ALL-564 scopes separate, EVIDENCE_BOUND != ACCEPTED, and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r660-wave3-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.md",
+            "docs/analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r660-wave3-gitev-gesture-control-scope-35-and-dockuri-readback.md"
+      }
+    ]
+  }
+}
