@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.64 wave 1: Planfile DockURI #686 (7 ops), 59-manifest/9-group fleet split (314 ops, max 48/64), 42/42 ZERO-DRIFT pin audit, and READBACK-EFFICIENCY shadow test](analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.md) ([JSON](analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.report.json))
 - [Atlas r6.63 wave 1: Planfile read-only acceptance readback (#684), full-fleet 59-manifest/9-group split (310 ops, max 48/64), 41/41 ZERO-DRIFT pin audit, and Fabless advisory proposals](analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.md) ([JSON](analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.report.json))
 - [Atlas r6.62-164131Z wave 3: bounded domain catalog split (scope#40), B4 3/18 alternative sources (urg#24), 39/39 ZERO-DRIFT pin audit, and 15-repo/107-op DockURI readback](analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.md) ([JSON](analysis/atlas-r662-wave3-catalog-split-b4-text-gaps-and-107-op-readback.report.json))
 - [Atlas r6.62 wave 2: ZERO-DRIFT 39/39 v1alpha1 pin audit (212/212 fixtures), personauth/docs#23, planfile#682 (106 DockURI ops), and 7695/7695 full r6.62 readback](analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.md) ([JSON](analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.report.json))

@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-087",
+  "summary": "record atlas r6.64 wave 1 planfile dockuri readback efficiency and fleet split",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-087/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.md",
+    "docs/analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "da3478ca1578fd978901a36e01bcec27b0b900a5",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.64 (20261229-171633Z) wave 1 verified readback: 7865/7865 full inventory OK, semcod/planfile#686 (autonomous-validator-proof, 7th DockURI op project_criterion_acceptances), live full-fleet C5/B5 59-manifest/9-group split (314 ops, max 48/64, QUALIFIED_9_GROUPS_READ_ONLY vs UNDEPLOYED_STILL_4_DOMAIN_UNSPLIT 66/64), CoTutorial #387/#388 partitioned check, 4/4 top-1 narrow_choices hits, live 42/42 ZERO-DRIFT pin audit (83/83 OK_AT_MERGE, 222/222 fixtures matched, 8 HEAD evolutions), and first local READBACK-EFFICIENCY.md shadow test on r6.63 bundles (170610/171057/172648, 95.88% manifest-only reduction).",
+    "nonGoals": [
+      "Modifying src/*, tests/*, .planfile/* live store files, or foreign worktrees.",
+      "Creating a new transport/framework, activating a live store writer, creating canonical Atlas IDs, or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json (Report #26 receipt check PASS [] / tampered FAIL) linked from docs/README.md, keeping qualified vs deployed, canonical vs expanded, and autonomous-validator-proof vs manual-owner-override strictly separate with production_gate: HOLD.",
+      "components": [
+        {
+          "name": "atlas-r664-wave1-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.md",
+            "docs/analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r664-wave1-planfile-dockuri-readback-efficiency-and-fleet-split.md"
+      }
+    ]
+  }
+}
