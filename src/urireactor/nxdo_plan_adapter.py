@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Minimal pure-stdlib adapter from NXDO IntentRiskReport + TaskPlan to Reactor readback.
 
-Bridges native ``semcod/nxdo`` ``IntentRiskReport`` (``nxdo.intent-regression-risk-preview/v0.1``)
+Bridges native ``semcod/nxdo`` ``IntentRiskReport`` (``nxdo.intent-regression-risk-preview/v0.2``)
 and optional ``TaskPlan`` to the typed ``ranking_report`` contract consumed by
 ``urireactor.nxdo_advisory_readback.qualify_nxdo_advisory_proposal``.
 
@@ -19,6 +19,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -28,14 +29,22 @@ from urireactor.nxdo_advisory_readback import (
     _add_finding,
     _is_nonempty_str,
     _normalize_digest,
+    _parse_utc,
     _scan_payload,
     qualify_nxdo_advisory_proposal,
 )
 
-NXDO_INTENT_RISK_SCHEMA = "nxdo.intent-regression-risk-preview/v0.1"
+NXDO_INTENT_RISK_SCHEMA = "nxdo.intent-regression-risk-preview/v0.2"
 NXDO_PLAN_ADAPTER_SCHEMA = "uritime.urireactor/nxdo-plan-ranking-adapter/v1"
 _MAX_INFERRED_NOTES = 32
 _MAX_NOTE_LEN = 160
+_REPOSITORY_RE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9_.-]{1,100}$")
+
+
+def _is_valid_repository(value: Any) -> bool:
+    if not isinstance(value, str):
+        return False
+    return _REPOSITORY_RE.fullmatch(value) is not None and value.rsplit("/", 1)[1] not in {".", ".."}
 
 
 def _nxdo_canonical_sha256(payload: Any) -> str:
@@ -106,6 +115,18 @@ def _verify_intent_risk_digest(report: Mapping[str, Any]) -> tuple[str | None, l
         findings.append("malformed_intent_risk_payload")
         return None, findings
 
+    report_observed_at = report.get("observed_at")
+    if not _is_nonempty_str(report_observed_at):
+        return None, ["missing_report_observed_at"]
+    if _parse_utc(report_observed_at) is None:
+        return None, ["invalid_report_observed_at"]
+
+    report_repository = report.get("repository")
+    if not _is_nonempty_str(report_repository):
+        return None, ["missing_report_repository"]
+    if not _is_valid_repository(report_repository):
+        return None, ["invalid_report_repository"]
+
     digest_recs: list[dict[str, Any]] = []
     for rec in report["recommendations"]:
         if not isinstance(rec, Mapping):
@@ -128,6 +149,8 @@ def _verify_intent_risk_digest(report: Mapping[str, Any]) -> tuple[str | None, l
         "schema": report.get("schema"),
         "intent_version": report["intent_version"],
         "ticket_id": report["ticket_id"],
+        "observed_at": report_observed_at,
+        "repository": report_repository,
         "report_status": report.get("report_status"),
         "findings": list(report["findings"]),
         "visible_commit_count": report["visible_commit_count"],
@@ -261,10 +284,29 @@ def adapt_nxdo_plan_to_ranking_report(
         _add_finding(findings, "authority_escalation_detected")
 
     producer_digest: str | None = None
+    bound_observed_at: str | None = None
+    bound_repository: str | None = None
     if report:
         producer_digest, digest_findings = _verify_intent_risk_digest(report)
         for code in digest_findings:
             _add_finding(findings, code)
+        if not digest_findings:
+            bound_observed_at = report["observed_at"]
+            bound_repository = report["repository"]
+
+    if bound_observed_at is not None:
+        caller_dt = _parse_utc(observed_at)
+        bound_dt = _parse_utc(bound_observed_at)
+        if caller_dt is None:
+            _add_finding(findings, "invalid_observed_at")
+        elif bound_dt is not None and caller_dt != bound_dt:
+            _add_finding(findings, "observed_at_mismatch")
+
+    if bound_repository is not None and _is_nonempty_str(repository) and repository.strip() != bound_repository:
+        _add_finding(findings, "repository_mismatch")
+
+    effective_repository = bound_repository if bound_repository is not None else repository.strip()
+    effective_observed_at = bound_observed_at if bound_observed_at is not None else observed_at
 
     preserved_items = (
         _parse_preserved_items(report["preserved_items"])
@@ -345,7 +387,7 @@ def adapt_nxdo_plan_to_ranking_report(
         owner = owners_map.get(tref) or owners_map.get(dkey)
         item: dict[str, Any] = {
             "dedupe_key": dkey,
-            "repository": repository.strip(),
+            "repository": effective_repository,
             "target_ref": tref,
             "strategy_rank": rank,
             "backlog_state": backlog_state,
@@ -370,7 +412,7 @@ def adapt_nxdo_plan_to_ranking_report(
         seen_keys.add(pkey)
         pitem: dict[str, Any] = {
             "dedupe_key": pkey,
-            "repository": repository.strip(),
+            "repository": effective_repository,
             "target_ref": tref,
             "backlog_state": state,
             "source_reasons": [f"preserved_by_nxdo:{state}"],
@@ -387,7 +429,7 @@ def adapt_nxdo_plan_to_ranking_report(
         "strategy_digest": strategy_digest,
         "policy_digest": policy_digest,
         "producer_digest": producer_digest,
-        "observed_at": observed_at,
+        "observed_at": effective_observed_at,
         "ttl_seconds": ttl_seconds,
         "effect": "read_only",
         "items": items,
