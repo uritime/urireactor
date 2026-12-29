@@ -1,0 +1,141 @@
+{
+  "schema": "uritime.urireactor/atlas-r656-first-real-criterion-binding/v1alpha1",
+  "ticket": "ticket-071",
+  "release": "r6.56",
+  "delta_revision": "20261229-131347Z",
+  "as_of": "2026-12-29T13:45:00Z",
+  "source_revision": "577731a871e809d4b7ed250afdae70f918dce43e",
+  "posture": {
+    "new_canonical_atlas_ids": 0,
+    "execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "evidence_bound_criteria": 1,
+    "canonical_criteria_unknown": 563,
+    "formally_accepted_criteria": 0,
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  },
+  "cotutorial_decision_ur01": {
+    "query": "Verify pinned adapter conformance fixture in wellmanifest/uriprocess and publish versioned criterion evidence PR-12.json for wellmanifest/uriprocess/ur-01",
+    "returncode": 0,
+    "schema": "cotutorial.decision/v1",
+    "decision": {
+      "schema": "wellmanifest.system-one-decision/v2",
+      "status": "proposed",
+      "execution_allowed": false,
+      "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+      "risk_score": 1
+    },
+    "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+    "risk_score": 1,
+    "execution_allowed": true,
+    "blocked_by_constraint": null,
+    "decision_source": "local-deterministic"
+  },
+  "uriprocess_pr24_evidence": {
+    "repository": "wellmanifest/uriprocess",
+    "pr": 24,
+    "ticket": "ticket-021",
+    "evidence_path": "docs/evidence/PR-12.json",
+    "evidence_sha256": "b4d96b2692902c5fb80c632c7b081ef804be762f773fdf84b5251ebb2753b5ca",
+    "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+    "criterion_version": 1,
+    "criterion_sha256": "bf37a4b65351e835031f294f51e210f3105dcb0980df87432e617b154cf66dca",
+    "underlying_pr": 12,
+    "underlying_merge_commit": "ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+    "underlying_review_id": "PRR_kwDOUT8tUc8AAAABgw5vkA",
+    "underlying_decision_id": "D-010-5124",
+    "fixture_files": {
+      "tests/fixtures/pinned-adapter/provenance.json": "03d6812ddd06e14174cdf1ca85bafbca212fe69d7e8581d166d2242d0cbcf99b",
+      "tests/fixtures/pinned-adapter/uriprocess.json": "7b3b38cd032ab753c1d106e59e2c53b45336d78f06fe7899fe64808c28126390"
+    },
+    "head_sha": "2cd06762e439c8c15f38589579734f98da0175b3",
+    "merge_commit": "5888fcfbf5ea5acc40b2172fbe80d1371889b6ac",
+    "review_id": "PRR_kwDOUT8tUc8AAAABhie5wA",
+    "decision_id": "D-021-2823",
+    "merged_by": "app/ifuri-validator-agent"
+  },
+  "urg_live_disk_audit": {
+    "pr12_file_sha256": "b4d96b2692902c5fb80c632c7b081ef804be762f773fdf84b5251ebb2753b5ca",
+    "bound_criterion_ids": [
+      "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835"
+    ],
+    "p01_p05": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "UNKNOWN",
+      "valid": false,
+      "counts": {
+        "total": 89,
+        "evidence_bound": 1,
+        "unknown": 88,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 25,
+        "by_file_status": {
+          "ABSENT_FILE": 11,
+          "MISSING_REF": 4,
+          "NON_JSON_EVIDENCE": 9,
+          "VALID_JSON_BOUND": 1
+        }
+      },
+      "report_digest": "sha256:d9310b8d502da7c3a54a5fff3b6b096417d681dd1e18a2f7a44c0ed4980ccb64",
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "validate_criterion_report_issues": []
+    },
+    "all_564": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "UNKNOWN",
+      "valid": false,
+      "counts": {
+        "total": 564,
+        "evidence_bound": 1,
+        "unknown": 563,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 256,
+        "by_file_status": {
+          "ABSENT_FILE": 148,
+          "MISSING_REF": 94,
+          "NON_JSON_EVIDENCE": 13,
+          "VALID_JSON_BOUND": 1
+        }
+      },
+      "report_digest": "sha256:5b2c49a1fc5046870a0d476af007b9b71b554576bbe016cfed5eadc06823ec4d",
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "validate_criterion_report_issues": []
+    }
+  },
+  "cotutorial_371_bottleneck_compare": {
+    "repository": "cotutorial/cotutorial",
+    "source_commit": "d61ffba84f1490b414afda6369d6f199e6388eb3",
+    "pr": 371,
+    "comparison": {
+      "schema": "cotutorial.bottleneck-window-comparison/v1",
+      "status": "COMPARABLE",
+      "scope_id": "atlas-r656-ur01-real-binding",
+      "release_id": "r6.56",
+      "before_digest": "sha256:4ddcc5074e097effade2de707273ea7ca1bceeefb956f72f5c9207da6afb633c",
+      "after_digest": "sha256:7314021e2450fe7019ab4beb21df6a8918cf674acb9b6a0ead0e04e6cc6eeefa",
+      "deltas": {
+        "accepted_delta": 0,
+        "accepted_per_hour_delta": 0.0,
+        "wip_delta": 1,
+        "rework_rate_delta": 0.0,
+        "oldest_blocked_age_delta_seconds": 60.0
+      },
+      "authority": "advisory_only",
+      "execution_allowed": false,
+      "auto_import": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "comparison_digest": "sha256:077c4f35eb9776847386f4e1b1902f168d4bbed2975e7b0f6d038a8d8cd3eb85"
+    },
+    "jsonl_lines": 2
+  }
+}
