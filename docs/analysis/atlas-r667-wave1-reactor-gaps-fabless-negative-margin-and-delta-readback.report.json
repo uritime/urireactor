@@ -1,0 +1,99 @@
+{
+  "schema": "uritime.urireactor/atlas-r667-wave1-readback/v1",
+  "as_of": "2026-12-29T19:33:35.121924Z",
+  "atlas_release": "r6.67",
+  "atlas_revision_timestamp_utc": "20261229-192309Z",
+  "base_revision": "e067cc73df33b4d6da271b1346138f2073a3ddbf",
+  "docs_prepare_plan_sha256": "80f28317bdc1db002f8b8485f80fb21d919f571846eefa8a6db37453426995db",
+  "r667_delta_integrity": {
+    "target_release": "r6.67",
+    "revision_timestamp_utc": "20261229-192309Z",
+    "base_release": "r6.66",
+    "base_revision_timestamp_utc": "20261229-182646Z",
+    "supersedes_revision_timestamp_utc": "20261229-191100Z",
+    "files_total": 23,
+    "new_sha256_ok": 23,
+    "old_sha256_ok": 1,
+    "base_inventory_count": 7968,
+    "base_inventory_match": true,
+    "delta_zip_bytes": 389497,
+    "base_full_zip_bytes": 40533682,
+    "archive_vs_full_savings_pct": 99.0391
+  },
+  "merged_prs": {
+    "uritime/urireactor#98": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-098",
+      "workstream": "application",
+      "head_sha": "bf9bc66bb2f6fb0a3e3027c2ead4971114544622",
+      "review_id": "PRR_kwDOWhxujc8AAAABhm03BQ",
+      "approval_id": 6550271749,
+      "merge_commit": "e067cc73df33b4d6da271b1346138f2073a3ddbf",
+      "merged_at": "2026-12-29T19:31:25Z",
+      "post_merge_unittest_total": 408,
+      "post_merge_unittest_skipped": 49
+    },
+    "prototypowanie/fabless#74": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-078",
+      "workstream": "application",
+      "head_sha": "ab99f5b5eac8b43cc0c278026026a8bc4ef7f6e8",
+      "review_id": "PRR_kwDOWjaL_s8AAAABhm1wYA",
+      "merge_commit": "1832741f7e1e54f26983cb4204f4ebc7bb9bd483",
+      "merged_at": "2026-12-29T19:32:26Z",
+      "post_merge_directory_pytest_passed": 81,
+      "pr_branch_directory_pytest_passed": 80
+    }
+  },
+  "readonly_status": {
+    "planfile_ticket_469": {
+      "present": true,
+      "action": "UNTOUCHED_PER_R667_POLICY",
+      "ownerActor": "agent:antigravity",
+      "phase": "claimed",
+      "expiresAt": "2026-12-29T19:31:17Z"
+    },
+    "wellmanifest_report_head": "64005276718b404e2ad1a7840524a9c84463d318",
+    "wellmanifest_report_p0_status": "UNTOUCHED_PARALLEL_PR_42_ACTIVE",
+    "nxdo_offline_preview_v04": {
+      "present": true,
+      "file_count": 43
+    },
+    "host_disk": {
+      "free_gib": 28.88,
+      "used_percent": 98.2
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:45e27ce684e93d1fb2e678bd47fad92519fd59ef86c0852169033017bf6fd8ff",
+    "index_digest": "sha256:693e3fbefed3fd9ae5d139262a97573a5e5ad51aaffb659e12f33eb55188323f",
+    "verdict_digest": "78f805324bb60980142ac79f937816bee0ae1fea2163a98bf7a8516f0c9ed660",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
