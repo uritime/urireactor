@@ -1,0 +1,192 @@
+{
+  "schema": "uritime.urireactor/atlas-r668-wave4-readback/v1",
+  "as_of": "2026-12-29T20:36:00Z",
+  "atlas_release": "r6.68",
+  "atlas_revision_timestamp_utc": "20261229-194633Z",
+  "base_revision": "54e4cfb8bd53bfadfb446b5533ffa299c2a11aee",
+  "docs_prepare_plan_sha256": "888f5b9d381e11f4c9f12f6801bc607bed01aea5606a87f4e0e96d0b060c7ca2",
+  "document": {
+    "path": "docs/analysis/atlas-r668-wave4-urireactor-closed-output-schemas-fleet-audit-and-cotutorial-readback.md",
+    "sha256": "96c67df47f8443386383220f9b3267e3dd5e4cfe04b2d30010b7e0bcba477844",
+    "bytes": 9186
+  },
+  "merged_prs": {
+    "uritime/urireactor#106": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-106",
+      "workstream": "integration",
+      "kind": "FEATURE",
+      "head_sha": "1a4a3d2fffd9b0e5ba75e793f9258cb859a6c080",
+      "review_id": "PRR_kwDOWhxujc8AAAABhnjj-w",
+      "approval_id": 6551036923,
+      "merge_commit": "54e4cfb8bd53bfadfb446b5533ffa299c2a11aee",
+      "merged_at": "2026-12-29T20:34:23Z",
+      "post_merge_unittest": "Ran 409 tests in 6.258s \u2014 OK (skipped=49)",
+      "closed_output_schemas": "8/8"
+    }
+  },
+  "observed_concurrent_merges": {
+    "semcod/diagit#138": {
+      "state": "MERGED",
+      "merged_at": "2026-12-29T20:29:08Z",
+      "merge_commit": "1e7db9775f75c0a5c71db4c9aa5f9e9589cb91a0"
+    },
+    "semcod/apifit#51": {
+      "merge_commit": "884a3ca",
+      "closed_output_schemas": "5/5"
+    },
+    "wellmanifest/uriprocess#32": {
+      "merge_commit": "be5dd8c",
+      "closed_output_schemas": "16/16"
+    },
+    "fabless_1a63fa4_tests_directory": "85 passed in 1.53s"
+  },
+  "fleet_output_schema_audit": {
+    "schema": "atlas.r668-wave4-fleet-output-schema-audit/v1",
+    "total_repos": 10,
+    "total_ops": 111,
+    "total_typed": 109,
+    "total_closed_object": 84,
+    "repos": {
+      "uritime/urireactor": {
+        "manifest": "dockuri.json",
+        "ops": 8,
+        "has_output_schema": 8,
+        "typed": 8,
+        "closed_object": 8
+      },
+      "semcod/apifit": {
+        "manifest": "dockuri.json",
+        "ops": 5,
+        "has_output_schema": 5,
+        "typed": 5,
+        "closed_object": 5
+      },
+      "semcod/bottlenecks": {
+        "manifest": "dockuri.json",
+        "ops": 6,
+        "has_output_schema": 6,
+        "typed": 6,
+        "closed_object": 4
+      },
+      "semcod/diagit": {
+        "manifest": "dockuri.json",
+        "ops": 6,
+        "has_output_schema": 6,
+        "typed": 4,
+        "closed_object": 1
+      },
+      "semcod/planfile": {
+        "manifest": "dockuri.json",
+        "ops": 7,
+        "has_output_schema": 7,
+        "typed": 7,
+        "closed_object": 7
+      },
+      "wellmanifest/urg": {
+        "manifest": "dockuri.json",
+        "ops": 22,
+        "has_output_schema": 22,
+        "typed": 22,
+        "closed_object": 18
+      },
+      "wellmanifest/scope": {
+        "manifest": "dockuri.json",
+        "ops": 27,
+        "has_output_schema": 27,
+        "typed": 27,
+        "closed_object": 11
+      },
+      "wellmanifest/uriprocess": {
+        "manifest": "dockuri.json",
+        "ops": 16,
+        "has_output_schema": 16,
+        "typed": 16,
+        "closed_object": 16
+      },
+      "wellmanifest/report": {
+        "manifest": "dockuri.json",
+        "ops": 8,
+        "has_output_schema": 8,
+        "typed": 8,
+        "closed_object": 8
+      },
+      "wellmanifest/validation-attestation": {
+        "manifest": "dockuri.json",
+        "ops": 6,
+        "has_output_schema": 6,
+        "typed": 6,
+        "closed_object": 6
+      }
+    }
+  },
+  "cotutorial_ops": {
+    "cotutorial_source_head": "73214e615478e32d084334f299c7d79bbeac3608",
+    "partitioned_10_repo_scan": {
+      "domain": "atlas-r668-wave4",
+      "repositories": 10,
+      "operations": 111,
+      "partition_count": 2,
+      "max_operations_cap": 64,
+      "max_operations_per_partition": 64,
+      "complete_union_verified": true,
+      "duplicate_uri_count": 0,
+      "missing_operation_count": 0,
+      "union_uri_digest": "sha256:ae4d02df3e73413d988ba6c34de001655befdb0637987ed797abfeaf451fe4ab",
+      "partition_digest": "sha256:b72daea72cddf968bb8e7cbbb21318f9fa660bba5d96d12c0c0175ee86aa203e",
+      "authority": "advisory_only",
+      "production_gate": "HOLD"
+    },
+    "wellman_gate_probe_urireactor_rc": 0,
+    "decide_offline": {
+      "d1_closure": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://lockerless/audit/list",
+        "risk_score": 1,
+        "inner_status": "proposed",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": true
+      },
+      "d2_diagit": {
+        "decision_source": "local-deterministic",
+        "selected_uri": "proc://cotutorial/tutorial/ask/v1",
+        "risk_score": 1,
+        "inner_status": "proposed",
+        "inner_execution_allowed": false,
+        "outer_execution_allowed": true
+      }
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:96c67df47f8443386383220f9b3267e3dd5e4cfe04b2d30010b7e0bcba477844",
+    "index_digest": "sha256:90b39324961d207b6384e23f1291681c4a1c998bc2994bdd3358b4a97d2ff9d8",
+    "verdict_digest": "5b5d100419543383cdeedc28e0c6cdd20473b583d151237d75c609ee5aa2a9a9",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
