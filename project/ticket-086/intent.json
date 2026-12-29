@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-086",
+  "summary": "record atlas r6.63 wave 1 planfile readback 59-manifest 9-group split and 41-pin audit",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-086/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.md",
+    "docs/analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "59f75e1628de5654a4ac54ad5dbbd39591729cbf",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.63 (20261229-165608Z) wave 1 verified readback: 7804/7804 full inventory OK, semcod/planfile#684 (autonomous-validator-proof, read-only acceptance_readback.py with writes_live_store=false and ledger_presence_equals_accepted=false), live full-fleet C5/B5 59-manifest/9-group split (310 ops, max 48/64, QUALIFIED_9_GROUPS_READ_ONLY vs UNDEPLOYED_STILL_4_DOMAIN_UNSPLIT 66/64), live 41/41 ZERO-DRIFT pin audit (81/81 OK_AT_MERGE, 220/220 fixtures matched, 8 HEAD evolutions), separated ALL-564/P01-P05/B4 counts, and verified SHA-256 of advisory Fabless r6.63 proposals.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, .planfile/* live store files, or foreign worktrees.",
+      "Activating any live store writer, creating canonical Atlas IDs, or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json (Report #26 receipt check PASS [] / tampered FAIL) linked from docs/README.md, keeping qualified proposal vs deployed status, canonical vs expanded ALL-564, and autonomous-validator-proof vs manual-owner-override strictly separate with production_gate: HOLD.",
+      "components": [
+        {
+          "name": "atlas-r663-wave1-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.md",
+            "docs/analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r663-wave1-planfile-readback-59-manifest-9-group-split-and-41-pin-audit.md"
+      }
+    ]
+  }
+}
