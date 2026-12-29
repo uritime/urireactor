@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-079",
+  "summary": "Record Atlas r6.58 Wave 3 Scope collector fix, CoTutorial 385/386, and 15/564 URG readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-079/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.md",
+    "docs/analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8f5d626b1fd80307cfad14eb1f7097a33506058d",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.58 Wave 3 readback: wellmanifest/scope#33 (ticket-029, 5e6ec89) collector fix verified live COLLECTED/findings=[] on both uritime/urireactor and wellmanifest/saas-lifecycle (zero host path leaks), wellmanifest/scope#32 deterministic Markdown renderer (691 B), CoTutorial @ 7aa8d71 (#385 probe Markdown discriminated=true 535 B, #386 urg_audit 89/3 and 564/16 refs_populated=true), canonical wellmanifest/urg ALL-564 advanced 14->16/564 EVIDENCE_BOUND (548 UNKNOWN, 0 CONFLICT, VALID_JSON_BOUND 10->12), 22-file merge_commit pin audit (21/22 OK_AT_MERGE, 0 duplicates), 11-repo/58-op DockURI discovery across 3 queries, and Report #26 Markdown receipt PASS/FAIL check.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, wellmanifest/scope/*, cotutorial/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r658-wave3-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.md",
+            "docs/analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r658-wave3-scope-collector-fix-and-cotutorial-385-386-readback.md"
+      }
+    ]
+  }
+}

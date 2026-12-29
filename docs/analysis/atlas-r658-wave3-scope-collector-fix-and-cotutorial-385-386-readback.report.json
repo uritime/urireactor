@@ -1,0 +1,267 @@
+{
+  "schema": "uritime.urireactor/atlas-r658-wave3-readback/v1",
+  "as_of": "2026-12-29T15:41:00Z",
+  "atlas_release": "r6.58",
+  "base_revision": "8f5d626b1fd80307cfad14eb1f7097a33506058d",
+  "docs_prepare_plan_sha256": "3ce80870d3bff9eb0d4605daaa2bf958b9338d8bee438f105894e9809acbc127",
+  "new_canonical_atlas_ids": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "component_revisions": {
+    "wellmanifest/scope": "5e6ec895bb55f69f0c291304f678d35f385178aa",
+    "cotutorial/cotutorial": "7aa8d7135c1b75426512d76535143189838745bb",
+    "wellmanifest/urg": "80887d5",
+    "wellmanifest/report": "13aacd6",
+    "wellmanifest/llm": "a7638d0489578e934c9a52e7297d3004e4f24448",
+    "wellmanifest/uribench": "8b463a2bb10ac23ae5ad2d450980773b74399cc6"
+  },
+  "scope_33_fix_pr": {
+    "repository": "wellmanifest/scope",
+    "ticket": "ticket-029",
+    "pr_number": 33,
+    "base_sha": "baf8294b6985efb69a26295bf34d78f4d8a03283",
+    "head_sha": "69c3d777c517a3b120376b4a977ed9e307e9032a",
+    "merge_commit": "5e6ec895bb55f69f0c291304f678d35f385178aa",
+    "review_id": "PRR_kwDOWJIMWc8AAAABhj-RAg",
+    "approval_id": "6547280130",
+    "decision_id": "D-029-7350",
+    "merged_by": "app/ifuri-validator-agent",
+    "ci_checks": "2/2 SUCCESS",
+    "unit_tests": "102 OK"
+  },
+  "scope_5e6ec89_live_readback": {
+    "uritime/urireactor": {
+      "lsm": {
+        "schema": "wellmanifest.scope/local-session-metadata-collection/v1",
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 66,
+        "leases_skipped": 64,
+        "findings": [],
+        "grants_execution_authority": false,
+        "production_gate": "HOLD",
+        "collection_digest": "sha256:813f344438543c4ed3e45fd6d59f1f2084b77c66d92efb3921a329dad439b871"
+      },
+      "snapshot_count": 2,
+      "sc": {
+        "schema": "wellmanifest.scope/session-continuity-readback/v1",
+        "valid": true,
+        "covered_repos": [
+          "uritime/urireactor"
+        ],
+        "recommendations": [
+          {
+            "proposal_id": "atlas-r658-w3-urireactor",
+            "repo": "uritime/urireactor",
+            "ticket_ref": "ticket-079",
+            "recommendation": "CONTINUE_EXISTING",
+            "reason": "active_worktree_matches_plan"
+          }
+        ],
+        "findings": [
+          "stale_snapshot_unknown"
+        ],
+        "production_gate": "HOLD"
+      },
+      "host_path_leak": false
+    },
+    "wellmanifest/saas-lifecycle": {
+      "lsm": {
+        "schema": "wellmanifest.scope/local-session-metadata-collection/v1",
+        "valid": true,
+        "status": "COLLECTED",
+        "leases_scanned": 7,
+        "leases_skipped": 4,
+        "findings": [],
+        "grants_execution_authority": false,
+        "production_gate": "HOLD",
+        "collection_digest": "sha256:4c92caf6d184f7655e196c3db9125fc55067c322c805e95f59bb978ff42a0151"
+      },
+      "snapshot_count": 3,
+      "sc": {
+        "schema": "wellmanifest.scope/session-continuity-readback/v1",
+        "valid": true,
+        "covered_repos": [
+          "wellmanifest/saas-lifecycle"
+        ],
+        "recommendations": [
+          {
+            "proposal_id": "atlas-r658-w3-saas-lifecycle",
+            "repo": "wellmanifest/saas-lifecycle",
+            "ticket_ref": "ticket-016",
+            "recommendation": "REVIEW_UNKNOWN",
+            "reason": "stale_or_unknown_snapshot_lease_preserved"
+          }
+        ],
+        "findings": [
+          "stale_snapshot_unknown"
+        ],
+        "production_gate": "HOLD"
+      },
+      "host_path_leak": false
+    }
+  },
+  "scope_markdown_32": {
+    "available": true,
+    "byte_identical": true,
+    "bytes": 691,
+    "sha256": "c2a953459b54b44c37cdb4971b7c0f977808622df96b7e98f250b2b7033274a1"
+  },
+  "urg_audit": {
+    "p01_p05": {
+      "counts": {
+        "total": 89,
+        "evidence_bound": 5,
+        "unknown": 84,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 25,
+        "by_file_status": {
+          "ABSENT_FILE": 7,
+          "MISSING_REF": 4,
+          "NON_JSON_EVIDENCE": 9,
+          "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 2,
+          "VALID_JSON_BOUND": 3
+        }
+      },
+      "report_digest": "sha256:a50dde73add760016c5b00dbdf26808c421b2009fbee66c8da2fb2522b17f04f",
+      "report_issues": [],
+      "dockuri_findings": []
+    },
+    "all_564": {
+      "counts": {
+        "total": 564,
+        "evidence_bound": 16,
+        "unknown": 548,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 256,
+        "by_file_status": {
+          "ABSENT_FILE": 134,
+          "MISSING_REF": 94,
+          "NON_JSON_EVIDENCE": 13,
+          "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 3,
+          "VALID_JSON_BOUND": 12
+        }
+      },
+      "report_digest": "sha256:884ac03b3296fd9bad937c84ad27c780dc4687d6e7bbf86992a4cc31a1e56ab8",
+      "bound_ids": [
+        "cotutorial/docs/ct-01#primary:fb6d132c844b7cd6",
+        "wellmanifest/autonomy/manifest-migration-01#primary:2bc209d0d4119312",
+        "wellmanifest/code-dsl/cd-01#primary:bf37a4b65351e835",
+        "wellmanifest/deployment/manifest-migration-01#primary:a16dcf5d63b505f4",
+        "wellmanifest/dsl/dsl-01#primary:e339151944be728b",
+        "wellmanifest/dsl/dsl-02#primary:f79ef5ac1b09de14",
+        "wellmanifest/lifecycle/l-01#primary:8a08c738642d97b1",
+        "wellmanifest/policy-dsl/np-pin-01#primary:59cbedaffb076541",
+        "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+        "wellmanifest/policy-dsl/p-02#primary:f0940f4c8890b09f",
+        "wellmanifest/saas-lifecycle/manifest-migration-01#primary:a16dcf5d63b505f4",
+        "wellmanifest/twin-lifecycle/tl-01#primary:990dc3c2ad06cda1",
+        "wellmanifest/twin-lifecycle/tl-02#primary:87b4a3b619206287",
+        "wellmanifest/uriprocess/dev-004#history-0:d62f5bf7efa7c301",
+        "wellmanifest/uriprocess/dev-004#primary:1bd6a7a676dfa796",
+        "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835"
+      ],
+      "report_issues": [],
+      "dockuri_findings": []
+    }
+  },
+  "evidence_22_file_merge_commit_audit": {
+    "total_files": 22,
+    "unique_criterion_ids": 36,
+    "duplicate_criterion_ids": 0,
+    "ok_at_merge": 21,
+    "drifts": [
+      {
+        "evidence_file": "wellmanifest/policy-dsl/docs/evidence/PR-45.json",
+        "fixture_path": "tests/test_validation_path.py",
+        "pinned_sha12": "4501a9467671",
+        "merge_commit_sha12": "ef2d589144a1",
+        "merge_commit": "a2c506aa4987f884d441635da3915345443564f2"
+      }
+    ]
+  },
+  "cotutorial_385_386_qualification": {
+    "wellman_probe_markdown_385": {
+      "discriminated": true,
+      "byte_identical": true,
+      "bytes": 535,
+      "sha256": "eb4b4ff28a89e1afd844b554758e753b6d23e231ab423e78cceb1adf58a1bbb5"
+    },
+    "urg_audit_386": {
+      "urg_local_total": 89,
+      "urg_local_bound": 3,
+      "urg_local_refs_populated": true,
+      "urg_all_564_total": 564,
+      "urg_all_564_bound": 16,
+      "urg_all_564_refs_populated": true
+    }
+  },
+  "dockuri_11repo_catalog": {
+    "repo_count": 11,
+    "total_ops": 58,
+    "per_repo": {
+      "wellmanifest/report": 8,
+      "wellmanifest/urg": 9,
+      "wellmanifest/uriprocess": 9,
+      "wellmanifest/validation-attestation": 0,
+      "wellmanifest/conversation-atlas": 6,
+      "wellmanifest/saas-lifecycle": 6,
+      "wellmanifest/twin-lifecycle": 4,
+      "wellmanifest/lifecycle": 0,
+      "wellmanifest/scope": 8,
+      "wellmanifest/llm": 4,
+      "wellmanifest/uribench": 4
+    },
+    "queries": {
+      "session metadata continuity": [
+        "proc://wellmanifest-scope/evaluate-session-continuity/v1",
+        "proc://wellmanifest-scope/collect-local-session-metadata/v1",
+        "proc://wellmanifest-report/validate-report-v2/v1",
+        "proc://wellmanifest-report/build-return-bundle-manifest/v1",
+        "proc://wellmanifest-report/verify-return-bundle-zip/v1"
+      ],
+      "llm conformance": [
+        "proc://wellmanifest-llm/request/validate/v1",
+        "proc://wellmanifest-llm/response/validate/v1",
+        "proc://wellmanifest-llm/io/load-strict-json/v1",
+        "proc://wellmanifest-llm/time/parse-rfc3339/v1",
+        "proc://wellmanifest-saas-lifecycle/conformance/run-all/v1"
+      ],
+      "benchmark anomaly": [
+        "proc://wellmanifest-uribench/assess-benchmark-record/v1",
+        "proc://wellmanifest-uribench/classify-anomaly/v1",
+        "proc://wellmanifest-report/validate-report-v2/v1",
+        "proc://wellmanifest-report/build-return-bundle-manifest/v1",
+        "proc://wellmanifest-report/verify-return-bundle-zip/v1"
+      ]
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:c96a4716a901acdc6504d36326c52021f066660ed8b7c5157667c22cb52ee8cb",
+    "index_digest": "sha256:ded4c56dc1d6f0b0a70664ef7620f61b8a88959a6fb7501a35c0ba164e93ff27",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "evidence_bound_not_accepted": true,
+    "accepted_count": 0,
+    "new_canonical_atlas_ids": 0,
+    "host_path_leak": false
+  }
+}
