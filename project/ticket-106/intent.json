@@ -1,0 +1,87 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-106",
+  "summary": "Close all 8 DockURI outputSchema contracts with strict authority bounds",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-106/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "bc3d89ebd52fdc0a616c65d9e9fa51c8bcfe4396",
+    "targetBranch": "main",
+    "outcome": "Close all 8/8 outputSchema contracts in operations/dockuri.json with additionalProperties: false and strict non-authority const bounds.",
+    "nonGoals": [
+      "Changing runtime behavior, URIs, inputSchemas, effects, or granting execution authority.",
+      "Modifying tests (separate application workstream ticket if added) or Atlas task records."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep all 8 pure/read runtime modules untouched and declare exact closed JSON Schema output contracts matching live return dicts.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert operations/dockuri.json."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -m unittest discover -s tests"
+        ],
+        "evidence": "409 unittest OK (skipped=49); all 8/8 outputSchemas declare additionalProperties: false."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -c \"import json; m=json.load(open('operations/dockuri.json')); assert all(o['outputSchema'].get('additionalProperties') is False for o in m['operations'])\""
+        ],
+        "evidence": "All 7/7 pure live outputs + audit_soak_window source keys validate with Draft202012Validator and reject forged authority escalations."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh",
+          "wellman check"
+        ],
+        "evidence": "Managed checks report zero errors."
+      }
+    ]
+  }
+}

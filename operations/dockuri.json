@@ -10,26 +10,96 @@
       "name": "verify_process_graph",
       "uri": "proc://uritime-urireactor/verify-process-graph/v1",
       "desc": "Verify cross-contract process graph nodes and edges fail-closed (R1) without granting execution or production authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/evidence_qualification.py:verify_process_graph",
-      "tags": ["urireactor", "re-01", "r1", "process-graph", "readback"],
+      "tags": [
+        "urireactor",
+        "re-01",
+        "r1",
+        "process-graph",
+        "readback"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["nodes", "edges"],
+        "required": [
+          "nodes",
+          "edges"
+        ],
         "properties": {
-          "nodes": {"type": "array", "items": {"type": "object"}},
-          "edges": {"type": "array", "items": {"type": "object"}}
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       },
       "outputSchema": {
         "type": "object",
-        "required": ["status", "production_gate"],
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "qualified",
+          "status",
+          "node_count",
+          "edge_count",
+          "findings",
+          "graph_digest",
+          "metadata_only",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate"
+        ],
         "properties": {
-          "status": {"type": "string"},
-          "production_gate": {"type": "string"},
-          "grants_execution_authority": {"const": false},
-          "execution_allowed": {"const": false}
+          "schema": {
+            "const": "urireactor.r1.graph-qualification/v1"
+          },
+          "qualified": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "node_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "edge_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "graph_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "metadata_only": {
+            "const": true
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -38,27 +108,98 @@
       "name": "qualify_evidence",
       "uri": "proc://uritime-urireactor/qualify-evidence/v1",
       "desc": "Qualify an artifact claim against an optional independent proof at an explicit microsecond timestamp (R2) without granting execution authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/evidence_qualification.py:qualify_evidence",
-      "tags": ["urireactor", "re-01", "r2", "evidence", "readback"],
+      "tags": [
+        "urireactor",
+        "re-01",
+        "r2",
+        "evidence",
+        "readback"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["claim", "now_us"],
+        "required": [
+          "claim",
+          "now_us"
+        ],
         "properties": {
-          "claim": {"type": "object"},
-          "proof": {"type": ["object", "null"]},
-          "now_us": {"type": "integer", "minimum": 0}
+          "claim": {
+            "type": "object"
+          },
+          "proof": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "now_us": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       },
       "outputSchema": {
         "type": "object",
-        "required": ["status", "production_gate"],
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "qualified",
+          "status",
+          "task_id",
+          "criterion_id",
+          "native_status",
+          "findings",
+          "qualification_digest",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate"
+        ],
         "properties": {
-          "status": {"type": "string"},
-          "production_gate": {"type": "string"},
-          "grants_execution_authority": {"const": false},
-          "execution_allowed": {"const": false}
+          "schema": {
+            "const": "urireactor.r2.evidence-qualification/v1"
+          },
+          "qualified": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "native_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "qualification_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -67,26 +208,129 @@
       "name": "compare_benchmark_arms",
       "uri": "proc://uritime-urireactor/compare-benchmark-arms/v1",
       "desc": "Compare benchmark arm reports under pinned conditions (R3) fail-closed when arms are incomplete or incomparable.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/soak_comparability.py:compare_benchmark_arms",
-      "tags": ["urireactor", "re-03", "r3", "benchmark", "comparability"],
+      "tags": [
+        "urireactor",
+        "re-03",
+        "r3",
+        "benchmark",
+        "comparability"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["arms"],
+        "required": [
+          "arms"
+        ],
         "properties": {
-          "arms": {"type": "array", "items": {"type": "object"}},
-          "require_complete": {"type": "boolean"}
+          "arms": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "require_complete": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
         "type": "object",
-        "required": ["status", "production_gate"],
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "authority",
+          "grants_execution_authority",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate",
+          "comparable",
+          "status",
+          "task",
+          "conditions_digest",
+          "expected_cases",
+          "arm_count",
+          "eligible_count",
+          "real_models",
+          "ranking",
+          "excluded",
+          "findings",
+          "comparison_digest"
+        ],
         "properties": {
-          "status": {"type": "string"},
-          "production_gate": {"type": "string"},
-          "grants_execution_authority": {"const": false},
-          "execution_allowed": {"const": false}
+          "schema": {
+            "const": "urireactor.r3.benchmark-comparability/v1"
+          },
+          "authority": {
+            "const": "observation_only_no_execution_grant"
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "comparable": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conditions_digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_cases": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "arm_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eligible_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "real_models": {
+            "type": "string"
+          },
+          "ranking": {
+            "type": "array"
+          },
+          "excluded": {
+            "type": "array"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "comparison_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
         }
       }
     },
@@ -95,33 +339,144 @@
       "name": "qualify_continuity_soak",
       "uri": "proc://uritime-urireactor/qualify-continuity-soak/v1",
       "desc": "Qualify an observer continuity soak window against target duration and independent verifier requirements (R4) without granting production authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/soak_comparability.py:qualify_continuity_soak",
-      "tags": ["urireactor", "re-03", "r4", "soak", "continuity"],
+      "tags": [
+        "urireactor",
+        "re-03",
+        "r4",
+        "soak",
+        "continuity"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["history"],
+        "required": [
+          "history"
+        ],
         "properties": {
-          "history": {"type": "object"},
-          "target_hours": {"type": "integer", "minimum": 1},
-          "observer": {"type": ["object", "null"]},
-          "producer_actor": {"type": ["string", "null"]},
-          "verifier_actor": {"type": ["string", "null"]},
-          "require_independent_verifier": {"type": "boolean"}
+          "history": {
+            "type": "object"
+          },
+          "target_hours": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "observer": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "producer_actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verifier_actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "require_independent_verifier": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
         "type": "object",
-        "required": ["schema", "status", "qualified", "production_gate"],
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "authority",
+          "grants_execution_authority",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate",
+          "qualified",
+          "status",
+          "clean_window",
+          "meets_target_duration",
+          "target_hours",
+          "elapsed_us",
+          "target_us",
+          "requested_slots",
+          "complete_slots",
+          "findings",
+          "qualification_digest"
+        ],
         "properties": {
-          "schema": {"const": "urireactor.r4.continuity-soak/v1"},
-          "status": {"type": "string"},
-          "qualified": {"type": "boolean"},
-          "production_gate": {"type": "string"},
-          "grants_execution_authority": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false}
+          "schema": {
+            "const": "urireactor.r4.continuity-soak/v1"
+          },
+          "authority": {
+            "const": "observation_only_no_execution_grant"
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "qualified": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clean_window": {
+            "type": "boolean"
+          },
+          "meets_target_duration": {
+            "type": "boolean"
+          },
+          "target_hours": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "elapsed_us": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "target_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requested_slots": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "complete_slots": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "qualification_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
         }
       }
     },
@@ -130,27 +485,67 @@
       "name": "audit_soak_window",
       "uri": "proc://uritime-urireactor/audit-soak-window/v1",
       "desc": "Read-only audit of trailing 97+-slot observer windows (SQLite mode=ro + logs) invoking R4 qualification and UriBench signal projection.",
-      "effects": ["read"],
+      "effects": [
+        "read"
+      ],
       "runtimeRef": "src/urireactor/soak_audit.py:audit_soak_window",
-      "tags": ["urireactor", "re-03", "r4", "soak-audit", "readback"],
+      "tags": [
+        "urireactor",
+        "re-03",
+        "r4",
+        "soak-audit",
+        "readback"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["state_dir", "log_dir"],
+        "required": [
+          "state_dir",
+          "log_dir"
+        ],
         "properties": {
-          "state_dir": {"type": "string", "minLength": 1},
-          "log_dir": {"type": "string", "minLength": 1},
-          "min_seq": {"type": "integer", "minimum": 0},
-          "seq_step": {"type": "integer", "minimum": 1},
-          "target_hours": {"type": "integer", "minimum": 1},
-          "max_p95_latency_s": {"type": "number", "exclusiveMinimum": 0},
-          "producer_actor": {"type": "string", "minLength": 1},
-          "verifier_actor": {"type": ["string", "null"]},
-          "require_independent_verifier": {"type": "boolean"}
+          "state_dir": {
+            "type": "string",
+            "minLength": 1
+          },
+          "log_dir": {
+            "type": "string",
+            "minLength": 1
+          },
+          "min_seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seq_step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "target_hours": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_p95_latency_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "producer_actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verifier_actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "require_independent_verifier": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "schema",
           "authority",
@@ -165,17 +560,40 @@
           "audit_digest"
         ],
         "properties": {
-          "schema": {"const": "urireactor.r4.soak-audit/v1"},
-          "authority": {"const": "observation_only_no_execution_grant"},
-          "grants_execution_authority": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"type": "string"},
-          "window": {"type": "object"},
-          "metrics": {"type": "object"},
-          "r4_qualification": {"type": "object"},
-          "uribench_signals": {"type": "object"},
-          "audit_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+          "schema": {
+            "const": "urireactor.r4.soak-audit/v1"
+          },
+          "authority": {
+            "const": "observation_only_no_execution_grant"
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "window": {
+            "type": "object"
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "r4_qualification": {
+            "type": "object"
+          },
+          "uribench_signals": {
+            "type": "object"
+          },
+          "audit_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
         }
       }
     },
@@ -184,20 +602,36 @@
       "name": "build_uribench_signals",
       "uri": "proc://uritime-urireactor/build-uribench-signals/v1",
       "desc": "Project R4 soak qualification results and observer metrics into UriBench anomaly classifier signal inputs.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/soak_audit.py:build_uribench_signals",
-      "tags": ["urireactor", "re-03", "r4", "uribench", "signals"],
+      "tags": [
+        "urireactor",
+        "re-03",
+        "r4",
+        "uribench",
+        "signals"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["soak_result", "metrics"],
+        "required": [
+          "soak_result",
+          "metrics"
+        ],
         "properties": {
-          "soak_result": {"type": "object"},
-          "metrics": {"type": "object"}
+          "soak_result": {
+            "type": "object"
+          },
+          "metrics": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "contract_drift",
           "environment_unevaluable",
@@ -206,11 +640,26 @@
           "schema_errors"
         ],
         "properties": {
-          "contract_drift": {"type": "boolean"},
-          "environment_unevaluable": {"type": "boolean"},
-          "failing_tests": {"type": "integer", "minimum": 0},
-          "halt_reasons": {"type": "array", "items": {"type": "string"}},
-          "schema_errors": {"type": "integer", "minimum": 0}
+          "contract_drift": {
+            "type": "boolean"
+          },
+          "environment_unevaluable": {
+            "type": "boolean"
+          },
+          "failing_tests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "halt_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schema_errors": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       }
     },
@@ -219,36 +668,147 @@
       "name": "qualify_nxdo_advisory_proposal",
       "uri": "proc://uritime-urireactor/qualify-nxdo-advisory-proposal/v1",
       "desc": "Qualify an NXDO advisory ranking report as a proposal-only readback receipt fail-closed without LLM calls or writes.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/nxdo_advisory_readback.py:qualify_nxdo_advisory_proposal",
-      "tags": ["urireactor", "nxdo", "advisory", "readback", "r666"],
+      "tags": [
+        "urireactor",
+        "nxdo",
+        "advisory",
+        "readback",
+        "r666"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ranking_report", "now_utc"],
+        "required": [
+          "ranking_report",
+          "now_utc"
+        ],
         "properties": {
-          "ranking_report": {"type": "object"},
-          "now_utc": {"type": "string", "minLength": 1},
-          "prior_proposal_digests": {"type": "array", "items": {"type": "string"}},
-          "prior_item_dedupe_keys": {"type": "array", "items": {"type": "string"}}
+          "ranking_report": {
+            "type": "object"
+          },
+          "now_utc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prior_proposal_digests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prior_item_dedupe_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       },
       "outputSchema": {
         "type": "object",
-        "required": ["schema", "valid", "status", "report_digest", "production_gate"],
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "status",
+          "proposal_dedupe_key",
+          "suppressed_duplicate",
+          "grant_ref",
+          "digests",
+          "proposals",
+          "skipped_protected",
+          "rejected_items",
+          "findings",
+          "counts",
+          "authority",
+          "llm_invoked",
+          "writes_live_store",
+          "auto_import",
+          "execution_allowed",
+          "grants_execution_authority",
+          "acceptance_granted",
+          "production_gate",
+          "report_digest"
+        ],
         "properties": {
-          "schema": {"const": "uritime.urireactor/nxdo-advisory-proposal-readback/v1"},
-          "valid": {"type": "boolean"},
-          "status": {"type": "string"},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": "advisory_only"},
-          "llm_invoked": {"const": false},
-          "writes_live_store": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "grants_execution_authority": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "uritime.urireactor/nxdo-advisory-proposal-readback/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proposal_dedupe_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suppressed_duplicate": {
+            "type": "boolean"
+          },
+          "grant_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "digests": {
+            "type": "object"
+          },
+          "proposals": {
+            "type": "array"
+          },
+          "skipped_protected": {
+            "type": "array"
+          },
+          "rejected_items": {
+            "type": "array"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counts": {
+            "type": "object"
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "llm_invoked": {
+            "const": false
+          },
+          "writes_live_store": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
         }
       }
     },
@@ -257,19 +817,32 @@
       "name": "render_nxdo_advisory_proposal_markdown",
       "uri": "proc://uritime-urireactor/render-nxdo-advisory-proposal-markdown/v1",
       "desc": "Render a deterministic, fail-closed Markdown receipt for a qualified NXDO advisory proposal readback.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "src/urireactor/nxdo_advisory_readback.py:render_nxdo_advisory_proposal_markdown",
-      "tags": ["urireactor", "nxdo", "advisory", "markdown", "r666"],
+      "tags": [
+        "urireactor",
+        "nxdo",
+        "advisory",
+        "markdown",
+        "r666"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "schema",
           "valid",
@@ -277,23 +850,61 @@
           "report_digest",
           "markdown_digest",
           "markdown",
+          "authority",
+          "llm_invoked",
+          "writes_live_store",
+          "auto_import",
+          "execution_allowed",
+          "grants_execution_authority",
+          "acceptance_granted",
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "uritime.urireactor/nxdo-advisory-proposal-readback-markdown/v1"},
-          "valid": {"type": "boolean"},
-          "status": {"type": "string"},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "authority": {"const": "advisory_only"},
-          "llm_invoked": {"const": false},
-          "writes_live_store": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "grants_execution_authority": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "uritime.urireactor/nxdo-advisory-proposal-readback-markdown/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "llm_invoked": {
+            "const": false
+          },
+          "writes_live_store": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     }
