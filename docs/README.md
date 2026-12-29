@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.69 post-#690 release-gate addendum: local P0-B and F1-F2 PASS on semcod/planfile 581352f with manual-owner-override provenance](analysis/atlas-r669-post690-f1f2-and-release-gate-addendum.md) ([JSON](analysis/atlas-r669-post690-f1f2-and-release-gate-addendum.report.json))
 - [Atlas r6.69 unified release-gate report: NXDO #196 x Reactor #120 joint qualification, ApiFit v0.2 gate, F1-F2 status, and existing-owner attribution](analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.md) ([JSON](analysis/atlas-r669-unified-release-gate-nxdo196-reactor120-and-f1f2-status.report.json))
 - [Atlas r6.69 waves 2-3: NXDO plan adapter (#119), dual-consumer URG receipt replay, ApiFit #57, Bottlenecks-URG blocking attribution, and 24-repo / 207-op parity](analysis/atlas-r669-wave2-nxdo-plan-adapter-dual-consumer-and-bottlenecks-qualification.md) ([JSON](analysis/atlas-r669-wave2-nxdo-plan-adapter-dual-consumer-and-bottlenecks-qualification.report.json))
 - [Atlas r6.68: zamknięcie okna obserwacji przed upływem 48 godzin](analysis/atlas-r668-observation-window-closure.md)

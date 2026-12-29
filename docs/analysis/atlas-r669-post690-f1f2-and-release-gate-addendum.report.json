@@ -1,0 +1,265 @@
+{
+  "schema": "uritime.urireactor/atlas-r669-post690-release-gate-addendum/v1",
+  "as_of": "2026-12-29T23:12:00Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "b78c04d0ce97718fe32e2957fd23be048007a339",
+  "document": {
+    "path": "docs/analysis/atlas-r669-post690-f1f2-and-release-gate-addendum.md",
+    "sha256": "4b3229c31d801ee1dd7d5c6f9e22c21feaf58e575af7615074cf75b66938beac",
+    "bytes": 8104
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:4b3229c31d801ee1dd7d5c6f9e22c21feaf58e575af7615074cf75b66938beac",
+    "index_digest": "sha256:5b5d7506ab31d135431d9078c6c1452a73470573ecad8fbae46c1810fb72f2fd",
+    "section_count": 9,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r669-post690-f1f2-and-release-gate-addendum",
+    "revision": "b78c04d0ce97718fe32e2957fd23be048007a339",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 9,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "04d9b2becdfed726091580e441cf08f9b31a931e3b496f4ba1f2fb75c9bd081e",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "planfile_pr690_provenance": {
+    "repository": "semcod/planfile",
+    "pull_request": 690,
+    "head_sha": "30436174bfdf08cfa1f84874bca5a0b9d6d5f0b6",
+    "merge_commit": "581352fe25b8f77db1baa323555750fb78499f31",
+    "merged_at": "2026-12-29T23:06:05Z",
+    "merged_by": "tom-sapletta-com",
+    "merge_classification": "manual-owner-override",
+    "autonomous_validator_proof": false,
+    "onedev_status_at_pr_time": "FAILURE",
+    "onedev_description": "PLANFILE_DEPENDENCY_PIN_MISMATCH",
+    "central_container_deployed": false
+  },
+  "p0b_post690_f1f2_qualification": {
+    "schema": "uritime.atlas-r669.post690-p0b-f1f2-qualification/v1",
+    "verdict": "PASS",
+    "sources": {
+      "semcod/planfile": "581352fe25b8f77db1baa323555750fb78499f31",
+      "wellmanifest/autonomy": "f03adbdb0f440c678ac1a98add654e8ee7276e85",
+      "wellmanifest/wellman": "ab422c311436027fe7b694ec596e3fe59c0154e6",
+      "wellman_pinned_autonomy_revision": "25f729512fe3b0998735a69f5346681700b0b972"
+    },
+    "planfile_pr690_merge_actor": "tom-sapletta-com (manual-owner-override)",
+    "planfile_pr690_onedev_at_pr_time": "FAILURE (PLANFILE_DEPENDENCY_PIN_MISMATCH)",
+    "autonomy_cli_path": "repo://wellmanifest/autonomy/src/autonomy_check.py",
+    "pytest_autonomous_admission_gate": "22 passed in 8.16s",
+    "three_way_parity": {
+      "missing_scope": {
+        "autonomy": {
+          "decision": "needs_input",
+          "reasons": [
+            "MISSING_SCOPE"
+          ],
+          "rc": 1
+        },
+        "wellman": {
+          "decision": "needs_input",
+          "reasons": [
+            "MISSING_SCOPE"
+          ],
+          "rc": 1
+        },
+        "planfile": {
+          "decision": "needs_input",
+          "reasons": [
+            "MISSING_SCOPE"
+          ]
+        },
+        "planfile_canonical_cli": {
+          "decision": "needs_input",
+          "reasons": [
+            "MISSING_SCOPE"
+          ],
+          "cli_called": true
+        },
+        "all_4_equal": true
+      },
+      "unsupported_operation": {
+        "autonomy": {
+          "decision": "rejected",
+          "reasons": [
+            "UNSUPPORTED_OPERATION"
+          ],
+          "rc": 1
+        },
+        "wellman": {
+          "decision": "rejected",
+          "reasons": [
+            "UNSUPPORTED_OPERATION"
+          ],
+          "rc": 1
+        },
+        "planfile": {
+          "decision": "rejected",
+          "reasons": [
+            "UNSUPPORTED_OPERATION"
+          ]
+        },
+        "planfile_canonical_cli": {
+          "decision": "rejected",
+          "reasons": [
+            "UNSUPPORTED_OPERATION"
+          ],
+          "cli_called": true
+        },
+        "all_4_equal": true
+      },
+      "escaping_scope": {
+        "autonomy": {
+          "decision": "rejected",
+          "reasons": [
+            "ESCAPING_SCOPE"
+          ],
+          "rc": 1
+        },
+        "wellman": {
+          "decision": "rejected",
+          "reasons": [
+            "ESCAPING_SCOPE"
+          ],
+          "rc": 1
+        },
+        "planfile": {
+          "decision": "rejected",
+          "reasons": [
+            "ESCAPING_SCOPE"
+          ]
+        },
+        "planfile_canonical_cli": {
+          "decision": "rejected",
+          "reasons": [
+            "ESCAPING_SCOPE"
+          ],
+          "cli_called": true
+        },
+        "all_4_equal": true
+      },
+      "valid_corrected": {
+        "autonomy": {
+          "decision": "admitted",
+          "reasons": [],
+          "rc": 0
+        },
+        "wellman": {
+          "decision": "admitted",
+          "reasons": [],
+          "rc": 0
+        },
+        "planfile": {
+          "decision": "admitted",
+          "reasons": []
+        },
+        "planfile_canonical_cli": {
+          "decision": "admitted",
+          "reasons": [],
+          "cli_called": true
+        },
+        "all_4_equal": true
+      }
+    },
+    "f1": {
+      "claim_refused": true,
+      "claim_err": "autonomous_intake:needs_input:MISSING_SCOPE",
+      "start_refused": true,
+      "start_err": "autonomous_intake:needs_input:MISSING_SCOPE",
+      "status_refused": true,
+      "status_err": "autonomous_intake:needs_input:MISSING_SCOPE",
+      "state_unchanged_and_no_receipt": true,
+      "same_id_after_correction": true,
+      "claim_succeeds_after_correction": true
+    },
+    "f2": {
+      "duplicate_keys_refused": true,
+      "duplicate_keys_err": "duplicate JSON object key 'goal'",
+      "nan_refused": true,
+      "nan_err": "non-standard JSON constant 'NaN' is forbidden"
+    },
+    "human_ticket_claimable": true,
+    "idempotent_same_id": true,
+    "idempotent_created": [
+      true,
+      false
+    ],
+    "concurrent_4_threads_unique_ids": 1,
+    "concurrent_4_threads_created_true": 1,
+    "invariants": {
+      "writes_live_store": false,
+      "grants_dispatch_authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  },
+  "cotutorial_29eb3cb": {
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "runtime_parity_verdict": "PARITY_BLOCKED",
+    "runtime_parity_drifts": [
+      {
+        "field": "manifestSha256",
+        "installed": null,
+        "kind": "unknown_manifestSha256",
+        "source": "eae9bab8f4baec17b162756c5b1e0db12864a4ce331afcb6d29202477a2f7500"
+      },
+      {
+        "field": "cliFlags",
+        "installed": [],
+        "kind": "cli_flags_mismatch",
+        "source": [
+          "--domain-name",
+          "--markdown",
+          "--max-operations-per-partition",
+          "--partitioned"
+        ]
+      }
+    ],
+    "decisions_total": 3,
+    "decisions_rc_zero": 3
+  },
+  "pillars": {
+    "nxdo_196_x_reactor_120": "PASS",
+    "apifit_57_v02_compat_gate": "PASS",
+    "p0b_and_f1_f2_local_planfile_581352f": "PASS",
+    "planfile_pr690_deployment_and_onedev": "HOLD",
+    "environment_f3": "HOLD",
+    "schema_vs_checker_f4": "HOLD",
+    "ur01_plf005_acceptance": "HOLD",
+    "live_models_and_conversation": "NOT_RUN"
+  },
+  "invariants": {
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "new_canonical_ids": 0,
+    "formal_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "auto_create_tickets": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
