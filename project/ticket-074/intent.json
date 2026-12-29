@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-074",
+  "summary": "Record Atlas r6.57 wave-3 twin-lifecycle 9/564 EVIDENCE_BOUND and cotutorial #378/#379 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-074/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r657-wave3-twin-lifecycle-and-cotutorial-378-readback.md",
+    "docs/analysis/atlas-r657-wave3-twin-lifecycle-and-cotutorial-378-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "9ec714b83048c2ae7c6181cd92a384287b8ef3fb",
+    "targetBranch": "main",
+    "outcome": "Record verified Atlas r6.57 wave-3 readback (9/564 EVIDENCE_BOUND, 555 UNKNOWN, 0 CONFLICT; 5/89 P01-P05) after merging wellmanifest/twin-lifecycle#36 (PR-34.json, +2 VALID_JSON_BOUND) and observing parallel cotutorial/docs#34 (PR-23.json), together with wellmanifest/report#25 DockURI validation and live cotutorial @ aaa5c13 (#376/#378/#379) readback.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs analysis deliverable format with paired machine-readable .report.json and Polish docs:section markdown linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r657-wave3-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r657-wave3-twin-lifecycle-and-cotutorial-378-readback.md",
+            "docs/analysis/atlas-r657-wave3-twin-lifecycle-and-cotutorial-378-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/analysis/atlas-r657-wave3-twin-lifecycle-and-cotutorial-378-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r657-wave3-twin-lifecycle-and-cotutorial-378-readback.md"
+      }
+    ]
+  }
+}
