@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.68 wave 5: urireactor 8/8 live outputSchema tests (#108) and 9/10 (109/111) true fleet schema closure](analysis/atlas-r668-wave5-dockuri-output-schema-regression-tests-and-true-fleet-closure.md) ([JSON](analysis/atlas-r668-wave5-dockuri-output-schema-regression-tests-and-true-fleet-closure.report.json))
 - [Atlas r6.68 wave 4: urireactor 8/8 closed outputSchemas (#106), FLOW-DIAGNOSTICS triad closure, and 10-repo/111-op fleet audit](analysis/atlas-r668-wave4-urireactor-closed-output-schemas-fleet-audit-and-cotutorial-readback.md) ([JSON](analysis/atlas-r668-wave4-urireactor-closed-output-schemas-fleet-audit-and-cotutorial-readback.report.json))
 - [Atlas r6.68 wave 3: 100% 4-way 11-schema Report/VA parity, Report #48 qualification, and CoTutorial 111-op registry](analysis/atlas-r668-wave3-11schema-parity-report48-and-cotutorial-109op-readback.md) ([JSON](analysis/atlas-r668-wave3-11schema-parity-report48-and-cotutorial-109op-readback.report.json))
 - [Atlas r6.68 wave 2: ApiFit closed DockURI outputSchemas (#50), CoTutorial 10-repo/108-op registry, and ecosystem readback](analysis/atlas-r668-wave2-apifit-typed-output-schema-cotutorial-ops-and-flow-readback.md) ([JSON](analysis/atlas-r668-wave2-apifit-typed-output-schema-cotutorial-ops-and-flow-readback.report.json))
