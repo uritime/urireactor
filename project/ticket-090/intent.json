@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-090",
+  "summary": "Atlas r6.65 wave 2: CoTutorial #390, Report #34, URG #36 and NXDO readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-090/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.md",
+    "docs/analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "70d265193b948c306397e1579107c53cb44dc33f",
+    "targetBranch": "main",
+    "outcome": "Publish Atlas r6.65 wave 2 readback analysis and paired Report #26 validated JSON recording live qualification of CoTutorial #390 (src/dockuri.json discovery: 73 primary manifests / 398 raw / 386 unique URIs), Report #31/#34 start_header_preflight, URG #34->Report #33 roundtrip, URG #36, Scope #43/#44 (18 ops), NXDO-offline-preview-v0.3 (84 tests OK), and honest IDLE_LEASE_LIVE status for semcod/planfile/ticket-469.",
+    "nonGoals": [
+      "Duplicating open wellmanifest/report#35 (ticket-034) or taking over semcod/planfile/ticket-469 before lease expiry.",
+      "Modifying canonical Atlas IDs (256/564), granting acceptance, or unpacking r6.65-full.zip."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Repository-scoped wellmanifest/docs analysis deliverable paired with Report #26 validated JSON evidence attachment and docs/README.md index link.",
+      "components": [
+        {
+          "name": "atlas-r665-wave2-readback",
+          "paths": [
+            "docs/analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.md",
+            "docs/analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.report.json",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src .venv/bin/pytest -q -o addopts=\"\" -p no:wellmanifest_governance",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-090/README.md"
+      }
+    ]
+  }
+}
