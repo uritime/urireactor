@@ -1,0 +1,203 @@
+{
+  "schema": "uritime.urireactor/atlas-r668-wave5-readback/v1",
+  "as_of": "2026-12-29T20:44:30Z",
+  "atlas_release": "r6.68",
+  "atlas_revision_timestamp_utc": "20261229-194633Z",
+  "base_revision": "2a4940e77a4c98adf9ac56038dba14449e71c94b",
+  "docs_prepare_plan_sha256": "e90af41280e0d0b2acef36eb734300fea43d5e435e5fe999ff36edfcf801e6ea",
+  "document": {
+    "path": "docs/analysis/atlas-r668-wave5-dockuri-output-schema-regression-tests-and-true-fleet-closure.md",
+    "sha256": "a0e1bba81c22fbb8db294c3af47c492e49a2ed01bce079d05b0a07bdd257c694",
+    "bytes": 8351
+  },
+  "merged_prs": {
+    "uritime/urireactor#108": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-108",
+      "workstream": "application",
+      "kind": "FEATURE",
+      "head_sha": "3c75ef19f25ff5268cbd1cd019eb6b036dc9b89f",
+      "review_id": "PRR_kwDOWhxujc8AAAABhnpMSA",
+      "approval_id": 6551129160,
+      "merge_commit": "2a4940e77a4c98adf9ac56038dba14449e71c94b",
+      "merged_at": "2026-12-29T20:43:03Z",
+      "dockuri_manifest_tests": "5/5 OK",
+      "post_merge_unittest": "Ran 410 tests in 5.935s \u2014 OK (skipped=49)"
+    }
+  },
+  "observed_concurrent_merges": {
+    "wellmanifest/urg#48": {
+      "merge_commit": "41dfb7a86b710bca68f48363b525510a48d46492",
+      "merged_at": "2026-12-29T20:42:25Z",
+      "closed_output_schemas": "22/22"
+    }
+  },
+  "true_fleet_schema_closure": {
+    "schema": "atlas.r668-wave5-true-fleet-closure/v1",
+    "totals": {
+      "ops": 111,
+      "closed_object": 88,
+      "closed_array_of_objects": 2,
+      "typed_scalar": 19,
+      "open_object": 2
+    },
+    "fully_closed_or_typed_repos": "9/10",
+    "urg_pr48_merged": "41dfb7a86b710bca68f48363b525510a48d46492",
+    "repos": {
+      "uritime/urireactor": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 8,
+        "closed_object": 8,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "semcod/apifit": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 5,
+        "closed_object": 5,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "semcod/bottlenecks": {
+        "manifest_rel": "src/dockuri.json",
+        "ops": 6,
+        "closed_object": 4,
+        "closed_array_of_objects": 1,
+        "typed_scalar": 1,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "semcod/diagit": {
+        "manifest_rel": "src/dockuri.json",
+        "ops": 6,
+        "closed_object": 1,
+        "closed_array_of_objects": 1,
+        "typed_scalar": 2,
+        "open_object": 2,
+        "open_op_ids": [
+          "parse_diagit_process_uri",
+          "parse_diagit_dsl"
+        ],
+        "fully_closed_or_typed": false
+      },
+      "semcod/planfile": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 7,
+        "closed_object": 7,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "wellmanifest/urg": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 22,
+        "closed_object": 22,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "wellmanifest/scope": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 27,
+        "closed_object": 11,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 16,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "wellmanifest/uriprocess": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 16,
+        "closed_object": 16,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "wellmanifest/report": {
+        "manifest_rel": "operations/dockuri.json",
+        "ops": 8,
+        "closed_object": 8,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      },
+      "wellmanifest/validation-attestation": {
+        "manifest_rel": "profiles/dockuri.json",
+        "ops": 6,
+        "closed_object": 6,
+        "closed_array_of_objects": 0,
+        "typed_scalar": 0,
+        "open_object": 0,
+        "open_op_ids": [],
+        "fully_closed_or_typed": true
+      }
+    }
+  },
+  "cotutorial_ops": {
+    "cotutorial_source_head": "73214e615478e32d084334f299c7d79bbeac3608",
+    "partitioned_10_repo_scan": {
+      "domain": "atlas-r668-wave5",
+      "repositories": 10,
+      "operations": 111,
+      "partition_count": 2,
+      "max_operations_cap": 64,
+      "max_operations_per_partition": 64,
+      "complete_union_verified": true,
+      "duplicate_uri_count": 0,
+      "missing_operation_count": 0,
+      "union_uri_digest": "sha256:ae4d02df3e73413d988ba6c34de001655befdb0637987ed797abfeaf451fe4ab",
+      "partition_digest": "sha256:be5350073c11e68ed438a972c88409fd03d7580a356068effb613cb65440dfc2",
+      "authority": "advisory_only",
+      "production_gate": "HOLD"
+    },
+    "wellman_gate_probe_urireactor_rc": 0
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:a0e1bba81c22fbb8db294c3af47c492e49a2ed01bce079d05b0a07bdd257c694",
+    "index_digest": "sha256:7855d49053a86a5cbf6d3a1d9adbcc0a037406918d16fc59156fce089fc5f0ea",
+    "verdict_digest": "bf6c9466211adce9e9a6b20d6bfbc676c9bfa7df7a015252b829595d14900072",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
