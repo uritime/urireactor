@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.66 wave 3: Reactor->NXDO advisory harness (#96), native wellmanifest/priority qualification, and live NXDO/Bottlenecks/ApiFit reruns](analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.md) ([JSON](analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.report.json))
 - [Atlas r6.66 wave 2: urireactor DockURI 6->8 ops (#93/#94), r6.66 return bundle validation, Report #37/#38, URG #39/#40, Scope #46, and Fabless #70 x #67 roundtrip](analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.md) ([JSON](analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.report.json))
 - [Atlas r6.66 wave 1: proposal-only NXDO readback boundary (urireactor#91), subactor/reflex live contract, r6.66-delta verification, and Report #36 x URG #36/#38 7/7 qualification](analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.md) ([JSON](analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.report.json))
 - [Atlas r6.65 wave 2: CoTutorial #390 src/dockuri.json discovery (73 manifests / 398 raw / 386 unique URIs), Report #31/#34 preflight, URG #34->Report #33, URG #36, Scope #43/#44, and NXDO v0.3 readback](analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.md) ([JSON](analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.report.json))
