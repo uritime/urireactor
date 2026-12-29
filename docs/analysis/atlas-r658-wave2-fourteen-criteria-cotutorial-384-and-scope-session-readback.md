@@ -78,11 +78,21 @@ Fala 2 odczytowej i dowodowej realizacji `Atlas r6.58` bez naruszania obcych wor
   - `evaluate_session_continuity` na obu repozytoriach: `valid: true`, `production_gate: "HOLD"`, `recommendation: "REVIEW_UNKNOWN"` (`stale_or_unknown_snapshot_lease_preserved`).
 - **Rzeczywisty lead-time (`n=12` niezależnie zmergowanych PR-ów dowodowych):** `p50=142.5 s`, `min=65.0 s`, `max=393.0 s`, `merge_to_accept_n=0`.
 
-<!-- docs:section conclusions -->
-## Wnioski
-1. Kanoniczny postęp Atlasu wynosi **`14/564 EVIDENCE_BOUND`** (`550 UNKNOWN`, `0 CONFLICT`, **`0 ACCEPTED`**), a spójność `merge_commit` w `20` plikach `v1alpha1` wzrosła do **`19/20 OK_AT_MERGE`** (`0` duplikatów).
-2. **`cotutorial @ 7b880aa` (`#384/#383/#382`) jest zakwalifikowany** na oryginalnym `urg-local.json`: złącze `evaluations`↔`task_audits` wypełnia `evidence_ref`/`source_hash`, a strażniki fail-closed działają poprawnie dla brakującego/uszkodzonego hasha, złej wersji, statusu `ABSENT_FILE`, brakującego wpisu i konfliktu duplikatów.
-3. Pierwsze produkcyjne uruchomienie kolektora **`wellmanifest/scope @ 20190a2`** wykryło dwa realne braki interoperacyjności do obsługi w `wellmanifest/scope`: fałszywy alarm Luhn mod-10 na polu `ownerSession` oraz brak obsługi starszego formatu `wellmanifest.worktrees/v5`.
+<!-- docs:section facts -->
+## Fakty
+| Kontrola (`r6.58`, fala 2) | Wynik na żywo |
+| --- | --- |
+| Kanoniczny audyt `URG` (`ALL-564` / `P01–P05`) | **`14/564 EVIDENCE_BOUND`** (`550 UNKNOWN`, `VALID_JSON_BOUND: 10`) · **`5/89 P01–P05`** (`0 CONFLICT`) |
+| `20` plików `docs/evidence/*.json` przy `merge_commit` | **`19/20 OK_AT_MERGE`**, `34` unikalnych ID, `0` duplikatów, `1` dryf (`policy-dsl/PR-45.json`, obcy `ticket-049`) |
+| `cotutorial @ 7b880aa` (`urg-local.json`) | `89` ID, `3/86/0`, wypełnione `evidence_ref` i `source_hash`; strażniki `NEG-A/B/C/D/E` degradują do `UNKNOWN`; `#383` `SCOPE_MISMATCH` / `COMPARABLE` (`89/89`, `wip_delta=+2`); `#382` deterministyczne (`3310` B) |
+| Katalog DockURI (`9` repo) | `49` operacji (w tym `wellmanifest/scope`: `8`), `narrow_choices("session metadata continuity")` znajduje obie operacje `scope` |
+| `wellmanifest/scope @ 20190a2` (`99` testów OK) | `urireactor`: `payment_card_pan_forbidden` (fałszywy alarm Luhn na `ownerSession` w `ticket-064`); `saas-lifecycle`: `invalid_lease_record` (2 starsze pliki `wellmanifest.worktrees/v5`) |
+| Lead-time (`n=12` PR-ów dowodowych) | `p50=142.5 s`, `min=65.0 s`, `max=393.0 s`, `merge_to_accept_n=0` |
+
+<!-- docs:section hypotheses -->
+## Hipotezy
+1. Po domknięciu obcego `wellmanifest/policy-dsl/ticket-049` (`PR-45.json` → `ef2d589144a1...`) wszystkie **`20/20`** plików `v1alpha1` osiągną pełną zgodność z `merge_commit`.
+2. Zawężenie skanera PAN w `wellmanifest/scope` (pseudonimizacja `ownerSession` przed skanowaniem Luhn) oraz jawne rozpoznawanie starszego schematu `wellmanifest.worktrees/v5` przywrócą `valid: true` na żywych repozytoriach.
 
 <!-- docs:section limitations -->
 ## Ograniczenia i otwarte ryzyka
@@ -91,3 +101,9 @@ Fala 2 odczytowej i dowodowej realizacji `Atlas r6.58` bez naruszania obcych wor
 - `cotutorial` nie weryfikuje bajtów plików na dysku dla składniowo poprawnego 64-hex `file_sha256` — ta odpowiedzialność pozostaje w `wellmanifest/urg`.
 - `wellmanifest/scope` `collect_local_session_metadata` zwraca `valid: false` dla `uritime/urireactor` (fałszywy alarm Luhn na `ownerSession`) oraz dla `wellmanifest/saas-lifecycle` (pliki `wellmanifest.worktrees/v5`).
 - `live_models_b5: NOT_RUN`, `native_conversation_integration: NOT_RUN`, `merge_to_accept_n: 0`.
+
+<!-- docs:section recommendations -->
+## Rekomendacje
+1. **W `wellmanifest/scope`**: pseudonimizować/wykluczać syntetyczne identyfikatory `ownerSession` przed kontrolą PAN Luhn oraz obsługiwać/jawnie klasyfikować pliki `wellmanifest.worktrees/v5` w `collect_local_session_metadata`.
+2. **Dokończyć obcy `wellmanifest/policy-dsl/ticket-049`** (`docs/evidence/PR-45.json` → `ef2d589144a1...`), aby zamknąć ostatni dryf `merge_commit` (`19/20 → 20/20`).
+3. **Zachować `production_gate: HOLD`** do czasu formalnej decyzji niezależnego weryfikatora nad `UR-01` i pozostałymi `13` kryteriami `EVIDENCE_BOUND`.

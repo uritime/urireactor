@@ -363,9 +363,9 @@
     }
   },
   "report_26_markdown_receipt_check": {
-    "section_count": 6,
-    "doc_raw_sha256": "sha256:43fab9c1d358a2f75d686c63016b94110c308e4db87d13d523330cb1ea6f01ef",
-    "index_digest": "sha256:200110e73028d25306fb5f255eff00b622b6be93ad8635de4da72b064a646b1d",
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:e80e36c59bdfd1fe04b8ea9a1f09f19ccb0420fc27390aca2369f9737ab291d5",
+    "index_digest": "sha256:eaa37aa2ab04fc02fcdc6b3d7db6ed47f67761ad9cf979933c4c643d0cdc450f",
     "pass_valid": true,
     "pass_status": "PASS",
     "pass_findings": [],
