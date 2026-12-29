@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-096",
+  "summary": "Atlas r6.66 wave 3: add read-only NXDO advisory Reactor.step harness and synthetic cycle tests",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-096/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/urireactor/nxdo_advisory_readback.py",
+    "tests/test_nxdo_advisory_reactor_cycle.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ef55aec0dd7e97cc6a8f593bfcec24d7b06d25da",
+    "targetBranch": "main",
+    "outcome": "Add pure stdlib nxdo_advisory_harness(...) for Reactor.step and 7 isolated synthetic cycle unittest cases covering authorized qualification, protected backlog items, duplicate suppression, policy deny, missing/expired grants producing URG gaps, execute/extra-key fail-closed rejection, HOLD non-pollution of dedupe state, and deterministic Markdown digests.",
+    "nonGoals": [
+      "Modifying operations/dockuri.json or any foreign repository/worktree.",
+      "Invoking LLMs, mutating live stores or backlogs, modifying canonical Atlas IDs (256/564), or granting execution/acceptance/production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Extend the existing pure-stdlib nxdo_advisory_readback module with a Reactor.step-compatible read-only harness factory and verify end-to-end state/receipt/gap invariants against a temporary SQLite Reactor instance.",
+      "components": [
+        {
+          "name": "nxdo-advisory-readback-harness",
+          "paths": [
+            "src/urireactor/nxdo_advisory_readback.py",
+            "tests/test_nxdo_advisory_reactor_cycle.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add nxdo_advisory_harness(prior_proposal_digests=()) helper in urireactor.nxdo_advisory_readback"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-096/README.md"
+      }
+    ]
+  }
+}

@@ -448,3 +448,95 @@ def render_nxdo_advisory_proposal_markdown(report: Mapping[str, Any]) -> dict[st
         "markdown": markdown,
         **_HOLD_INVARIANTS,
     }
+
+
+_ALLOWED_HARNESS_PAYLOAD_KEYS = frozenset({"ranking_report", "now_utc", "include_markdown"})
+
+
+def nxdo_advisory_harness(prior_proposal_digests: Sequence[str] = ()):
+    """Build a read-only ``Reactor.step`` harness for NXDO advisory proposals.
+
+    Maintains an in-memory ``seen_digests`` set for duplicate suppression across
+    identical ``(snapshot_digest, strategy_digest, policy_digest, producer_digest)``
+    tuples without touching any external store or invoking any LLM.
+    """
+    seen_digests: set[str] = set()
+    if isinstance(prior_proposal_digests, Sequence) and not isinstance(
+        prior_proposal_digests, (str, bytes)
+    ):
+        for entry in prior_proposal_digests:
+            normalized = _normalize_digest(entry)
+            if normalized is not None:
+                seen_digests.add(normalized)
+
+    def harness(plan: Mapping[str, Any], _key: str) -> dict[str, Any]:
+        if not isinstance(plan, Mapping) or plan.get("mode") != "read":
+            return {
+                "status": "failed",
+                "result": {
+                    "reason": "nxdo_advisory_readback_requires_read_mode",
+                    **_HOLD_INVARIANTS,
+                },
+            }
+
+        payload = plan.get("payload")
+        if (
+            not isinstance(payload, Mapping)
+            or not set(payload.keys()).issubset(_ALLOWED_HARNESS_PAYLOAD_KEYS)
+            or not isinstance(payload.get("ranking_report"), Mapping)
+            or not isinstance(payload.get("now_utc"), str)
+        ):
+            return {
+                "status": "failed",
+                "result": {
+                    "reason": "invalid_nxdo_advisory_payload",
+                    **_HOLD_INVARIANTS,
+                },
+            }
+
+        if "include_markdown" in payload:
+            include_markdown = payload["include_markdown"]
+            if type(include_markdown) is not bool:
+                return {
+                    "status": "failed",
+                    "result": {
+                        "reason": "invalid_nxdo_advisory_payload",
+                        **_HOLD_INVARIANTS,
+                    },
+                }
+        else:
+            include_markdown = True
+
+        receipt = qualify_nxdo_advisory_proposal(
+            ranking_report=payload["ranking_report"],
+            now_utc=payload["now_utc"],
+            prior_proposal_digests=tuple(sorted(seen_digests)),
+        )
+        status = receipt.get("status")
+        if status not in ("QUALIFIED", "DUPLICATE_PROPOSAL"):
+            return {
+                "status": "failed",
+                "result": {
+                    "receipt": receipt,
+                    "markdown_receipt": None,
+                    **_HOLD_INVARIANTS,
+                },
+            }
+
+        dedupe_key = receipt.get("proposal_dedupe_key")
+        if status == "QUALIFIED" and _is_nonempty_str(dedupe_key):
+            seen_digests.add(dedupe_key)
+
+        markdown_receipt = (
+            render_nxdo_advisory_proposal_markdown(receipt) if include_markdown else None
+        )
+        return {
+            "status": "done",
+            "result": {
+                "receipt": receipt,
+                "markdown_receipt": markdown_receipt,
+                **_HOLD_INVARIANTS,
+            },
+        }
+
+    return harness
