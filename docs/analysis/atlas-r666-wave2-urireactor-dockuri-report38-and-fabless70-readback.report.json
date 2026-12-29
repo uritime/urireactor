@@ -1,0 +1,138 @@
+{
+  "schema": "uritime.urireactor/atlas-r666-wave2-readback/v1",
+  "as_of": "2026-12-29T19:06:00Z",
+  "atlas_release": "r6.66",
+  "atlas_revision_timestamp_utc": "20261229-182646Z",
+  "base_revision": "310b0ca52d7b364b091a624f90e01126a5e46841",
+  "docs_prepare_plan_sha256": "92da1bd23a249daa5ca601a4f4becd5be4709d328c490bcc21134fcb5ee40bd7",
+  "new_canonical_atlas_ids": 0,
+  "writes_live_store": false,
+  "ledger_presence_equals_accepted": false,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "native_merge_to_accepted_n": 0,
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "urireactor_dockuri_rollout": {
+    "uritime/urireactor#93": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-093",
+      "workstream": "application",
+      "head_sha": "198ef442a64a8e40d732a37286d83d57052b4a82",
+      "review_id": "PRR_kwDOWhxujc8AAAABhmdL4w",
+      "approval_id": 6549883875,
+      "merge_commit": "3e14345b33f0418f7c80832e5eaaa1b831756564",
+      "merged_at": "2026-12-29T19:02:18Z"
+    },
+    "uritime/urireactor#94": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-094",
+      "workstream": "integration",
+      "head_sha": "c75ae7b31c192249bcdec90171648ae4b22b7600",
+      "review_id": "PRR_kwDOWhxujc8AAAABhmfeGw",
+      "approval_id": 6549921307,
+      "merge_commit": "310b0ca52d7b364b091a624f90e01126a5e46841",
+      "merged_at": "2026-12-29T19:05:25Z",
+      "dockuri_ops_count": 8,
+      "cotutorial_390_discovered_count": 8
+    }
+  },
+  "archives_184155_and_nxdo": {
+    "Atlas-r6.66-return-bundle-20261229-184155.zip": {
+      "bytes": 13077,
+      "files": 12,
+      "sha256": "029dcc8a868af972e16749b2a5dde6e500d12eef326697ef7df769687698baea",
+      "validate_default_status": "UNKNOWN",
+      "validate_default_findings": [
+        "incomplete_coverage"
+      ],
+      "validate_no_complete_cov_status": "PASS",
+      "validate_no_complete_cov_findings": []
+    },
+    "Atlas-r6.66-readback-20261229-184155.zip": {
+      "bytes": 11864,
+      "files": 10,
+      "sha256": "6736b44c361993c57ef000949f29a2f3396a723bac94d332cd4c3457bc9e2238"
+    },
+    "NXDO-offline-preview-v0.3.zip": {
+      "bytes": 93765,
+      "files": 38,
+      "sha256": "53c6e3751193afcfbfad5056a7c397768d258ccc2f3d30be935b552cd561e2e9",
+      "authority": "advisory_only"
+    }
+  },
+  "cross_repo_qualifications": {
+    "report_37_batch": {
+      "merge_commit": "a5b42e4",
+      "authentic": "PASS []",
+      "tampered": "FAIL []"
+    },
+    "report_38_urg_schemas_count": 7,
+    "urg_39_dockuri_ops_count": 18,
+    "urg_40_lifecycle_markdown": {
+      "merge_commit": "a1db57a",
+      "function": "render_lifecycle_summary_markdown"
+    },
+    "scope_46_dockuri_ops_count": 20,
+    "fabless_70_x_ticket_071": {
+      "merge_commit": "dd8496d",
+      "operator_margin": {
+        "numerator": 30000,
+        "denominator": 50000,
+        "sample_count": 1,
+        "value": 0.6,
+        "small_sample": true
+      },
+      "markdown_schema": "fabless.engagement-kpi-markdown/v1alpha1",
+      "deterministic": true,
+      "production_gate": "HOLD",
+      "markdown_digest": "sha256:a4343484101669aee7740fcb85b202de8b4389ec9648c5dd33ab1b4a9dce4146"
+    }
+  },
+  "readonly_status": {
+    "planfile_ticket_469": {
+      "state": "IDLE_LEASE_LIVE",
+      "expires_at": "2026-12-29T19:31:17Z",
+      "action": "UNTOUCHED_BEFORE_EXPIRY"
+    },
+    "semcod_nxdo_head": "1315d1bd1d3dbcb11efd3a308d101f654429125f",
+    "semcod_nxdo_state": "DIRTY_PRIMARY_UNTOUCHED",
+    "host_disk": {
+      "avail": "30G",
+      "use_pct": "99%"
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:895fdd721b5bc1c5484b6ac3e9f4847bf5fda5ed2d0be59f4d75fab18693e78d",
+    "index_digest": "sha256:7fcb3d53f1cf7cedbed568a84caef58a65dfd1ddaf508943d7d78d686864fb8f",
+    "verdict_digest": "86f6456b2ceca6801b7f625171e7d1d60144587e32e23feaedaf11095b4aa6c5",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "writes_live_store": false,
+    "ledger_presence_equals_accepted": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}

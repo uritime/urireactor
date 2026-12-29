@@ -87,6 +87,21 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
         actual = {op["id"]: op["runtimeRef"] for op in manifest["operations"]}
         self.assertTrue(expected.items() <= actual.items())
 
+    def test_manifest_declares_nxdo_advisory_readback_callables(self) -> None:
+        manifest = _load_strict(MANIFEST_PATH)
+        ops = manifest["operations"]
+        self.assertEqual(len(ops), 8)
+        actual = {op["id"]: op["runtimeRef"] for op in ops}
+        expected_nxdo = {
+            "qualify_nxdo_advisory_proposal": (
+                "src/urireactor/nxdo_advisory_readback.py:qualify_nxdo_advisory_proposal"
+            ),
+            "render_nxdo_advisory_proposal_markdown": (
+                "src/urireactor/nxdo_advisory_readback.py:render_nxdo_advisory_proposal_markdown"
+            ),
+        }
+        self.assertTrue(expected_nxdo.items() <= actual.items())
+
 
 if __name__ == "__main__":
     unittest.main()
