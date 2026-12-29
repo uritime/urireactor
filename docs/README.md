@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.54 Priority A criterion evidence gaps (P01-P05 & 564), live VA @ 3be8c10 readback, and 91-op DockURI parity](analysis/atlas-r654-priority-a-evidence-gaps-and-91-op-dockuri-readback.md) ([JSON](analysis/atlas-r654-priority-a-evidence-gaps-and-91-op-dockuri-readback.report.json))
 - [Atlas r6.53 independent soak verifier readback (:240..:543), 17-manifest DockURI parity, and 10 synthetic invocations](analysis/atlas-r653-independent-soak-verifier-and-dockuri-parity-readback.md) ([JSON](analysis/atlas-r653-independent-soak-verifier-and-dockuri-parity-readback.report.json))
 - [Atlas r6.49 first live 24h+ QUALIFIED_OBSERVATION R4 continuity soak readback (:240..:531)](analysis/atlas-r649-24h-qualified-r4-soak-readback.md) ([JSON](analysis/atlas-r649-24h-qualified-r4-soak-readback.report.json))
 - [Atlas r6.49 live 97-slot R4 soak audit (:240..:528) and 6-repo read-only DockURI catalog readback](analysis/atlas-r649-r4-soak-and-dockuri-catalog-readback.md) ([JSON](analysis/atlas-r649-r4-soak-and-dockuri-catalog-readback.report.json))
