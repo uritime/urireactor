@@ -1,0 +1,348 @@
+{
+  "schema": "uritime.urireactor/atlas-r657-wave2-readback/v1",
+  "as_of": "2026-12-29T14:24:00Z",
+  "atlas_release": "r6.57",
+  "base_revision": "72131c1865d3370070c07e75f0572e64629d0a57",
+  "docs_prepare_plan_sha256": "57681634652cf31223f3bf20a7fdfbfb8c2725e4632259746338c8e30d5e4155",
+  "new_canonical_atlas_ids": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "component_revisions": {
+    "wellmanifest/urg": "881b280",
+    "wellmanifest/report": "81b6678",
+    "cotutorial/cotutorial": "810ead6",
+    "wellmanifest/policy-dsl": "fcfb709593e98abb493cbf2791235721bf2f76f4",
+    "wellmanifest/dsl": "ffb55338f6670ce46d93b008685fd202a0690e32",
+    "wellmanifest/code-dsl": "a9b78adcb43e028a5ac28c24a9ddad6151ded33e"
+  },
+  "cotutorial_decision_routing": {
+    "registry_repos": 6,
+    "registry_operations": 49,
+    "narrow_choices_checks": {
+      "proc://wellmanifest-urg/audit-criterion-evidence-files/v1": {
+        "hits": 1,
+        "top_hit": "urg:proc://wellmanifest-urg/audit-criterion-evidence-files/v1"
+      },
+      "proc://wellmanifest-report/validate-criterion-report/v1": {
+        "hits": 1,
+        "top_hit": "report:proc://wellmanifest-report/validate-criterion-report/v1"
+      },
+      "proc://wellmanifest-report/build-bottleneck-report/v1": {
+        "hits": 1,
+        "top_hit": "report:proc://wellmanifest-report/build-bottleneck-report/v1"
+      },
+      "proc://wellmanifest-report/nonexistent-stale-op/v1": {
+        "hits": 0,
+        "top_hit": null
+      },
+      "audit criterion evidence files": {
+        "hits": 8,
+        "top_hit": "urg:proc://wellmanifest-urg/audit-criterion-evidence-files/v1"
+      },
+      "build bottleneck report": {
+        "hits": 8,
+        "top_hit": "report:proc://wellmanifest-report/build-bottleneck-report/v1"
+      }
+    },
+    "decide_cli_checks": {
+      "urg_audit": {
+        "rc": 2,
+        "status": "blocked",
+        "reason": "chooser_unavailable"
+      },
+      "report_validate": {
+        "rc": 2,
+        "status": "blocked",
+        "reason": "chooser_unavailable"
+      },
+      "report_bottleneck": {
+        "rc": 2,
+        "status": "blocked",
+        "reason": "chooser_unavailable"
+      },
+      "stale_uri": {
+        "rc": 2,
+        "status": "blocked",
+        "reason": "chooser_refused"
+      }
+    },
+    "excluded_unregistered_repos": [
+      "cotutorial/docs",
+      "semcod/gitev"
+    ]
+  },
+  "wave2_evidence_prs": [
+    {
+      "repository": "wellmanifest/policy-dsl",
+      "ticket": "ticket-048",
+      "pr_number": 57,
+      "evidence_path": "wellmanifest/policy-dsl/docs/evidence/PR-45.json",
+      "evidence_sha256": "4c385d8328d3ba36fbb3c56482bb530a1a68f475a5016d2056dbeacc529a4aed",
+      "bound_criterion_id": "wellmanifest/policy-dsl/p-02#primary:f0940f4c8890b09f",
+      "source_pr": 45,
+      "source_review_id": "PRR_kwDOT4mizc8AAAABgptJ0g",
+      "head_sha": "5b8a560411404391908c9798c65d1606912f205d",
+      "merge_commit": "fcfb709593e98abb493cbf2791235721bf2f76f4",
+      "review_id": "PRR_kwDOT4mizc8AAAABhi7e_w",
+      "merged_by": "app/ifuri-validator-agent",
+      "claimed_at": "2026-12-29T14:15:26Z",
+      "pr_created_at": "2026-12-29T14:16:55Z",
+      "merged_at": "2026-12-29T14:19:10Z",
+      "active_seconds": 89.0,
+      "wait_seconds": 135.0,
+      "local_checks": {
+        "unittest": "127 OK",
+        "wellman": "0 error(s)",
+        "governance": "GOV-PASS (0/0)"
+      },
+      "ci_checks": "2/2 SUCCESS",
+      "unbound_siblings_kept_unknown": [
+        "wellmanifest/policy-dsl/p-02#r61-device-parity:78b7f6746b913b1a",
+        "wellmanifest/policy-dsl/p-02#r681-business-flow:8d99af35251dddaf"
+      ]
+    },
+    {
+      "repository": "wellmanifest/dsl",
+      "ticket": "ticket-043",
+      "pr_number": 62,
+      "evidence_path": "wellmanifest/dsl/docs/evidence/PR-57.json",
+      "evidence_sha256": "323c16fd2e62abb0a034c78258d9229d6ef7681be69b50c4b51fc1e67df5d516",
+      "bound_criterion_id": "wellmanifest/dsl/dsl-01#primary:e339151944be728b",
+      "source_pr": 57,
+      "source_review_id": "PRR_kwDOTzKVVs8AAAABgxExPg",
+      "head_sha": "8335002719d2d3b407ec7956d38fc6ac016b5c7e",
+      "merge_commit": "ffb55338f6670ce46d93b008685fd202a0690e32",
+      "review_id": "PRR_kwDOTzKVVs8AAAABhi-k3g",
+      "approval_id": "6546236638",
+      "receipt_ref": "receipt:github-pr:wellmanifest/dsl:62",
+      "merged_by": "app/ifuri-validator-agent",
+      "claimed_at": "2026-12-29T14:15:26Z",
+      "pr_created_at": "2026-12-29T14:16:44Z",
+      "merged_at": "2026-12-29T14:23:17Z",
+      "active_seconds": 78.0,
+      "wait_seconds": 393.0,
+      "local_checks": {
+        "unittest": "14+7=21 OK",
+        "governance": "GOV-PASS (0/0)"
+      },
+      "ci_checks": "6/6 SUCCESS",
+      "remediation_note": "Initial CI failed GOV-DELIVERY-001; added explicit delivery block in project/ticket-043/intent.json.",
+      "unbound_siblings_kept_unknown": [
+        "wellmanifest/dsl/dsl-01#r65-residual:b3c3a7275e01181e",
+        "wellmanifest/dsl/dsl-01#r65-native-registry-owner:9cc06419d5212905",
+        "wellmanifest/dsl/dsl-01#r65-contact-front-oql:2710c7b0404e1ecf"
+      ]
+    },
+    {
+      "repository": "wellmanifest/code-dsl",
+      "ticket": "ticket-018",
+      "pr_number": 18,
+      "evidence_path": "wellmanifest/code-dsl/docs/evidence/PR-16.json",
+      "evidence_sha256": "76910747178ea5297a69d09f9464252c4bb00cbb0e25410a956ffb61d1a29dc3",
+      "bound_criterion_id": "wellmanifest/code-dsl/cd-01#primary:bf37a4b65351e835",
+      "source_pr": 16,
+      "source_review_id": "PRR_kwDOT4ZMpc8AAAABgxGt_w",
+      "head_sha": "39d92b7043c1e01e5a5151d9a2b72d684501ad10",
+      "merge_commit": "a9b78adcb43e028a5ac28c24a9ddad6151ded33e",
+      "review_id": "PRR_kwDOT4ZMpc8AAAABhi9aOw",
+      "approval_id": "6546217531",
+      "receipt_ref": "receipt:github-pr:wellmanifest/code-dsl:18",
+      "merged_by": "app/ifuri-validator-agent",
+      "claimed_at": "2026-12-29T14:15:26Z",
+      "pr_created_at": "2026-12-29T14:16:42Z",
+      "merged_at": "2026-12-29T14:21:20Z",
+      "active_seconds": 76.0,
+      "wait_seconds": 278.0,
+      "local_checks": {
+        "unittest": "26 OK",
+        "wellman": "0 error(s)",
+        "governance": "GOV-PASS (0/0)"
+      },
+      "ci_checks": "2/2 SUCCESS",
+      "remediation_note": "Initial CI failed GOV-DELIVERY-001; added explicit delivery block in project/ticket-018/intent.json.",
+      "unbound_siblings_kept_unknown": []
+    }
+  ],
+  "urg_audit": {
+    "bound_criterion_ids": [
+      "wellmanifest/code-dsl/cd-01#primary:bf37a4b65351e835",
+      "wellmanifest/dsl/dsl-01#primary:e339151944be728b",
+      "wellmanifest/dsl/dsl-02#primary:f79ef5ac1b09de14",
+      "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+      "wellmanifest/policy-dsl/p-02#primary:f0940f4c8890b09f",
+      "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835"
+    ],
+    "p01_p05": {
+      "counts": {
+        "total": 89,
+        "evidence_bound": 4,
+        "unknown": 85,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 25,
+        "by_file_status": {
+          "ABSENT_FILE": 8,
+          "MISSING_REF": 4,
+          "NON_JSON_EVIDENCE": 9,
+          "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 1,
+          "VALID_JSON_BOUND": 3
+        }
+      },
+      "report_digest": "sha256:c8fc95e436cddb614f38a8bd57a236edcee3c7e16e854b78bdc7c77ed8eb6e68",
+      "validate_criterion_report_issues": []
+    },
+    "all_564": {
+      "counts": {
+        "total": 564,
+        "evidence_bound": 6,
+        "unknown": 558,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 256,
+        "by_file_status": {
+          "ABSENT_FILE": 143,
+          "MISSING_REF": 94,
+          "NON_JSON_EVIDENCE": 13,
+          "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 2,
+          "VALID_JSON_BOUND": 4
+        }
+      },
+      "report_digest": "sha256:86ddf090ce69111964c7404d64b6ec5648e50df4355971edf5007c753dff4116",
+      "validate_criterion_report_issues": []
+    }
+  },
+  "cotutorial_bottleneck_report": {
+    "single_n6_with_urg_audits": {
+      "rc": 0,
+      "total_records": 570,
+      "stage_counts": {
+        "EVIDENCE_BOUND": 6,
+        "UNKNOWN": 564,
+        "ACCEPTED": 0
+      },
+      "data_coverage": 0.0105,
+      "elapsed_assigned_to_merged": {
+        "n": 6,
+        "p50_seconds": 300.0,
+        "p90_seconds": 412.5
+      },
+      "active_seconds": {
+        "n": 6,
+        "p50_seconds": 83.5,
+        "p90_seconds": 146.0
+      },
+      "wait_seconds": {
+        "n": 6,
+        "p50_seconds": 157.0,
+        "p90_seconds": 335.5
+      },
+      "elapsed_merged_to_accepted": {
+        "n": 0,
+        "p50_seconds": null,
+        "p90_seconds": null
+      },
+      "lead_time_measurement_valid": true,
+      "lead_time_status": "MEASURED"
+    },
+    "compare_after_with_urg_audits": {
+      "rc": 2,
+      "error": "bottleneck_report_failed",
+      "detail": "source_flags_not_supported_with_compare_after"
+    },
+    "single_n6_cohort_only": {
+      "rc": 0,
+      "report_digest": "sha256:8f26a0c02693f930c88e60d8d671d6e9b6d941b7d9d94700d18842978746d216",
+      "data_coverage": 1.0,
+      "unknown_timestamp_count": 0,
+      "elapsed_assigned_to_merged": {
+        "n": 6,
+        "p50_seconds": 300.0,
+        "p90_seconds": 412.5
+      },
+      "active_seconds": {
+        "n": 6,
+        "p50_seconds": 83.5,
+        "p90_seconds": 146.0
+      },
+      "wait_seconds": {
+        "n": 6,
+        "p50_seconds": 157.0,
+        "p90_seconds": 335.5
+      },
+      "elapsed_merged_to_accepted": {
+        "n": 0,
+        "p50_seconds": null,
+        "p90_seconds": null
+      },
+      "oldest_blocked_age_seconds": 1440.0,
+      "waiting_summary": [
+        {
+          "waiting_owner": "app/ifuri-validator-agent",
+          "waiting_step": "independent_acceptance",
+          "count": 6,
+          "affected_repos": [
+            "wellmanifest/code-dsl",
+            "wellmanifest/dsl",
+            "wellmanifest/policy-dsl",
+            "wellmanifest/uriprocess"
+          ],
+          "oldest_blocked_age_seconds": 1440.0
+        }
+      ],
+      "lead_time_measurement_valid": true,
+      "lead_time_status": "MEASURED"
+    },
+    "two_window_comparison_n3_to_n6": {
+      "rc": 0,
+      "status": "COMPARABLE",
+      "before_digest": "sha256:ae5d0cbab3a8ffdc9f6e71d6bfaa5fc14a46b7dc8bbd27334c1b9cb86ef9adc3",
+      "after_digest": "sha256:8f26a0c02693f930c88e60d8d671d6e9b6d941b7d9d94700d18842978746d216",
+      "comparison_digest": "sha256:efe8db0dd0d980125e3f0d9cdc81b6be007c57ac40bd56c94a17752480f074ca",
+      "cohort_summary": {
+        "before_count": 3,
+        "after_count": 6,
+        "matched_count": 3,
+        "added_count": 3,
+        "removed_count": 0,
+        "same_cohort": false,
+        "matched_cohort_deltas": {
+          "accepted_delta": 0,
+          "wip_delta": 0,
+          "stage_advancements": 0,
+          "stage_regressions": 0
+        },
+        "before_lead_time_valid_count": 3,
+        "after_lead_time_valid_count": 3
+      },
+      "deltas": {
+        "accepted_delta": 0,
+        "accepted_per_hour_delta": 0.0,
+        "wip_delta": 3,
+        "rework_rate_delta": 0.0,
+        "oldest_blocked_age_delta_seconds": 1380.0
+      }
+    }
+  },
+  "next_clean_candidate": {
+    "repository": "wellmanifest/twin-lifecycle",
+    "task_ids": [
+      "wellmanifest/twin-lifecycle/tl-01",
+      "wellmanifest/twin-lifecycle/tl-02"
+    ],
+    "source_pr": 34,
+    "source_merge_commit": "fd80810189f965f10aca6ce45937b639c76b1044",
+    "source_review_id": "PRR_kwDOT4HscM8AAAABgxEGtw",
+    "validator_registered": true
+  },
+  "invariants": {
+    "evidence_bound_not_equal_accepted": true,
+    "formally_accepted": 0,
+    "host_paths_present": false
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-073",
+  "summary": "Record Atlas r6.57 wave-2 6/564 EVIDENCE_BOUND and cotutorial #375 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-073/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r657-wave2-six-criteria-and-cotutorial-375-readback.md",
+    "docs/analysis/atlas-r657-wave2-six-criteria-and-cotutorial-375-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "72131c1865d3370070c07e75f0572e64629d0a57",
+    "targetBranch": "main",
+    "outcome": "Record verified Atlas r6.57 wave-2 readback (6/564 EVIDENCE_BOUND, 558 UNKNOWN, 0 CONFLICT) after merging wellmanifest/policy-dsl#57 (PR-45.json), wellmanifest/dsl#62 (PR-57.json), and wellmanifest/code-dsl#18 (PR-16.json), together with live cotutorial @ 810ead6 (#372/#373/#375) bottleneck-report, waiting attribution, and cohort comparison metrics.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs analysis deliverable format with paired machine-readable .report.json and Polish docs:section markdown linked from docs/README.md, keeping EVIDENCE_BOUND != ACCEPTED and production_gate: HOLD explicit.",
+      "components": [
+        {
+          "name": "atlas-r657-wave2-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r657-wave2-six-criteria-and-cotutorial-375-readback.md",
+            "docs/analysis/atlas-r657-wave2-six-criteria-and-cotutorial-375-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./.venv/bin/python -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/analysis/atlas-r657-wave2-six-criteria-and-cotutorial-375-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r657-wave2-six-criteria-and-cotutorial-375-readback.md"
+      }
+    ]
+  }
+}
