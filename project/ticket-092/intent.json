@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-092",
+  "summary": "Atlas r6.66 wave 1: NXDO readback, Reflex, and Report #36 qualification",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-092/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.md",
+    "docs/analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "58c0e82ff54a672afcddbca03881bd0921eae64f",
+    "targetBranch": "main",
+    "outcome": "Publish Atlas r6.66 wave 1 readback analysis and paired Report #26 validated JSON recording uritime/urireactor#91 (proposal-only NXDO advisory readback boundary), r6.66-delta 69/69 verification with separate archive_vs_full and dir_vs_uncomp denominators, report#31/#34 and #27/#30 qualification, subactor/reflex live contract (6 pure ops, 459 passed), Report #36 x URG #36/#38 7/7 qualification, and read-only fleet/P0 snapshot.",
+    "nonGoals": [
+      "Modifying canonical Atlas IDs (256/564), granting acceptance, or unpacking r6.65-full.zip.",
+      "Touching foreign worktrees (semcod/nxdo, subactor/reflex/ticket-077, semcod/planfile/ticket-469)."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Repository-scoped wellmanifest/docs analysis deliverable paired with Report #26 validated JSON evidence attachment and docs/README.md index link.",
+      "components": [
+        {
+          "name": "atlas-r666-wave1-readback",
+          "paths": [
+            "docs/analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.md",
+            "docs/analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.report.json",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-092/README.md"
+      }
+    ]
+  }
+}
