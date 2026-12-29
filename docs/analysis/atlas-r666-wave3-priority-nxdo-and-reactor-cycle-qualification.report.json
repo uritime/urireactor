@@ -1,0 +1,206 @@
+{
+  "schema": "uritime.urireactor/atlas-r666-wave3-qualification-readback/v1",
+  "as_of": "2026-12-29T19:19:46.929459Z",
+  "atlas_release": "r6.66",
+  "atlas_revision_timestamp_utc": "20261229-182646Z",
+  "base_revision": "1c6f73d481dc43a6603026dd1d36d4c31b57db95",
+  "docs_prepare_plan_sha256": "4879f2737c8b9fc16f56e50db7626bb7b92b07d4d4d2bf732f922d7cab772278",
+  "urireactor_reactor_nxdo_harness": {
+    "uritime/urireactor#96": {
+      "classification": "autonomous-validator-proof",
+      "ticket": "ticket-096",
+      "workstream": "application",
+      "head_sha": "9f3cdeb24ef9681b584d4c68b3d939c00f00c03e",
+      "review_id": "PRR_kwDOWhxujc8AAAABhmqrQQ",
+      "approval_id": 6550104897,
+      "merge_commit": "1c6f73d481dc43a6603026dd1d36d4c31b57db95",
+      "merged_at": "2026-12-29T19:19:54Z",
+      "dockuri_ops_count": 8,
+      "post_merge_unittest_total": 403,
+      "post_merge_unittest_skipped": 49
+    }
+  },
+  "wellmanifest_priority": {
+    "commit": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+    "pytest_rc": 0,
+    "pytest_summary": "67 passed, 59 subtests passed in 0.51s",
+    "throughput_dsl_sha256": "2955a52ee5091c45091d354d7e419a76cafbaeb1aa6a1e1a900742760de9ce4d",
+    "throughput_dsl_validation_findings": 0,
+    "document_identity": {
+      "id": "nxdo.example.throughput",
+      "version": "0.1.0",
+      "digest": "sha256:8e4951ee185142d3deab63b1d8aabc43423214fed4ca77be04bf094ee51d8201"
+    },
+    "strategy_profile_count": 6,
+    "amend_keyword_in_native_parser": true,
+    "case_a_floor_active": [
+      {
+        "id": "integrity_floor",
+        "tier": "floor",
+        "base": 100.0,
+        "effective": 200.0,
+        "satisfied": false
+      },
+      {
+        "id": "reconcile_leases",
+        "tier": "standard",
+        "base": 80.0,
+        "effective": 120.0,
+        "satisfied": false
+      },
+      {
+        "id": "restore_queue",
+        "tier": "standard",
+        "base": 70.0,
+        "effective": 105.0,
+        "satisfied": false
+      }
+    ],
+    "case_b_floor_satisfied": [
+      {
+        "id": "integrity_floor",
+        "tier": "floor",
+        "base": 100.0,
+        "effective": 100.0,
+        "satisfied": true
+      },
+      {
+        "id": "reconcile_leases",
+        "tier": "standard",
+        "base": 80.0,
+        "effective": 120.0,
+        "satisfied": false
+      },
+      {
+        "id": "restore_queue",
+        "tier": "standard",
+        "base": 70.0,
+        "effective": 105.0,
+        "satisfied": false
+      }
+    ],
+    "case_c_absent_hold": [
+      {
+        "id": "integrity_floor",
+        "tier": "floor",
+        "base": 100.0,
+        "effective": 100.0,
+        "satisfied": false
+      },
+      {
+        "id": "reconcile_leases",
+        "tier": "standard",
+        "base": 80.0,
+        "effective": 80.0,
+        "satisfied": false
+      },
+      {
+        "id": "restore_queue",
+        "tier": "standard",
+        "base": 70.0,
+        "effective": 70.0,
+        "satisfied": false
+      }
+    ],
+    "ranking_receipt_v2": {
+      "schema": "wellmanifest.priority/ranking/v2",
+      "deterministic_match": true,
+      "tamper_detected": true,
+      "canonical_digest": "sha256:cfbaa1808f582eb8ad00e7079a1067e20ad035ea7bd42fe1886871ad91a89074"
+    }
+  },
+  "nxdo_reference_live_reruns": {
+    "existing_provider_reference_vs_nxdo": {
+      "nxdo_commit": "1315d1bd1d3dbcb11efd3a308d101f654429125f",
+      "rc": 0,
+      "summary": [
+        "Ran 44 tests in 1.865s",
+        "",
+        "OK"
+      ]
+    },
+    "bottlenecks_reference_vs_bottlenecks": {
+      "bottlenecks_commit": "840c4083767af07766d06671b869664f4249d5eb",
+      "rc": 0,
+      "summary": [
+        "Ran 7 tests in 0.097s",
+        "",
+        "OK"
+      ]
+    },
+    "apifit_pl_quality_reference_vs_apifit": {
+      "apifit_commit": "abc29397442a143d8a50a5bb21d90173ed73f7d6",
+      "check_commands_rc": 0,
+      "check_commands_stdout": "{'fixture_cases': 47, 'positive': 37, 'negative': 10, 'contract_guard_tests': 2, 'pass': 49, 'live_cli_dispatch': 'NOT_RUN', 'remote_LLM': 'NOT_RUN', 'authority': False}",
+      "test_quality_rc": 0,
+      "test_quality_summary": [
+        "Ran 12 tests in 0.018s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "ecosystem_heads": {
+    "uritime/urireactor": "ef55aec0dd7e97cc6a8f593bfcec24d7b06d25da",
+    "wellmanifest/report": "dd64e949c60c38f92504c14220ff146e1852a88c",
+    "wellmanifest/urg": "4a36168668e95726db3baeeb965813312cbb8d76",
+    "wellmanifest/scope": "7c7bad10d8a95cceb575d199d1eead5094a788a5",
+    "wellmanifest/conversation-protocol": "34773de2c8fef8caee38f5f1df38b8f2b5762679",
+    "wellmanifest/priority": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+    "prototypowanie/fabless": "265fddd956d4dbcb709e75f80c753033bc34051f",
+    "semcod/bottlenecks": "840c4083767af07766d06671b869664f4249d5eb",
+    "semcod/apifit": "abc29397442a143d8a50a5bb21d90173ed73f7d6",
+    "semcod/nxdo": "1315d1bd1d3dbcb11efd3a308d101f654429125f",
+    "semcod/planfile": "160fc875cac3ed77f2ae2b5d05dfa64e48c5f0b3",
+    "subactor/reflex": "e0d93ca2f70aa367d55ea8e2019bcc5c92387b4e",
+    "cotutorial/cotutorial": "73214e615478e32d084334f299c7d79bbeac3608"
+  },
+  "readonly_status": {
+    "planfile_ticket_469_lease": {
+      "present": true,
+      "ownerActor": "agent:antigravity",
+      "phase": "claimed",
+      "expiresAt": "2026-12-29T19:31:17Z",
+      "expired_at_snapshot": false,
+      "seconds_until_expiry": 690
+    },
+    "semcod_nxdo_state": "DIRTY_PRIMARY_UNTOUCHED",
+    "host_disk": {
+      "free_gib": 29.2,
+      "used_percent": 98.2
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:e1c9fbffae3046ae3ad48de0ba102c54be68bd6b4bcf0178a00e87c34436f814",
+    "index_digest": "sha256:00ae721fdbf3d01d1e18d5db014d60fcd2d3f1e2b74c28d40d700ff0f0d2df3f",
+    "verdict_digest": "eaeddfc0aba3660b150d6581b380b3d91f6789ed9eff263df853f5af45cef9d4",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "evidence_bound_equals_accepted": false,
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "native_nxdo_190_end_to_end": "NOT_RUN",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN",
+    "overlapping_suites_summed": false
+  }
+}

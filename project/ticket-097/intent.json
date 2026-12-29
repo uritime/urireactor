@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-097",
+  "summary": "Atlas r6.66 wave 3: Priority, NXDO reference, and Reactor->NXDO cycle qualification report",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-097/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.md",
+    "docs/analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1c6f73d481dc43a6603026dd1d36d4c31b57db95",
+    "targetBranch": "main",
+    "outcome": "Publish the Atlas r6.66 wave 3 readback analysis and paired Report #26 validated JSON attachment covering urireactor#96 (Reactor->NXDO harness), native wellmanifest/priority qualification, and independent live reruns of NXDO, Bottlenecks, and ApiFit reference suites.",
+    "nonGoals": [
+      "Modifying src/urireactor/*, operations/dockuri.json, tests/*, or any foreign repository/worktree.",
+      "Summing overlapping synthetic test suites, modifying canonical Atlas IDs (256/564), or granting execution/acceptance/production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Repository-scoped wellmanifest/docs analysis deliverable paired with Report #26 validated JSON evidence.",
+      "components": [
+        {
+          "name": "atlas-r666-wave3-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.md",
+            "docs/analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests",
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-097/README.md"
+      }
+    ]
+  }
+}
