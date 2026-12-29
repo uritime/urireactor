@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.67 wave 2: CoTutorial operational/decision runs and 100% 4-way 9-schema Report/VA parity after hygiene fixes (#46/#32)](analysis/atlas-r667-wave2-cotutorial-ops-and-report-va-9-schema-parity.md) ([JSON](analysis/atlas-r667-wave2-cotutorial-ops-and-report-va-9-schema-parity.report.json))
 - [Atlas r6.67 wave 1: Reactor NXDO gap hardening (#98), Fabless signed negative margin fix (#74), and r6.67-delta integrity readback](analysis/atlas-r667-wave1-reactor-gaps-fabless-negative-margin-and-delta-readback.md) ([JSON](analysis/atlas-r667-wave1-reactor-gaps-fabless-negative-margin-and-delta-readback.report.json))
 - [Atlas r6.66 wave 3: Reactor->NXDO advisory harness (#96), native wellmanifest/priority qualification, and live NXDO/Bottlenecks/ApiFit reruns](analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.md) ([JSON](analysis/atlas-r666-wave3-priority-nxdo-and-reactor-cycle-qualification.report.json))
 - [Atlas r6.66 wave 2: urireactor DockURI 6->8 ops (#93/#94), r6.66 return bundle validation, Report #37/#38, URG #39/#40, Scope #46, and Fabless #70 x #67 roundtrip](analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.md) ([JSON](analysis/atlas-r666-wave2-urireactor-dockuri-report38-and-fabless70-readback.report.json))
