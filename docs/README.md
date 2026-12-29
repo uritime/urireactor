@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.66 wave 1: proposal-only NXDO readback boundary (urireactor#91), subactor/reflex live contract, r6.66-delta verification, and Report #36 x URG #36/#38 7/7 qualification](analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.md) ([JSON](analysis/atlas-r666-wave1-nxdo-readback-reflex-and-report36-qualification.report.json))
 - [Atlas r6.65 wave 2: CoTutorial #390 src/dockuri.json discovery (73 manifests / 398 raw / 386 unique URIs), Report #31/#34 preflight, URG #34->Report #33, URG #36, Scope #43/#44, and NXDO v0.3 readback](analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.md) ([JSON](analysis/atlas-r665-wave2-cotutorial390-report34-urg36-and-nxdo-readback.report.json))
 - [Atlas r6.65 wave 1: Fabless KPI small_sample fix (#65/#67), r6.64->r6.65 incremental readback qualification (report#27/#30), and 42/42 ZERO-DRIFT audit](analysis/atlas-r665-wave1-fabless-kpi-and-incremental-readback.md) ([JSON](analysis/atlas-r665-wave1-fabless-kpi-and-incremental-readback.report.json))
 - [Atlas r6.64 wave 2: native incremental readback Markdown renderer (report#30), 59-manifest/9-group fleet split (315 ops, max 49/64, scope#42), CoTutorial #389, and 42/42 ZERO-DRIFT readback](analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.md) ([JSON](analysis/atlas-r664-wave2-incremental-readback-renderer-scope-42-and-fleet-readback.report.json))

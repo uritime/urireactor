@@ -1,0 +1,177 @@
+{
+  "schema": "uritime.urireactor/atlas-r666-wave1-readback/v1",
+  "as_of": "2026-12-29T18:44:30Z",
+  "atlas_release": "r6.66",
+  "atlas_revision_timestamp_utc": "20261229-182646Z",
+  "base_revision": "58c0e82ff54a672afcddbca03881bd0921eae64f",
+  "docs_prepare_plan_sha256": "1ee270835d0b004168d90508164f60eea84c3c39384132b1ac370d622af9006b",
+  "new_canonical_atlas_ids": 0,
+  "writes_live_store": false,
+  "ledger_presence_equals_accepted": false,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "native_merge_to_accepted_n": 0,
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "urireactor_pr_91": {
+    "classification": "autonomous-validator-proof",
+    "ticket": "ticket-091",
+    "head_sha": "82c20efbe18dd65f892d3cd7ac1a10144c275f4c",
+    "review_id": "PRR_kwDOWhxujc8AAAABhmPnjw",
+    "approval_id": 6549661583,
+    "merge_commit": "58c0e82ff54a672afcddbca03881bd0921eae64f",
+    "merged_at": "2026-12-29T18:44:04Z",
+    "unittest_ran": 395,
+    "ci_passed": "4/4"
+  },
+  "r666_delta_verification": {
+    "delta_files": 69,
+    "new_sha256_ok": 69,
+    "old_sha256_ok_in_memory": 1,
+    "full_local_ok": 69,
+    "full_entries": 7969,
+    "r665_full_zip_unpacked": false,
+    "denominators": {
+      "archive_vs_full": {
+        "delta_zip_bytes": 452583,
+        "full_zip_bytes": 40533682,
+        "savings_pct": 98.8834
+      },
+      "dir_vs_uncomp": {
+        "delta_dir_bytes": 1496098,
+        "full_uncomp_bytes": 130226303,
+        "savings_pct": 98.8512
+      }
+    },
+    "start_header_preflight": {
+      "valid": true,
+      "status": "QUALIFIED",
+      "findings": [],
+      "md_deterministic": true,
+      "md_sha256": "eb3de000cebf5f71fd8d1bcc56f926c64ba1f1d67f344d0eb18ffbb8c9679364"
+    },
+    "incremental_readback_archive_vs_full": {
+      "valid": true,
+      "status": "QUALIFIED",
+      "lineage": "FRESH_DELTA",
+      "savings_ratio": 0.9888,
+      "findings": [],
+      "md_deterministic": true,
+      "md_sha256": "a24d6c0139b398c5426b0cb0c2f52006201e19af88683760ffe103a0302aa559"
+    }
+  },
+  "subactor_reflex_contract": {
+    "head_sha": "e0d93ca2f70aa367d55ea8e2019bcc5c92387b4e",
+    "manifest": "src/dockuri.json",
+    "app": "subactor-reflex",
+    "version": "1.0.0",
+    "authority": "catalog_only_no_execution_grant",
+    "grants_execution_authority": false,
+    "operations_count": 6,
+    "operations": [
+      "parse_reflex_dsl_request",
+      "read_reflex_dsl_grammar",
+      "sanitize_reflex_text",
+      "infer_reflex_repository_from_text",
+      "normalize_reflex_fingerprint",
+      "compute_reflex_digest"
+    ],
+    "pytest_summary": "459 passed, 3 skipped, 3 subtests passed",
+    "foreign_ticket_077": "UNTOUCHED"
+  },
+  "report_36_x_urg_36_38": {
+    "supported_schema_count": 7,
+    "urg_36": {
+      "authentic_valid": true,
+      "authentic_status": "PASS",
+      "authentic_findings": [],
+      "tampered_valid": false,
+      "tampered_status": "FAIL",
+      "tampered_findings": [
+        "markdown_digest_mismatch"
+      ]
+    },
+    "urg_38": {
+      "authentic_valid": true,
+      "authentic_status": "PASS",
+      "authentic_findings": [],
+      "tampered_valid": false,
+      "tampered_status": "FAIL",
+      "tampered_findings": [
+        "markdown_digest_mismatch"
+      ]
+    }
+  },
+  "merged_prs_observed": {
+    "wellmanifest/scope#45": {
+      "merge_commit": "fb2098fc9c1da4a3e19bd04af903a846132ea1d7",
+      "merged_at": "2026-12-29T18:38:02Z"
+    },
+    "prototypowanie/fabless#69": {
+      "merge_commit": "9c1a4d08b606b41d3db5cdb90213b7030a98ef0e",
+      "merged_at": "2026-12-29T18:33:54Z"
+    },
+    "wellmanifest/report#35": {
+      "merge_commit": "14ec212ff74accd2ed04d75c90bbfa2a65e795d7",
+      "merged_at": "2026-12-29T18:33:05Z"
+    },
+    "wellmanifest/report#36": {
+      "merge_commit": "d0440c926f830680b8da90d39cac335a899ab65e",
+      "merged_at": "2026-12-29T18:35:31Z"
+    },
+    "wellmanifest/urg#37": {
+      "merge_commit": "d282f3b07e7d9e3dc22e089144b4b9605d0eb73e",
+      "merged_at": "2026-12-29T18:27:31Z"
+    },
+    "wellmanifest/urg#38": {
+      "merge_commit": "7fe53adaa91413217649cd8243689c99d6e749dd",
+      "merged_at": "2026-12-29T18:36:40Z"
+    }
+  },
+  "readonly_status": {
+    "semcod_nxdo_head": "1315d1bd1d3dbcb11efd3a308d101f654429125f",
+    "semcod_nxdo_state": "DIRTY_PRIMARY_UNTOUCHED",
+    "planfile_ticket_469": {
+      "phase": "claimed",
+      "expires_at": "2026-12-29T19:31:17Z",
+      "action": "UNTOUCHED_BEFORE_EXPIRY"
+    },
+    "host_disk": {
+      "avail": "30G",
+      "use_pct": "99%"
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 9,
+    "block_count": 0,
+    "doc_raw_sha256": "sha256:5abffe3ea89e1a58f3b149e9736dea69a98c9b632efc87c03516f63b63bb20f8",
+    "index_digest": "sha256:a1d908aa50943b253fee07b71838454cd4188f00b8aa4c84ee3a4abd252ac07f",
+    "verdict_digest": "35a78e3c5e02b741603754040178bb8153c8624dd8cad17a2fdea7948dc01b49",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "new_canonical_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formally_accepted": 0,
+    "native_merge_to_accepted_n": 0,
+    "writes_live_store": false,
+    "ledger_presence_equals_accepted": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  }
+}
