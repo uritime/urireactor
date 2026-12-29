@@ -1,0 +1,232 @@
+{
+  "schema": "uritime.urireactor/atlas-r657-three-criteria-and-leadtime/v1alpha1",
+  "ticket": "ticket-072",
+  "release": "r6.57",
+  "as_of": "2026-12-29T14:01:00Z",
+  "source_revision": "100a2b933b9412dcba5cca1c03407f0aa62008b1",
+  "posture": {
+    "new_canonical_atlas_ids": 0,
+    "execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "production_gate": "HOLD",
+    "evidence_bound_criteria": 3,
+    "canonical_criteria_unknown": 561,
+    "formally_accepted_criteria": 0,
+    "live_models_b5": "NOT_RUN",
+    "native_conversation_integration": "NOT_RUN"
+  },
+  "cotutorial_decision_r657": {
+    "query": "Verify pinned fixtures in wellmanifest/dsl (PR #58) and wellmanifest/policy-dsl (PR #46), publish versioned criterion evidence PR-58.json and PR-46.json, and measure real elapsed lead-time with cotutorial bottleneck-report",
+    "returncode": 0,
+    "schema": "cotutorial.decision/v1",
+    "decision": {
+      "schema": "wellmanifest.system-one-decision/v2",
+      "status": "proposed",
+      "execution_allowed": false,
+      "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+      "risk_score": 1
+    },
+    "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+    "risk_score": 1,
+    "blocked_by_constraint": null,
+    "decision_source": "local-deterministic"
+  },
+  "published_evidence_prs": [
+    {
+      "repository": "wellmanifest/uriprocess",
+      "ticket": "ticket-021",
+      "pr": 24,
+      "evidence_path": "docs/evidence/PR-12.json",
+      "evidence_sha256": "b4d96b2692902c5fb80c632c7b081ef804be762f773fdf84b5251ebb2753b5ca",
+      "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+      "merge_commit": "5888fcfbf5ea5acc40b2172fbe80d1371889b6ac",
+      "merged_by": "app/ifuri-validator-agent",
+      "decision_id": "D-021-2823"
+    },
+    {
+      "repository": "wellmanifest/dsl",
+      "ticket": "ticket-042",
+      "pr": 61,
+      "evidence_path": "docs/evidence/PR-58.json",
+      "evidence_sha256": "6e2e6b8d993758458f32135887c26cd84aae2641fec759104e54531d21d2c022",
+      "criterion_id": "wellmanifest/dsl/dsl-02#primary:f79ef5ac1b09de14",
+      "head_sha": "512dc999323c101df4904feb355f8ae211161ee2",
+      "merge_commit": "da8f6248f9773225f0738430b20884a512eb2898",
+      "approval_id": "6545917990",
+      "merged_by": "app/ifuri-validator-agent",
+      "receipt_ref": "receipt:github-pr:wellmanifest/dsl:61",
+      "pinned_test_preserved": "tests/profile_contract_test.py"
+    },
+    {
+      "repository": "wellmanifest/policy-dsl",
+      "ticket": "ticket-047",
+      "pr": 56,
+      "evidence_path": "docs/evidence/PR-46.json",
+      "evidence_sha256": "ed2bd2f5b775c5ad7e4fbac224e73b1a6dfc7f7c1e9141513e2aa30890616b55",
+      "criterion_id": "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+      "head_sha": "422b360c2e88cb81e640b839704e71324ccbd72a",
+      "merge_commit": "5f576ad4dc628049a125b99d048c8b62f0dad111",
+      "approval_id": "6545916904",
+      "merged_by": "app/ifuri-validator-agent",
+      "receipt_ref": "receipt:github-pr:wellmanifest/policy-dsl:56",
+      "pinned_test_preserved": "tests/test_offer_studio_profile.py"
+    }
+  ],
+  "urg_live_disk_audit": {
+    "evidence_file_sha256": {
+      "wellmanifest/uriprocess/docs/evidence/PR-12.json": "b4d96b2692902c5fb80c632c7b081ef804be762f773fdf84b5251ebb2753b5ca",
+      "wellmanifest/dsl/docs/evidence/PR-58.json": "6e2e6b8d993758458f32135887c26cd84aae2641fec759104e54531d21d2c022",
+      "wellmanifest/policy-dsl/docs/evidence/PR-46.json": "ed2bd2f5b775c5ad7e4fbac224e73b1a6dfc7f7c1e9141513e2aa30890616b55"
+    },
+    "bound_criterion_ids": [
+      "wellmanifest/dsl/dsl-02#primary:f79ef5ac1b09de14",
+      "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+      "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835"
+    ],
+    "p01_p05": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "UNKNOWN",
+      "valid": false,
+      "counts": {
+        "total": 89,
+        "evidence_bound": 3,
+        "unknown": 86,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 25,
+        "by_file_status": {
+          "ABSENT_FILE": 9,
+          "MISSING_REF": 4,
+          "NON_JSON_EVIDENCE": 9,
+          "VALID_JSON_BOUND": 3
+        }
+      },
+      "report_digest": "sha256:cfd8e0671851d1267e38531775394516291898bb20a20dce439f0d0607fb549c",
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "validate_criterion_report_issues": []
+    },
+    "all_564": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "UNKNOWN",
+      "valid": false,
+      "counts": {
+        "total": 564,
+        "evidence_bound": 3,
+        "unknown": 561,
+        "conflict": 0
+      },
+      "task_counts": {
+        "total_tasks": 256,
+        "by_file_status": {
+          "ABSENT_FILE": 146,
+          "MISSING_REF": 94,
+          "NON_JSON_EVIDENCE": 13,
+          "VALID_JSON_BOUND": 3
+        }
+      },
+      "report_digest": "sha256:c5f45509d08360f0e31cc146ad1910efa669c1b76b36e59d87eb830d63f29f76",
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "validate_criterion_report_issues": []
+    }
+  },
+  "cotutorial_371_real_leadtime": {
+    "schema": "cotutorial.bottleneck-report/v1",
+    "scope_id": "atlas-r657-3-criteria-cohort",
+    "release_id": "r6.57",
+    "stage_counts": {
+      "CREATED": 0,
+      "CLAIMED": 0,
+      "MERGED": 0,
+      "TESTED": 0,
+      "EVIDENCE_BOUND": 3,
+      "ACCEPTED": 0,
+      "UNKNOWN": 0,
+      "HOLD": 0
+    },
+    "metrics": {
+      "total_records": 3,
+      "unique_items": 3,
+      "rework_count": 0,
+      "rework_rate": 0.0,
+      "wip_count": 3,
+      "accepted_count": 0,
+      "window_hours": 0.35,
+      "accepted_per_hour": 0.0,
+      "data_coverage": 1.0,
+      "unknown_timestamp_count": 0,
+      "oldest_blocked_age_seconds": 60.0,
+      "elapsed_assigned_to_merged": {
+        "n": 3,
+        "p50_seconds": 277.0,
+        "p90_seconds": 313.8
+      },
+      "elapsed_merged_to_accepted": {
+        "n": 0,
+        "p50_seconds": null,
+        "p90_seconds": null
+      },
+      "active_seconds": {
+        "n": 3,
+        "p50_seconds": 144.0,
+        "p90_seconds": 147.2
+      },
+      "wait_seconds": {
+        "n": 3,
+        "p50_seconds": 129.0,
+        "p90_seconds": 169.0
+      }
+    },
+    "items": [
+      {
+        "task_id": "wellmanifest/dsl/dsl-02",
+        "criterion_id": "wellmanifest/dsl/dsl-02#primary:f79ef5ac1b09de14",
+        "stage": "EVIDENCE_BOUND",
+        "assigned_to_merged_seconds": 323.0,
+        "active_seconds": 144.0,
+        "wait_seconds": 179.0
+      },
+      {
+        "task_id": "wellmanifest/policy-dsl/p-01",
+        "criterion_id": "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+        "stage": "EVIDENCE_BOUND",
+        "assigned_to_merged_seconds": 277.0,
+        "active_seconds": 148.0,
+        "wait_seconds": 129.0
+      },
+      {
+        "task_id": "wellmanifest/uriprocess/ur-01",
+        "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+        "stage": "EVIDENCE_BOUND",
+        "assigned_to_merged_seconds": 128.0,
+        "active_seconds": 54.0,
+        "wait_seconds": 74.0
+      }
+    ],
+    "report_digest": "sha256:4a2070e4f09963c52d4bfcb7e10270883ca7ebe6680f32c4ea836432c50f5499",
+    "comparison": {
+      "schema": "cotutorial.bottleneck-window-comparison/v1",
+      "status": "COMPARABLE",
+      "scope_id": "atlas-r657-3-criteria-cohort",
+      "release_id": "r6.57",
+      "before_digest": "sha256:6f354dd43362e2c7c381e4846d3d937b1651425b4e98d81529b1e1d233c2ebc4",
+      "after_digest": "sha256:4a2070e4f09963c52d4bfcb7e10270883ca7ebe6680f32c4ea836432c50f5499",
+      "deltas": {
+        "accepted_delta": 0,
+        "accepted_per_hour_delta": 0.0,
+        "wip_delta": 3,
+        "rework_rate_delta": 0.0,
+        "oldest_blocked_age_delta_seconds": 60.0
+      },
+      "authority": "advisory_only",
+      "execution_allowed": false,
+      "auto_import": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "comparison_digest": "sha256:e74e8d15379f8713168e083c8d164d21002d3ab699dc21ecb1dbdc3fb8555c3a"
+    }
+  }
+}
