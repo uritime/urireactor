@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-084",
+  "summary": "record atlas r6.62 wave 2 zero-drift pin audit personauth-23 and planfile-682 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-084/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.md",
+    "docs/analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8ff0aabbd8cf0f05ecf8d944e3fb8a43456d7e4b",
+    "targetBranch": "main",
+    "outcome": "Record Atlas r6.62 Wave 2 verified readback: 7695/7695 full r6.62 inventory OK, personauth/docs#23 (D-013-8193), wellmanifest/policy-dsl#60 (PR-45.json fixed), semcod/planfile#682 (6 DockURI ops), ZERO-DRIFT 39/39 v1alpha1 pin audit (78/78 unique IDs, 212/212 fixtures matched via scope#39), separated canonical (27/564) vs expanded (78/564) ALL-564 counts, 15-repo/106-op DockURI catalog with 0 collisions and 3/3 top-1 narrow_choices hits, and non-destructive VA ticket-024 observation.",
+    "nonGoals": [
+      "Modifying src/*, tests/*, or foreign/released worktrees.",
+      "Creating canonical Atlas IDs or granting execution_authority / acceptance_granted."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow wellmanifest/docs 8-section analysis deliverable format with paired machine-readable .report.json linked from docs/README.md, keeping canonical vs expanded ALL-564 separate and production_gate: HOLD.",
+      "components": [
+        {
+          "name": "atlas-r662-wave2-readback",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.md",
+            "docs/analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python -m unittest discover -s tests"
+        ],
+        "evidence": "docs/analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.report.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/analysis/atlas-r662-wave2-zero-drift-pin-audit-personauth-23-and-planfile-682-readback.md"
+      }
+    ]
+  }
+}

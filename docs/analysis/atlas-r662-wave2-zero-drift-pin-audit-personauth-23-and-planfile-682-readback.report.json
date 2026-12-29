@@ -1,0 +1,240 @@
+{
+  "schema": "uritime.urireactor/atlas-r662-wave2-readback/v1",
+  "as_of": "2026-12-29T16:46:00Z",
+  "atlas_release": "r6.62",
+  "atlas_revision_timestamp_utc": "20261229-163020Z",
+  "base_revision": "8ff0aabbd8cf0f05ecf8d944e3fb8a43456d7e4b",
+  "docs_prepare_plan_sha256": "0cf10a6ae262308e85422d7957cdf079aa0882b3afcd66338c1378f10fa1b6c7",
+  "new_canonical_atlas_ids": 0,
+  "execution_authority": false,
+  "acceptance_granted": false,
+  "auto_import": false,
+  "production_gate": "HOLD",
+  "native_merge_to_accepted_n": 0,
+  "live_models_b5": "NOT_RUN",
+  "native_conversation_integration": "NOT_RUN",
+  "full_r662_inventory": {
+    "total": 7695,
+    "ok": 7695,
+    "bad": []
+  },
+  "merged_prs_wave2": {
+    "personauth_docs_pr23": {
+      "repository": "personauth/docs",
+      "pull_request": 23,
+      "ticket": "ticket-013",
+      "head_sha": "37afba011944d05c42d56ccd4da73c86f9a89127",
+      "merge_commit": "74d024697c44c25944a97cbbbc7ac83bf0d7320d",
+      "decision_id": "D-013-8193",
+      "review_id": "PRR_kwDOWIM37M8AAAABhkzpQg",
+      "review_actor": "ifuri-validator-agent",
+      "evidence_files": [
+        "docs/evidence/r62-readback.json"
+      ],
+      "excluded_criteria": [
+        "pa-doc-02#history-0",
+        "pa-doc-02#r66-qr-session",
+        "pa-doc-03"
+      ]
+    },
+    "wellmanifest_policy_dsl_pr60": {
+      "repository": "wellmanifest/policy-dsl",
+      "pull_request": 60,
+      "ticket": "ticket-049",
+      "merge_commit": "b81667eed1f9ff5d5a15d14790ca0e509c2e5fe2",
+      "review_id": "PRR_kwDOT4mizc8AAAABhktrJQ",
+      "note": "Fixed docs/evidence/PR-45.json pin drift."
+    },
+    "semcod_planfile_pr682": {
+      "repository": "semcod/planfile",
+      "pull_request": 682,
+      "ticket": "ticket-465",
+      "merge_commit": "a93981104cc9e7f43ab7045c23da79071d45850d",
+      "review_id": "PRR_kwDORxWgPs8AAAABhkszbg",
+      "note": "Registered evaluate_attestation_acceptance_mapping in operations/dockuri.json (6 ops)."
+    }
+  },
+  "validation_attestation_ticket_024_note": {
+    "repository": "wellmanifest/validation-attestation",
+    "ticket": "ticket-024",
+    "phase": "released",
+    "pr_number": 24,
+    "merge_commit": "0d26f412fab7264249d6f21c2fceeeafbbdd0e16",
+    "action_taken": "preserved_untouched_option_b",
+    "next_step": "Retire released ticket-024 worktree before registering criterion_acceptance_verifier.py (6 -> 8 ops)."
+  },
+  "urg_canonical_564": {
+    "counts": {
+      "total": 564,
+      "evidence_bound": 27,
+      "unknown": 537,
+      "conflict": 0
+    },
+    "task_counts": {
+      "total_tasks": 256,
+      "by_file_status": {
+        "ABSENT_FILE": 122,
+        "MISSING_REF": 94,
+        "NON_JSON_EVIDENCE": 13,
+        "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 7,
+        "VALID_JSON_BOUND": 20
+      }
+    },
+    "report_digest": "sha256:67e31f24c6613cd2b24a802df6f04fc2f37af6fc40d2400b889570581970b1fe"
+  },
+  "urg_expanded_564": {
+    "counts": {
+      "total": 564,
+      "evidence_bound": 78,
+      "unknown": 486,
+      "conflict": 0
+    },
+    "task_counts": {
+      "total_tasks": 256,
+      "by_file_status": {
+        "ABSENT_FILE": 112,
+        "MISSING_REF": 85,
+        "NON_JSON_EVIDENCE": 13,
+        "UNVERSIONED_OR_INCOMPLETE_EVIDENCE": 15,
+        "VALID_JSON_BOUND": 31
+      }
+    },
+    "report_digest": "sha256:fc1d4d2e8aa36cff0950e2300df11b4fddb483db1f4a719208dbb71c225913f0"
+  },
+  "pin_audit": {
+    "total_files": 39,
+    "ok_at_merge_files": 39,
+    "drifts": [],
+    "scope_39_summary": {
+      "valid": true,
+      "status": "AUDITED",
+      "counts": {
+        "total_records": 78,
+        "unique_criterion_ids": 78,
+        "unique_file_refs": 39,
+        "ok_at_merge": 78,
+        "drift_or_mismatch": 0,
+        "hold_invalid_record": 0,
+        "fixture_checks_total": 212,
+        "fixture_checks_matched": 212,
+        "fixture_checks_mismatched": 0,
+        "accepted_granted": 0
+      },
+      "duplicate_criterion_ids": [],
+      "findings": []
+    }
+  },
+  "dockuri_15repo": {
+    "repo_count": 15,
+    "manifests_found": 15,
+    "total_ops": 106,
+    "bare_id_collisions": {},
+    "per_repo": {
+      "wellmanifest/report": {
+        "manifest": "operations/dockuri.json",
+        "ops": 8
+      },
+      "wellmanifest/urg": {
+        "manifest": "operations/dockuri.json",
+        "ops": 11
+      },
+      "wellmanifest/uriprocess": {
+        "manifest": "operations/dockuri.json",
+        "ops": 9
+      },
+      "wellmanifest/validation-attestation": {
+        "manifest": "profiles/dockuri.json",
+        "ops": 6
+      },
+      "wellmanifest/conversation-atlas": {
+        "manifest": "operations/dockuri.json",
+        "ops": 6
+      },
+      "wellmanifest/conversation-protocol": {
+        "manifest": "operations/dockuri.json",
+        "ops": 11
+      },
+      "wellmanifest/saas-lifecycle": {
+        "manifest": "standard/dockuri.json",
+        "ops": 6
+      },
+      "wellmanifest/twin-lifecycle": {
+        "manifest": "standard/dockuri.json",
+        "ops": 4
+      },
+      "wellmanifest/lifecycle": {
+        "manifest": "profiles/dockuri.json",
+        "ops": 7
+      },
+      "wellmanifest/scope": {
+        "manifest": "operations/dockuri.json",
+        "ops": 13
+      },
+      "wellmanifest/llm": {
+        "manifest": "operations/dockuri.json",
+        "ops": 4
+      },
+      "wellmanifest/uribench": {
+        "manifest": "operations/dockuri.json",
+        "ops": 4
+      },
+      "wellmanifest/code-dsl": {
+        "manifest": "spec/dockuri.json",
+        "ops": 7
+      },
+      "wellmanifest/gesture-control": {
+        "manifest": "standard/dockuri.json",
+        "ops": 4
+      },
+      "semcod/planfile": {
+        "manifest": "operations/dockuri.json",
+        "ops": 6
+      }
+    },
+    "queries": {
+      "evaluate attestation acceptance mapping": [
+        "proc://semcod-planfile/evaluate-attestation-acceptance-mapping/v1",
+        "proc://wellmanifest-validation-attestation/validate-return-package/v1",
+        "proc://wellmanifest-conversation-protocol/evaluate-exchange-lifecycle/v1",
+        "proc://wellmanifest-conversation-protocol/validate-criterion-acceptance-envelope/v1",
+        "proc://wellmanifest-scope/evaluate-session-continuity/v1"
+      ],
+      "resolve text gap sources": [
+        "proc://wellmanifest-urg/resolve-text-gap-sources/v1",
+        "proc://wellmanifest-urg/validate-gap/v1",
+        "proc://wellmanifest-urg/assess-gap/v1",
+        "proc://wellmanifest-urg/replay-gap-history/v1",
+        "proc://wellmanifest-urg/prioritize-planfile-text-gaps/v1"
+      ],
+      "audit source pin records": [
+        "proc://wellmanifest-scope/audit-source-pins/v1",
+        "proc://wellmanifest-urg/audit-criterion-evidence-files/v1",
+        "proc://wellmanifest-urg/verify-external-source-index/v1",
+        "proc://wellmanifest-conversation-atlas/project-urtlog-records/v1",
+        "proc://wellmanifest-lifecycle/audit/compaction/v1"
+      ]
+    }
+  },
+  "report_26_markdown_receipt_check": {
+    "section_count": 8,
+    "doc_raw_sha256": "sha256:6674ba66b61098e56636f742160c9f94e1e0bfa3eea981705532e76855ede53c",
+    "index_digest": "sha256:65e301d68402bda0f1ce2716d62c3d31e9c1b72daed117ade85b1619a87f5c03",
+    "pass_valid": true,
+    "pass_status": "PASS",
+    "pass_findings": [],
+    "tampered_valid": false,
+    "tampered_status": "FAIL",
+    "tampered_findings": [
+      "index_digest_mismatch",
+      "doc_raw_sha256_mismatch"
+    ]
+  },
+  "invariants": {
+    "canonical_and_expanded_kept_separate": true,
+    "zero_pin_drifts": true,
+    "evidence_bound_not_accepted": true,
+    "accepted_count": 0,
+    "new_canonical_atlas_ids": 0,
+    "host_path_leak": false
+  }
+}
