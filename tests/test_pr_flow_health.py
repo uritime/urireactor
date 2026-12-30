@@ -252,6 +252,135 @@ class PrFlowHealthTests(unittest.TestCase):
         self.assertIn("MERGED_SOURCE", md)
         self.assertIn("ACCEPTED_INDEPENDENT", md)
 
+    def test_rfc3339_offset_timestamps_parse_and_normalize_to_utc(self) -> None:
+        obs_offset = _base_obs(
+            repository="uritime/urireactor",
+            pr_reference=159,
+            observed_at="2026-12-30T14:05:00+02:00",
+            queued_at="2026-12-30T12:00:00+00:00",
+            started_at="2026-12-30T14:01:30+02:00",
+            review_requested_at="2026-12-30T14:01:30+02:00",
+            reviewed_at="2026-12-30T12:04:00+00:00",
+            merged_at="2026-12-30T14:04:30+02:00",
+            check_status="PASSED",
+            review_status="APPROVED_VALIDATOR",
+            merge_provenance="autonomous-validator-proof",
+            evidence_reference="review:6561999999",
+        )
+        rep = project_pr_flow_health(
+            [obs_offset],
+            as_of="2026-12-30T14:10:00+02:00",
+            cohort_id="cohort-offset",
+        )
+        self.assertIs(rep["valid"], True)
+        entry = rep["observations"][0]
+        self.assertEqual(entry["state"], "ACCEPTED_INDEPENDENT")
+        self.assertEqual(entry["observed_queued_seconds"], 90.0)
+        self.assertEqual(entry["review_wait_seconds"], 150.0)
+        self.assertEqual(entry["time_to_independent_acceptance_seconds"], 270.0)
+
+        ub_entries = build_uribus_evidence_entries(rep, scope="cohort-offset")
+        self.assertEqual(ub_entries[0]["observed_at"], "2026-12-30T12:05:00Z")
+
+        # Naive and invalid-offset timestamps remain rejected fail-closed.
+        naive = classify_pr_observation(_base_obs(observed_at="2026-12-30T12:00:52"))
+        self.assertEqual(naive["state"], "UNKNOWN")
+        self.assertIn("INVALID_OBSERVED_AT", naive["findings"])
+
+        bad_offset = classify_pr_observation(_base_obs(observed_at="2026-12-30T12:00:52+25:00"))
+        self.assertEqual(bad_offset["state"], "UNKNOWN")
+        self.assertIn("INVALID_OBSERVED_AT", bad_offset["findings"])
+
+    def test_r683_report_status_parity_and_conservative_fail_closed(self) -> None:
+        from urireactor.pr_flow_retrospective import evaluate_pr_flow_retrospective
+
+        # Report-style PASSED + APPROVED_VALIDATOR without provenance/evidence stays MERGED_SOURCE.
+        merged_no_proof = classify_pr_observation(
+            _base_obs(
+                repository="subactor/twin-graph",
+                pr_reference=3,
+                observed_at="2026-12-30T12:00:52+00:00",
+                merged_at="2026-12-30T12:00:52+00:00",
+                check_status="PASSED",
+                review_status="APPROVED_VALIDATOR",
+                merge_provenance=None,
+                evidence_reference=None,
+            )
+        )
+        self.assertEqual(merged_no_proof["state"], "MERGED_SOURCE")
+        self.assertIs(merged_no_proof["acceptance_granted"], False)
+        self.assertEqual(merged_no_proof["production_gate"], "HOLD")
+
+        # Explicit proof promotes state to ACCEPTED_INDEPENDENT while keeping acceptance_granted False.
+        merged_with_proof = classify_pr_observation(
+            _base_obs(
+                repository="subactor/twin-graph",
+                pr_reference=3,
+                observed_at="2026-12-30T12:00:52+00:00",
+                merged_at="2026-12-30T12:00:52+00:00",
+                check_status="PASSED",
+                review_status="APPROVED_VALIDATOR",
+                merge_provenance="autonomous-validator-proof",
+                evidence_reference="review:6559558696",
+            )
+        )
+        self.assertEqual(merged_with_proof["state"], "ACCEPTED_INDEPENDENT")
+        self.assertIs(merged_with_proof["acceptance_granted"], False)
+        self.assertEqual(merged_with_proof["production_gate"], "HOLD")
+
+        # MIXED check status on a merged PR stays conservatively MERGED_SOURCE.
+        merged_mixed = classify_pr_observation(
+            _base_obs(
+                repository="semcod/planfile",
+                pr_reference=692,
+                observed_at="2026-12-30T12:00:52+00:00",
+                merged_at="2026-12-30T12:00:52+00:00",
+                check_status="MIXED",
+                review_status="APPROVED_VALIDATOR",
+                merge_provenance="autonomous-validator-proof",
+                evidence_reference="review:6550000000",
+            )
+        )
+        self.assertEqual(merged_mixed["state"], "MERGED_SOURCE")
+
+        # FAILED check status classifies as FAILED.
+        failed = classify_pr_observation(
+            _base_obs(
+                repository="subactor/coding-agent",
+                pr_reference=574,
+                observed_at="2026-12-30T12:00:52+00:00",
+                merged_at="2026-12-30T12:00:52+00:00",
+                check_status="FAILED",
+                review_status="UNKNOWN",
+            )
+        )
+        self.assertEqual(failed["state"], "FAILED")
+
+        # Open PR with PASSED check status classifies as REVIEW_PENDING.
+        open_passed = classify_pr_observation(
+            _base_obs(
+                observed_at="2026-12-30T12:00:52+00:00",
+                check_status="PASSED",
+                review_status="REVIEW_PENDING",
+            )
+        )
+        self.assertEqual(open_passed["state"], "REVIEW_PENDING")
+
+        # Stage 3 retrospective shares _parse_utc and accepts +00:00 as_of cleanly.
+        base_rep = project_pr_flow_health(
+            [_base_obs(observed_at="2026-12-30T11:00:00+00:00", check_status="PASSED")],
+            as_of="2026-12-30T11:05:00+00:00",
+            cohort_id="r683-offset",
+        )
+        cand_rep = project_pr_flow_health(
+            [_base_obs(observed_at="2026-12-30T12:00:00+00:00", check_status="PASSED")],
+            as_of="2026-12-30T12:05:00+00:00",
+            cohort_id="r683-offset",
+        )
+        retro = evaluate_pr_flow_retrospective(base_rep, cand_rep)
+        self.assertIs(retro["valid"], True)
+        self.assertEqual(retro["comparability"], "EXACT_MATCH")
+
 
 if __name__ == "__main__":
     unittest.main()
