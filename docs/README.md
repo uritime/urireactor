@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.72 61-repo / 407-op CoTutorial fleet milestone (98.0% closed) and explicit merge provenance readback](analysis/atlas-r672-61repo-407op-fleet-and-provenance-readback.md) ([JSON](analysis/atlas-r672-61repo-407op-fleet-and-provenance-readback.report.json))
 - [Atlas r6.72 readback: wellman#261 merged, algitex#26 blocked on OneDev pin, uncrash#72 queued, and 58-repo merged baseline](analysis/atlas-r672-uncrash-closure-59repo-fleet-and-algitex-pin-readback.md) ([JSON](analysis/atlas-r672-uncrash-closure-59repo-fleet-and-algitex-pin-readback.report.json))
 - [Atlas r6.72 integrity, NXDO Phase B/C matched-cutoff retrospective, ODT v0.5 independent replay, and P0-3 snapshot](analysis/atlas-r672-integrity-phase-bc-and-odt-v05-qualification-readback.md) ([JSON](analysis/atlas-r672-integrity-phase-bc-and-odt-v05-qualification-readback.report.json))
 - [Atlas r6.69 wellmanifest/modularity 5/5 closure, 58-repo / 389-op CoTutorial fleet readback, and overnight ecosystem updates](analysis/atlas-r669-modularity-closure-and-58repo-fleet-readback.md) ([JSON](analysis/atlas-r669-modularity-closure-and-58repo-fleet-readback.report.json))
