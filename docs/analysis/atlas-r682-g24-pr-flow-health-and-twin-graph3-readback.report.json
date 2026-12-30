@@ -1,0 +1,139 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-g24-pr-flow-health-and-twin-graph3-readback/v1",
+  "as_of": "2026-12-30T11:46:30Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G10/F3",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3"
+  ],
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "real_benchmarks": "NOT_RUN",
+  "base_revision": "c47a434dbe2e1dc15f2534b4cdc4c8dec60cc42f",
+  "ticket": "ticket-149",
+  "docs_readme_deferred_reason": "foreign active ticket-148 owns docs/README.md",
+  "document": {
+    "path": "docs/analysis/atlas-r682-g24-pr-flow-health-and-twin-graph3-readback.md",
+    "sha256": "bf29509c805fbcf46792244eca9a95019709e012a4d59f2c16f32ffce71b5dbc",
+    "bytes": 8944
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:bf29509c805fbcf46792244eca9a95019709e012a4d59f2c16f32ffce71b5dbc",
+    "index_digest": "sha256:0cdd817a85fab1400daacfe4961d82271427e6c773107ca2a6390a64b4c1e498",
+    "section_count": 11,
+    "findings": []
+  },
+  "g24_pr_flow_health": {
+    "module": "src/urireactor/pr_flow_health.py",
+    "tests": "tests/test_pr_flow_health.py",
+    "unit_tests_passed": 7,
+    "live_snapshot": {
+      "as_of": "2026-12-30T11:46:30Z",
+      "valid": true,
+      "status": "HOLD",
+      "findings": [],
+      "report_digest": "sha256:4a2131faabdc6d96cd17d0f3a98ead529eca5700e08f56ce43278dbf76c95cf3",
+      "counts_by_state": {
+        "QUEUED": 0,
+        "RUNNING": 0,
+        "FAILED": 0,
+        "REVIEW_PENDING": 0,
+        "OWNER_DECISION": 0,
+        "UNKNOWN": 0,
+        "MERGED_SOURCE": 2,
+        "ACCEPTED_INDEPENDENT": 4
+      },
+      "counts_by_provenance": {
+        "autonomous-validator-proof": 4,
+        "manual-owner-override": 2,
+        "unknown": 0,
+        "none": 0
+      }
+    },
+    "twin_graph_interop": {
+      "operation": "proc://subactor-twin-graph/evaluate-graph/v1",
+      "input_schema_validation": "PASS",
+      "output_schema_validation": "PASS",
+      "counts": {
+        "FAIL": 0,
+        "PASS": 4,
+        "UNKNOWN": 2
+      },
+      "authority": "observation_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "acceptance_granted": false
+    },
+    "uribus_evidence_view_interop": {
+      "valid": true,
+      "status": "HOLD",
+      "entry_count": 6,
+      "findings": [],
+      "counts_by_state": {
+        "declared": 2,
+        "source_tested": 4,
+        "native_tested": 0,
+        "unknown_or_not_run": 0,
+        "independent_acceptance": 0
+      },
+      "counts_by_freshness": {
+        "fresh": 6,
+        "stale": 0,
+        "unknown": 0
+      },
+      "view_digest": "sha256:41f34535732c61c88cd018a5cd3aee5f0817fbd68eb80daca32a4e5b67555222"
+    }
+  },
+  "twin_trifecta_status": {
+    "pypi": {
+      "twin-bench": {
+        "http": 200,
+        "version": "0.1.0"
+      },
+      "twin-owner": {
+        "http": 200,
+        "version": "0.6.0"
+      },
+      "subactor-twin-graph": {
+        "http": 200,
+        "version": "0.1.0"
+      }
+    },
+    "merges_autonomous_validator_proof": [
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 3,
+        "ticket": "ticket-003",
+        "merged_at": "2026-12-30T11:35:54Z",
+        "merge_commit_sha": "2ee043acb0c6f62765f01af8d2a385541e2e4db6",
+        "review_id": 6559558696
+      },
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 4,
+        "ticket": "ticket-004",
+        "merged_at": "2026-12-30T11:42:30Z",
+        "merge_commit_sha": "708f45b181c84bae613a30227ed3167d3f4272ed",
+        "review_id": 6559659137
+      },
+      {
+        "repo": "subactor/twin-owner",
+        "pr": 3,
+        "ticket": "ticket-003",
+        "merged_at": "2026-12-30T11:45:29Z",
+        "merge_commit_sha": "abd634c83614d0956277a23a386ed144fe2a334f",
+        "review_id": 6559703527
+      }
+    ]
+  }
+}
