@@ -1258,6 +1258,606 @@
           }
         }
       }
+    },
+    {
+      "id": "project_pr_flow_health",
+      "name": "project_pr_flow_health",
+      "uri": "proc://uritime-urireactor/project-pr-flow-health/v1",
+      "desc": "Build a deterministic read-only G24 PR Flow Health report from authorized PR observations without granting execution, acceptance, or production authority.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/urireactor/pr_flow_health.py:project_pr_flow_health",
+      "tags": [
+        "urireactor",
+        "g24",
+        "pr-flow-health",
+        "advisory",
+        "read-only"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observations",
+          "as_of"
+        ],
+        "properties": {
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "as_of": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshot_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cohort_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "as_of",
+          "snapshot_id",
+          "cohort_id",
+          "status",
+          "valid",
+          "counts_by_state",
+          "counts_by_provenance",
+          "summary",
+          "observations",
+          "findings",
+          "authority",
+          "grants_execution_authority",
+          "execution_allowed",
+          "auto_import",
+          "acceptance_granted",
+          "production_gate",
+          "report_digest"
+        ],
+        "properties": {
+          "schema": {
+            "const": "uritime.urireactor/pr-flow-health-report/v1"
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "snapshot_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cohort_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "const": "HOLD"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "counts_by_state": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "QUEUED",
+              "RUNNING",
+              "FAILED",
+              "REVIEW_PENDING",
+              "OWNER_DECISION",
+              "UNKNOWN",
+              "MERGED_SOURCE",
+              "ACCEPTED_INDEPENDENT"
+            ],
+            "properties": {
+              "QUEUED": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "RUNNING": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "FAILED": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "REVIEW_PENDING": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "OWNER_DECISION": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "UNKNOWN": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "MERGED_SOURCE": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ACCEPTED_INDEPENDENT": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "counts_by_provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "autonomous-validator-proof",
+              "manual-owner-override",
+              "unknown",
+              "none"
+            ],
+            "properties": {
+              "autonomous-validator-proof": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "manual-owner-override": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "none": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total_observations",
+              "queued_count",
+              "running_count",
+              "failed_count",
+              "review_pending_count",
+              "owner_decision_count",
+              "unknown_count",
+              "merged_source_count",
+              "accepted_independent_count",
+              "hygiene_rejected_count",
+              "max_observed_queued_seconds",
+              "median_observed_queued_seconds",
+              "max_review_wait_seconds"
+            ],
+            "properties": {
+              "total_observations": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "queued_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "running_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "review_pending_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "owner_decision_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "merged_source_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_independent_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hygiene_rejected_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_observed_queued_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "median_observed_queued_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "max_review_wait_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "repository",
+                "pr_reference",
+                "ticket_reference",
+                "observed_at",
+                "source_identity",
+                "head_revision",
+                "base_revision",
+                "check_status",
+                "review_status",
+                "state",
+                "merge_provenance",
+                "evidence_reference",
+                "unknown_reason",
+                "hygiene_rejected",
+                "findings",
+                "observed_queued_seconds",
+                "review_wait_seconds",
+                "time_to_independent_acceptance_seconds",
+                "merged_at",
+                "merged_by",
+                "authority",
+                "grants_execution_authority",
+                "execution_allowed",
+                "auto_import",
+                "acceptance_granted",
+                "production_gate",
+                "observation_digest"
+              ],
+              "properties": {
+                "repository": {
+                  "type": "string"
+                },
+                "pr_reference": {
+                  "type": "string"
+                },
+                "ticket_reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string"
+                },
+                "source_identity": {
+                  "type": "string"
+                },
+                "head_revision": {
+                  "type": "string"
+                },
+                "base_revision": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "check_status": {
+                  "type": "string"
+                },
+                "review_status": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "QUEUED",
+                    "RUNNING",
+                    "FAILED",
+                    "REVIEW_PENDING",
+                    "OWNER_DECISION",
+                    "UNKNOWN",
+                    "MERGED_SOURCE",
+                    "ACCEPTED_INDEPENDENT"
+                  ]
+                },
+                "merge_provenance": {
+                  "type": "string",
+                  "enum": [
+                    "autonomous-validator-proof",
+                    "manual-owner-override",
+                    "unknown",
+                    "none"
+                  ]
+                },
+                "evidence_reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "unknown_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hygiene_rejected": {
+                  "type": "boolean"
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "observed_queued_seconds": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "review_wait_seconds": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "time_to_independent_acceptance_seconds": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "merged_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "merged_by": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "authority": {
+                  "const": "advisory_only"
+                },
+                "grants_execution_authority": {
+                  "const": false
+                },
+                "execution_allowed": {
+                  "const": false
+                },
+                "auto_import": {
+                  "const": false
+                },
+                "acceptance_granted": {
+                  "const": false
+                },
+                "production_gate": {
+                  "const": "HOLD"
+                },
+                "observation_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "id": "build_twin_graph_projection",
+      "name": "build_twin_graph_projection",
+      "uri": "proc://uritime-urireactor/build-twin-graph-projection/v1",
+      "desc": "Project a G24 PR Flow Health report into a non-authoritative subactor/twin-graph evaluate_graph input payload.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/urireactor/pr_flow_health.py:build_twin_graph_projection",
+      "tags": [
+        "urireactor",
+        "g24",
+        "twin-graph",
+        "projection",
+        "read-only"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report",
+          "graph_id",
+          "revision"
+        ],
+        "properties": {
+          "report": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "graph_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "graph",
+          "snapshot"
+        ],
+        "properties": {
+          "graph": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "graph_id",
+              "revision",
+              "nodes"
+            ],
+            "properties": {
+              "graph_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nodes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "label",
+                    "depends_on",
+                    "evidence_keys"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "depends_on": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "evidence_keys": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "snapshot": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "graph_id",
+              "revision",
+              "snapshot_id",
+              "evidence"
+            ],
+            "properties": {
+              "graph_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "snapshot_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "PASS",
+                    "FAIL",
+                    "UNKNOWN"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }
