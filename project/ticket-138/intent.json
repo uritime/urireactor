@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-138",
+  "summary": "Atlas r6.78 integrity, nxdo#198, apifit#59, twin-owner#1, and CoTutorial Markdown/OQL handoff readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-138/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r678-nxdo198-apifit59-twin-owner1-and-markdown-oql-readback.md",
+    "docs/analysis/atlas-r678-nxdo198-apifit59-twin-owner1-and-markdown-oql-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

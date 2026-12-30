@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.78 integrity, nxdo#198, apifit#59, twin-owner#1, autonomy#62 foreign tickets, and CoTutorial Markdown/OQL handoff readback](analysis/atlas-r678-nxdo198-apifit59-twin-owner1-and-markdown-oql-readback.md) ([JSON](analysis/atlas-r678-nxdo198-apifit59-twin-owner1-and-markdown-oql-readback.report.json))
 - [Atlas r6.77 integrity, autonomy#62 consumer drift, uribench#6 fail-closed audit vs twin-bench, and twin-graph v0.1.0 readback](analysis/atlas-r677-autonomy62-uribench6-and-twin-graph-readback.md) ([JSON](analysis/atlas-r677-autonomy62-uribench6-and-twin-graph-readback.report.json))
 - [Atlas r6.75 100/100 clean DockURI repos (595/595, 100%), 611/611 strict parity, and Twin Owner Continuous v0.6 1-hour endurance readback](analysis/atlas-r675-100repo-100pct-and-twin-owner-1h-readback.md) ([JSON](analysis/atlas-r675-100repo-100pct-and-twin-owner-1h-readback.report.json))
 - [Atlas r6.76 full-tree verification, Twin Bench vs UriBench schema gap, post-autonomy#60 live merges, and 1172-repo / 654-op CoTutorial DockURI fleet audit](analysis/atlas-r676-twin-bench-fleet633-and-autonomy60-readback.md) ([JSON](analysis/atlas-r676-twin-bench-fleet633-and-autonomy60-readback.report.json))
