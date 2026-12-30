@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.82 full-tree verification, G14 twin-owner DockURI (3/3 closed), G19 dsllm#28 merge, and G24-G26 host advisory readback](analysis/atlas-r682-g14-dsllm28-and-g24-g26-readback.md) ([JSON](analysis/atlas-r682-g14-dsllm28-and-g24-g26-readback.report.json))
 - [Podsumowanie pozostałych prac — Scope Ecosystem Atlas r6.82 (bramki G01–G26)](analysis/atlas-r682-remaining-work-summary.md) ([JSON](analysis/atlas-r682-remaining-work-summary.report.json))
 - [Atlas r6.81 full-tree verification, G01-G20 gate register, G07 nxdo, apifit#61, Wave 3 18-repo uribus evidence_view, and live PyPI readback](analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.md) ([JSON](analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.report.json))
 - [Atlas r6.80 Wave 2/3 URI Bus evidence_view interoperability, twin-bench#4 UriBench binding, and 4-repo consent-gate readback](analysis/atlas-r680-wave2-uribus-evidence-view-twin-bench4-readback.md) ([JSON](analysis/atlas-r680-wave2-uribus-evidence-view-twin-bench4-readback.report.json))
