@@ -228,6 +228,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
             build_twin_graph_projection,
             project_pr_flow_health,
         )
+        from urireactor.pr_flow_retrospective import evaluate_pr_flow_retrospective
         from urireactor.soak_audit import audit_soak_window, build_uribench_signals
         from urireactor.soak_comparability import (
             compare_benchmark_arms,
@@ -278,6 +279,24 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                 ranking_report={},
                 now_utc="2026-12-29T20:00:00Z",
             )
+            pr_flow_base_report = project_pr_flow_health(
+                [
+                    {
+                        "repository": "uritime/urireactor",
+                        "pr_reference": 149,
+                        "observed_at": "2026-12-30T11:49:30Z",
+                        "queued_at": "2026-12-30T11:48:00Z",
+                        "started_at": "2026-12-30T11:49:00Z",
+                        "source_identity": "github:api",
+                        "head_revision": "a" * 40,
+                        "check_status": "RUNNING",
+                        "review_status": "REVIEW_PENDING",
+                    }
+                ],
+                as_of="2026-12-30T11:50:00Z",
+                snapshot_id="dockuri-base-test",
+                cohort_id="cohort-dockuri-test",
+            )
             pr_flow_report = project_pr_flow_health(
                 [
                     {
@@ -296,6 +315,12 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                 ],
                 as_of="2026-12-30T11:55:00Z",
                 snapshot_id="dockuri-test",
+                cohort_id="cohort-dockuri-test",
+            )
+            pr_flow_retro_report = evaluate_pr_flow_retrospective(
+                pr_flow_base_report,
+                pr_flow_report,
+                wait_threshold_multiplier=1.5,
             )
             tg_proj = build_twin_graph_projection(
                 pr_flow_report,
@@ -337,6 +362,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                 ),
                 "project_pr_flow_health": pr_flow_report,
                 "build_twin_graph_projection": tg_proj,
+                "evaluate_pr_flow_retrospective": pr_flow_retro_report,
             }
 
         for op in ops:
@@ -363,10 +389,16 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
     def test_all_output_schemas_are_recursively_closed(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         issues: list[str] = []
+        forbidden_ref_keys = ("$ref", "$recursiveRef", "$dynamicRef")
 
         def _scan(schema: Any, path: str) -> None:
             if not isinstance(schema, dict):
                 return
+            for ref_key in forbidden_ref_keys:
+                if ref_key in schema:
+                    issues.append(
+                        f"{path}: forbidden {ref_key} for CoTutorial repo-registry compatibility"
+                    )
             raw_type = schema.get("type")
             if isinstance(raw_type, list):
                 types = [t for t in raw_type if isinstance(t, str)]
@@ -381,6 +413,8 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                     issues.append(f"{path}: open object additionalProperties={additional!r}")
                 for prop_name, prop_schema in (schema.get("properties") or {}).items():
                     _scan(prop_schema, f"{path}.properties.{prop_name}")
+                if isinstance(additional, dict):
+                    _scan(additional, f"{path}.additionalProperties")
             if "array" in types:
                 items = schema.get("items")
                 if not isinstance(items, dict):
