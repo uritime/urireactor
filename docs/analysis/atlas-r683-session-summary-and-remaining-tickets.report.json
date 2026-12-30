@@ -1,0 +1,212 @@
+{
+  "schema": "uritime.urireactor/atlas-r683-session-summary-and-remaining-tickets/v1",
+  "as_of": "2026-12-30T17:07:33Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "source_revision": "9871cd7fd4813f1f8bae56316e6dcfb797faa3b6",
+  "docs_prepare_plan_sha256": "b4259c2cffb8f5ba60f0142234bc4b193573072b3cf82605fff3c17f5754b3c8",
+  "merged_prs_autonomous_validator_proof": [
+    {
+      "repo": "uritime/uribus",
+      "pr": 69,
+      "ticket": "ticket-059",
+      "head_sha": "c77969e9",
+      "approval_id": "PRR_kwDOWQvfJ88AAAABhxw5CA",
+      "merge_commit_sha": "918a409a2fc06a4c9378d0c8ab7c088aabf3dc87",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-059-apply_5509e967"
+    },
+    {
+      "repo": "uritime/uribus",
+      "pr": 70,
+      "ticket": "ticket-060",
+      "head_sha": "a04897e2",
+      "approval_id": "6562314501",
+      "merge_commit_sha": "727f7dc9c538352928e28d1b3451096e56dbde59",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-060-apply_899c5406"
+    },
+    {
+      "repo": "uritime/uribus",
+      "pr": 71,
+      "ticket": "ticket-061",
+      "head_sha": "fb0e7a2d3c1266d8f47eecce91bb8b3e66ec1461",
+      "approval_id": "PRR_kwDOWQvfJ88AAAABhzk0ew",
+      "merge_commit_sha": "93e7d798286f763b9b311d68b3a8f3049fa22e72",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-061-apply_264d7f5d"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 160,
+      "ticket": "ticket-160",
+      "head_sha": "7acd851f",
+      "approval_id": "PRR_kwDOWhxujc8AAAABhyBWqQ",
+      "merge_commit_sha": "0989945e27604ec2d3077b88e43f0587379b00b1",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-160-apply_0f730178"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 162,
+      "ticket": "ticket-162",
+      "head_sha": "3849536b",
+      "approval_id": "PRR_kwDOWhxujc8AAAABhzH7Ow",
+      "merge_commit_sha": "b53fbe2a3a6b39fafcd9b5dace6c5f4b0b6e1728",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-162-apply_7342268f"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 163,
+      "ticket": "ticket-163",
+      "head_sha": "fe006995",
+      "approval_id": "PRR_kwDOWhxujc8AAAABhzK1HA",
+      "merge_commit_sha": "2cacd5e6bda2b7502e5199c3c452b7ddc7993ee9",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-163-apply_0a471586"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 164,
+      "ticket": "ticket-164",
+      "head_sha": "6fa20e47",
+      "approval_id": "PRR_kwDOWhxujc8AAAABhzSJ-w",
+      "merge_commit_sha": "d34d950a05a56b90aa31214c8b825bdad3615ac7",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-164-apply_ca9bafda"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 166,
+      "ticket": "ticket-165",
+      "head_sha": "156b0174",
+      "approval_id": "6563416136",
+      "merge_commit_sha": "16afcced2c0bf284b1c0cb4357ff5d116b3e3421",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-165-apply_d34bfee8"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 167,
+      "ticket": "ticket-166",
+      "head_sha": "955f13778c77f69df1e53aaae77df753723f193b",
+      "approval_id": "6563679912",
+      "merge_commit_sha": "9871cd7fd4813f1f8bae56316e6dcfb797faa3b6",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-166-apply_17327462"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 6,
+      "ticket": "ticket-006",
+      "head_sha": "39df22c9",
+      "approval_id": "PRR_kwDOWnbnNs8AAAABhx_zHg",
+      "merge_commit_sha": "c767f93dcf1be9ef224342e2b2bc3676c7a4e3fb",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-006-apply_95d0b8ef"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 7,
+      "ticket": "ticket-007",
+      "head_sha": "d7678d93",
+      "approval_id": "PRR_kwDOWnbnNs8AAAABhyIcSw",
+      "merge_commit_sha": "7bff196f4e7004278cc1aa6be7c7aff5aacdbd6e",
+      "retire_run_id": "run_wellman-worktree-retire-ticket-007-apply_144127ee"
+    }
+  ],
+  "merged_prs_manual_owner_override": [
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 10,
+      "ticket": "ticket-010",
+      "head_sha": "f9eadaa283a310396cc8715bce2606d7b9f787db",
+      "merged_by": "tom-sapletta-com",
+      "merged_at": "2026-12-30T17:02:02Z",
+      "merge_commit_sha": "4e25a8922e874a2d852b5a3ddc57e0154d32020d",
+      "lease_state": "preserved_GOV-CHANGE-LEASE-002",
+      "retire_attempt_run_id": "run_wellman-worktree-retire-ticket-010-apply_fe0d36ac"
+    }
+  ],
+  "open_owned_prs": [
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 9,
+      "ticket": "ticket-009",
+      "head_sha": "eff8ae874767ee07a9408259fbdf79c63fc68ddc",
+      "base_sha": "e5cbfb63fa4e49427cf1bdffbc37e17077cac43b",
+      "status": "OPEN_QUEUED_SELF_HOSTED_GOVERNANCE",
+      "onedev_local_verify": "success"
+    }
+  ],
+  "local_dist_builds": [
+    {
+      "repo": "uritime/uribus",
+      "version": "0.3.1",
+      "preserved_version": "0.3.0",
+      "wheel_sha256": "ae9f472fcdbdbf9fb191552683901145a645a437988e8d5c35f28d45dad2162c",
+      "sdist_sha256": "48a642111ec5e6db6db882f69e751d69b346a57ccc9bec902730d8047e577885",
+      "twine_check": "PASSED",
+      "pypi_uploaded": false
+    },
+    {
+      "repo": "subactor/twin-bench",
+      "version": "0.1.1",
+      "preserved_version": "0.1.0",
+      "wheel_sha256": "be223c6acc3abb359270985df71747817216174d3ac88b1dde32796eba66ab52",
+      "sdist_sha256": "248dd2b99145d667e56576bd7ab20fda6c94ed8b6b83d53daa304b5edd1c3dab",
+      "twine_check": "PASSED",
+      "pypi_uploaded": false
+    }
+  ],
+  "created_github_issues": [
+    "https://github.com/wellmanifest/uriprocess/issues/35",
+    "https://github.com/wellmanifest/opportunity-lifecycle/issues/21",
+    "https://github.com/semcod/apifit/issues/63"
+  ],
+  "cotutorial_fleet_checks": {
+    "uritime/urireactor": "run_wellman-fleet-check_fcc82e44",
+    "uritime/uribus_initial": "run_wellman-fleet-check_6c527386",
+    "uritime/uribus_post_pr71": "run_wellman-fleet-check_d1ec55a8",
+    "subactor/twin-bench_post_011": "run_wellman-fleet-check_808c3553",
+    "wellmanifest/uriprocess": "run_wellman-fleet-check_e8b36720",
+    "wellmanifest/opportunity-lifecycle": "run_wellman-fleet-check_50c2105e",
+    "semcod/apifit": "run_wellman-fleet-check_68b5f596"
+  },
+  "cotutorial_registry_partition": {
+    "repositories": 7,
+    "operations": 60,
+    "partitions": 1,
+    "complete_union_verified": true,
+    "output_schema_closed": 60,
+    "union_uri_digest": "sha256:30a9f64ed7a62ff1999b6ea022f1b7298a4b15e2a087ea75a557ae0b95ad64ee",
+    "partition_digest": "sha256:64b1443aee63d5c90675bdd71c40ccd28eb93c31a03fb49df2c684240b029412"
+  },
+  "cotutorial_defects_observed": [
+    {
+      "id": "COTUTORIAL-DECIDE-APIFIT-READ-CHOICE-MISSING",
+      "command": "cotutorial decide --offline --registry <path>",
+      "symptom": "blocked_by_constraint: apifit_unavailable",
+      "root_cause": "cotutorial/diagnostic_catalog.py imports apifit.read_choice, missing in installed apifit 0.4.1 inside cotutorial 0.13.0 venv (source exists in semcod/apifit/proto/apifit/read_choice.py)"
+    },
+    {
+      "id": "COTUTORIAL-RUNTIME-PARITY-BLOCKED",
+      "command": "cotutorial runtime-parity",
+      "symptom": "PARITY_BLOCKED (installed 0.13.0 vs source 0.12.0, catalogDigestMatch: false, tracked by foreign ticket-326)"
+    },
+    {
+      "id": "WELLMAN-COTUTORIAL-DOCS-DELIVERABLE-MISSING-REVISION-FLAG",
+      "command": "wellman cotutorial run docs-deliverable --mode prepare",
+      "run_id": "run_wellman-docs-deliverable-docs-analysis-atlas-r683-session-summary-and-remaining-tickets.md_ca1d6ded",
+      "symptom": "DOCS_DELIVERY_BOUNDARY: An independently supplied immutable Docs revision is required"
+    }
+  ],
+  "g25_host_snapshot": {
+    "as_of": "2026-12-30T17:07:33Z",
+    "mem_used_mib": 29893,
+    "mem_available_mib": 32776,
+    "mem_total_mib": 62669,
+    "swap_used_mib": 39686,
+    "swap_free_mib": 1273,
+    "swap_total_mib": 40959,
+    "disk_root_use_percent": 99,
+    "disk_root_avail": "35G",
+    "loadavg": [79.6, 79.8, 80.96]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-167",
+  "summary": "Publish Atlas r6.83 session summary and remaining tickets register",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-167/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/analysis/atlas-r683-session-summary-and-remaining-tickets.md",
+    "docs/analysis/atlas-r683-session-summary-and-remaining-tickets.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "9871cd7fd4813f1f8bae56316e6dcfb797faa3b6",
+    "targetBranch": "main",
+    "outcome": "Publish governed Atlas r6.83 session summary, CoTutorial operational/decision log, and non-duplicate remaining tickets register under docs/analysis/.",
+    "nonGoals": [
+      "Do not alter runtime source code, PyPI releases, HOLD gates, or foreign worktrees.",
+      "Do not record manual-owner-override merges as autonomous-validator-proof."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add a wellmanifest.docs/document/v1 analysis markdown report and companion machine-readable .report.json with exact verified SHAs, approvals, CoTutorial run IDs, and backlog issue links.",
+      "components": [
+        {
+          "name": "docs-analysis",
+          "paths": [
+            "docs/analysis/atlas-r683-session-summary-and-remaining-tickets.md",
+            "docs/analysis/atlas-r683-session-summary-and-remaining-tickets.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit adding the two docs/analysis/ files."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check"
+        ],
+        "evidence": "Valid JSON report, wellmanifest.docs/document/v1 markdown with all 7 section markers, all unit tests pass, GOV-PASS, and wellman check reports 0 errors."
+      }
+    ]
+  }
+}
