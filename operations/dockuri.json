@@ -32,13 +32,83 @@
           "nodes": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "node_id",
+                "process_uri",
+                "inputs_urn",
+                "logic_urn",
+                "outputs_urn",
+                "input_type",
+                "output_type",
+                "contract_version",
+                "runtime_ref",
+                "artifact_digest"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "process_uri": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "inputs_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "logic_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outputs_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "input_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "output_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "runtime_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "artifact_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
             }
           },
           "edges": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "target"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           }
         }
@@ -128,13 +198,105 @@
         ],
         "properties": {
           "claim": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "criterion_id",
+              "kind",
+              "artifact_digest",
+              "source_revision",
+              "producer_actor",
+              "native_status"
+            ],
+            "properties": {
+              "task_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criterion_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "documentation",
+                  "computation"
+                ]
+              },
+              "artifact_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "source_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}(?:[a-f0-9]{24})?$"
+              },
+              "producer_actor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_status": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           },
           "proof": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "additionalProperties": false,
+            "required": [
+              "criterion_id",
+              "artifact_digest",
+              "source_revision",
+              "verifier_actor",
+              "outcome",
+              "observed_at_us",
+              "expires_at_us",
+              "receipt_digest"
+            ],
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "source_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}(?:[a-f0-9]{24})?$"
+              },
+              "verifier_actor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "UNKNOWN"
+                ]
+              },
+              "observed_at_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "expires_at_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "receipt_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           },
           "now_us": {
             "type": "integer",
@@ -229,7 +391,47 @@
           "arms": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "arm_label",
+                "benchmark",
+                "report"
+              ],
+              "properties": {
+                "arm_label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "benchmark": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null",
+                      "array",
+                      "object"
+                    ]
+                  }
+                },
+                "report": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null",
+                      "array",
+                      "object"
+                    ]
+                  }
+                }
+              }
             }
           },
           "require_complete": {
@@ -603,7 +805,64 @@
         ],
         "properties": {
           "history": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "elapsed_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "requested_slots": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "complete_slots": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "incomplete_slots": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unsuccessful_slots": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "absent_slots": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "before_baseline": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "slots_with_unread_projects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "slots_with_activity_errors": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "late_commits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "late_observations": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
           },
           "target_hours": {
             "type": "integer",
@@ -613,7 +872,32 @@
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "additionalProperties": false,
+            "required": [
+              "expected_reactions",
+              "observed_reactions",
+              "p95_latency_s",
+              "max_p95_latency_s"
+            ],
+            "properties": {
+              "expected_reactions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_reactions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p95_latency_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max_p95_latency_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
           },
           "producer_actor": {
             "type": [
@@ -1159,10 +1443,441 @@
         ],
         "properties": {
           "soak_result": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "authority",
+              "grants_execution_authority",
+              "execution_allowed",
+              "acceptance_granted",
+              "production_gate",
+              "qualified",
+              "status",
+              "clean_window",
+              "meets_target_duration",
+              "target_hours",
+              "elapsed_us",
+              "target_us",
+              "requested_slots",
+              "complete_slots",
+              "findings",
+              "qualification_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "urireactor.r4.continuity-soak/v1"
+              },
+              "authority": {
+                "const": "observation_only_no_execution_grant"
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "qualified": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clean_window": {
+                "type": "boolean"
+              },
+              "meets_target_duration": {
+                "type": "boolean"
+              },
+              "target_hours": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "elapsed_us": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "target_us": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "requested_slots": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "complete_slots": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "qualification_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           },
           "metrics": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "authority",
+              "grants_execution_authority",
+              "execution_allowed",
+              "acceptance_granted",
+              "production_gate",
+              "window",
+              "metrics",
+              "r4_qualification",
+              "uribench_signals",
+              "audit_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "urireactor.r4.soak-audit/v1"
+              },
+              "authority": {
+                "const": "observation_only_no_execution_grant"
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "window": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "window",
+                  "first_seq",
+                  "last_seq",
+                  "first_observed_at",
+                  "last_observed_at",
+                  "unique_slots",
+                  "expected_slots",
+                  "absent_slots",
+                  "repeated_entries",
+                  "elapsed_us",
+                  "elapsed_hours",
+                  "expired_count",
+                  "budget_exhausted_count",
+                  "read_errors_count",
+                  "incomplete_slots",
+                  "latency_s"
+                ],
+                "properties": {
+                  "window": {
+                    "type": "string"
+                  },
+                  "first_seq": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "last_seq": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "first_observed_at": {
+                    "type": "string"
+                  },
+                  "last_observed_at": {
+                    "type": "string"
+                  },
+                  "unique_slots": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "expected_slots": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "absent_slots": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "repeated_entries": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "elapsed_us": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "elapsed_hours": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "expired_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "budget_exhausted_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "read_errors_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "incomplete_slots": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "latency_s": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "samples",
+                      "min_s",
+                      "p50_s",
+                      "p95_s",
+                      "max_s",
+                      "last_s"
+                    ],
+                    "properties": {
+                      "samples": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "min_s": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "p50_s": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "p95_s": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "max_s": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "last_s": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reactions_total",
+                  "reactions_done",
+                  "reactions_attempts_min",
+                  "reactions_attempts_max",
+                  "breakers_count",
+                  "outbox_count",
+                  "expired_count",
+                  "budget_exhausted_count",
+                  "read_errors_count",
+                  "latest_receipt_id"
+                ],
+                "properties": {
+                  "reactions_total": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reactions_done": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reactions_attempts_min": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reactions_attempts_max": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "breakers_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "outbox_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "expired_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "budget_exhausted_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "read_errors_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "latest_receipt_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "r4_qualification": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "schema",
+                  "authority",
+                  "grants_execution_authority",
+                  "execution_allowed",
+                  "acceptance_granted",
+                  "production_gate",
+                  "qualified",
+                  "status",
+                  "clean_window",
+                  "meets_target_duration",
+                  "target_hours",
+                  "elapsed_us",
+                  "target_us",
+                  "requested_slots",
+                  "complete_slots",
+                  "findings",
+                  "qualification_digest"
+                ],
+                "properties": {
+                  "schema": {
+                    "const": "urireactor.r4.continuity-soak/v1"
+                  },
+                  "authority": {
+                    "const": "observation_only_no_execution_grant"
+                  },
+                  "grants_execution_authority": {
+                    "const": false
+                  },
+                  "execution_allowed": {
+                    "const": false
+                  },
+                  "acceptance_granted": {
+                    "const": false
+                  },
+                  "production_gate": {
+                    "const": "HOLD"
+                  },
+                  "qualified": {
+                    "type": "boolean"
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "clean_window": {
+                    "type": "boolean"
+                  },
+                  "meets_target_duration": {
+                    "type": "boolean"
+                  },
+                  "target_hours": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "elapsed_us": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "target_us": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "requested_slots": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "complete_slots": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "findings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "qualification_digest": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "uribench_signals": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "contract_drift",
+                  "environment_unevaluable",
+                  "failing_tests",
+                  "halt_reasons",
+                  "schema_errors"
+                ],
+                "properties": {
+                  "contract_drift": {
+                    "type": "boolean"
+                  },
+                  "environment_unevaluable": {
+                    "type": "boolean"
+                  },
+                  "failing_tests": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "halt_reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "schema_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "audit_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           }
         }
       },
@@ -1225,7 +1940,72 @@
         ],
         "properties": {
           "ranking_report": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "grant_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "snapshot_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "strategy_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "policy_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "producer_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ttl_seconds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "pure",
+                  "read_only"
+                ]
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
           },
           "now_utc": {
             "type": "string",
@@ -1547,7 +2327,281 @@
         ],
         "properties": {
           "report": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "valid",
+              "status",
+              "proposal_dedupe_key",
+              "suppressed_duplicate",
+              "grant_ref",
+              "digests",
+              "proposals",
+              "skipped_protected",
+              "rejected_items",
+              "findings",
+              "counts",
+              "authority",
+              "llm_invoked",
+              "writes_live_store",
+              "auto_import",
+              "execution_allowed",
+              "grants_execution_authority",
+              "acceptance_granted",
+              "production_gate",
+              "report_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "uritime.urireactor/nxdo-advisory-proposal-readback/v1"
+              },
+              "valid": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposal_dedupe_key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "suppressed_duplicate": {
+                "type": "boolean"
+              },
+              "grant_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "digests": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "snapshot",
+                  "strategy",
+                  "policy",
+                  "producer"
+                ],
+                "properties": {
+                  "snapshot": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "strategy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "policy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "producer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "proposals": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "dedupe_key",
+                    "repository",
+                    "target_ref",
+                    "strategy_rank",
+                    "source_reasons",
+                    "inferred_notes",
+                    "measurable_target",
+                    "proposal_only",
+                    "acceptance_granted"
+                  ],
+                  "properties": {
+                    "dedupe_key": {
+                      "type": "string"
+                    },
+                    "repository": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "target_ref": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "strategy_rank": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "source_reasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "inferred_notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "measurable_target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "proposal_only": {
+                      "const": true
+                    },
+                    "acceptance_granted": {
+                      "const": false
+                    }
+                  }
+                }
+              },
+              "skipped_protected": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "dedupe_key",
+                    "backlog_state",
+                    "active_owner",
+                    "reason"
+                  ],
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "dedupe_key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "backlog_state": {
+                      "type": "string"
+                    },
+                    "active_owner": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "rejected_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "reason"
+                  ],
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "dedupe_key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "counts": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "proposed",
+                  "skipped_protected",
+                  "rejected"
+                ],
+                "properties": {
+                  "proposed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "skipped_protected": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rejected": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "authority": {
+                "const": "advisory_only"
+              },
+              "llm_invoked": {
+                "const": false
+              },
+              "writes_live_store": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           }
         }
       },
@@ -1649,13 +2703,173 @@
         ],
         "properties": {
           "intent_risk_report": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "nxdo.intent-regression-risk-preview/v0.2"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "intent_version": {
+                "type": "string"
+              },
+              "ticket_id": {
+                "type": "string"
+              },
+              "observed_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "report_status": {
+                "type": "string"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "visible_commit_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_future_commits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_out_of_window_commits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "provider_statuses": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null",
+                    "array",
+                    "object"
+                  ]
+                }
+              },
+              "provider_digests": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null",
+                    "array",
+                    "object"
+                  ]
+                }
+              },
+              "recommendations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null",
+                      "array",
+                      "object"
+                    ]
+                  }
+                }
+              },
+              "preserved_items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "suppressed_duplicates": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
           },
           "task_plan": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "properties": {
+              "project_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "number": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null",
+                      "array",
+                      "object"
+                    ]
+                  }
+                }
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
           },
           "grant_ref": {
             "type": [
@@ -1691,13 +2905,19 @@
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "backlog_states": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       },
@@ -1929,13 +3149,173 @@
         ],
         "properties": {
           "intent_risk_report": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "nxdo.intent-regression-risk-preview/v0.2"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "intent_version": {
+                "type": "string"
+              },
+              "ticket_id": {
+                "type": "string"
+              },
+              "observed_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "report_status": {
+                "type": "string"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "visible_commit_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_future_commits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_out_of_window_commits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "provider_statuses": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null",
+                    "array",
+                    "object"
+                  ]
+                }
+              },
+              "provider_digests": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null",
+                    "array",
+                    "object"
+                  ]
+                }
+              },
+              "recommendations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null",
+                      "array",
+                      "object"
+                    ]
+                  }
+                }
+              },
+              "preserved_items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "suppressed_duplicates": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
           },
           "task_plan": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "properties": {
+              "project_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "number": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null",
+                      "array",
+                      "object"
+                    ]
+                  }
+                }
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
           },
           "grant_ref": {
             "type": [
@@ -1975,13 +3355,19 @@
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "backlog_states": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "prior_proposal_digests": {
             "type": "array",
@@ -2586,7 +3972,17 @@
             "type": "array",
             "items": {
               "type": "object",
-              "additionalProperties": true
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
             }
           },
           "as_of": {
@@ -3065,7 +4461,433 @@
         "properties": {
           "report": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "as_of",
+              "snapshot_id",
+              "cohort_id",
+              "status",
+              "valid",
+              "counts_by_state",
+              "counts_by_provenance",
+              "summary",
+              "observations",
+              "findings",
+              "authority",
+              "grants_execution_authority",
+              "execution_allowed",
+              "auto_import",
+              "acceptance_granted",
+              "production_gate",
+              "report_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "uritime.urireactor/pr-flow-health-report/v1"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "snapshot_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cohort_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "const": "HOLD"
+              },
+              "valid": {
+                "type": "boolean"
+              },
+              "counts_by_state": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "QUEUED",
+                  "RUNNING",
+                  "FAILED",
+                  "REVIEW_PENDING",
+                  "OWNER_DECISION",
+                  "UNKNOWN",
+                  "MERGED_SOURCE",
+                  "ACCEPTED_INDEPENDENT"
+                ],
+                "properties": {
+                  "QUEUED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "RUNNING": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "FAILED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "REVIEW_PENDING": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "OWNER_DECISION": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNKNOWN": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "MERGED_SOURCE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ACCEPTED_INDEPENDENT": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "counts_by_provenance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "autonomous-validator-proof",
+                  "manual-owner-override",
+                  "unknown",
+                  "none"
+                ],
+                "properties": {
+                  "autonomous-validator-proof": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "manual-owner-override": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "none": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "summary": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "total_observations",
+                  "queued_count",
+                  "running_count",
+                  "failed_count",
+                  "review_pending_count",
+                  "owner_decision_count",
+                  "unknown_count",
+                  "merged_source_count",
+                  "accepted_independent_count",
+                  "hygiene_rejected_count",
+                  "max_observed_queued_seconds",
+                  "median_observed_queued_seconds",
+                  "max_review_wait_seconds"
+                ],
+                "properties": {
+                  "total_observations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "queued_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "running_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "failed_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "review_pending_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "owner_decision_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "merged_source_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "accepted_independent_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "hygiene_rejected_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_observed_queued_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "median_observed_queued_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "max_review_wait_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "approval_to_merge_sample_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "median_approval_to_merge_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "max_approval_to_merge_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "repository",
+                    "pr_reference",
+                    "ticket_reference",
+                    "observed_at",
+                    "source_identity",
+                    "head_revision",
+                    "base_revision",
+                    "check_status",
+                    "review_status",
+                    "state",
+                    "merge_provenance",
+                    "evidence_reference",
+                    "unknown_reason",
+                    "hygiene_rejected",
+                    "findings",
+                    "observed_queued_seconds",
+                    "review_wait_seconds",
+                    "time_to_independent_acceptance_seconds",
+                    "merged_at",
+                    "merged_by",
+                    "authority",
+                    "grants_execution_authority",
+                    "execution_allowed",
+                    "auto_import",
+                    "acceptance_granted",
+                    "production_gate",
+                    "observation_digest"
+                  ],
+                  "properties": {
+                    "repository": {
+                      "type": "string"
+                    },
+                    "pr_reference": {
+                      "type": "string"
+                    },
+                    "ticket_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "observed_at": {
+                      "type": "string"
+                    },
+                    "source_identity": {
+                      "type": "string"
+                    },
+                    "head_revision": {
+                      "type": "string"
+                    },
+                    "base_revision": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "check_status": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "QUEUED",
+                        "RUNNING",
+                        "FAILED",
+                        "REVIEW_PENDING",
+                        "OWNER_DECISION",
+                        "UNKNOWN",
+                        "MERGED_SOURCE",
+                        "ACCEPTED_INDEPENDENT"
+                      ]
+                    },
+                    "merge_provenance": {
+                      "type": "string",
+                      "enum": [
+                        "autonomous-validator-proof",
+                        "manual-owner-override",
+                        "unknown",
+                        "none"
+                      ]
+                    },
+                    "evidence_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "unknown_reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hygiene_rejected": {
+                      "type": "boolean"
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "observed_queued_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "review_wait_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "approval_to_merge_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "time_to_independent_acceptance_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "merged_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "merged_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "authority": {
+                      "const": "advisory_only"
+                    },
+                    "grants_execution_authority": {
+                      "const": false
+                    },
+                    "execution_allowed": {
+                      "const": false
+                    },
+                    "auto_import": {
+                      "const": false
+                    },
+                    "acceptance_granted": {
+                      "const": false
+                    },
+                    "production_gate": {
+                      "const": "HOLD"
+                    },
+                    "observation_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "authority": {
+                "const": "advisory_only"
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           },
           "graph_id": {
             "type": "string",
@@ -3208,10 +5030,864 @@
         ],
         "properties": {
           "baseline_report": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "as_of",
+              "snapshot_id",
+              "cohort_id",
+              "status",
+              "valid",
+              "counts_by_state",
+              "counts_by_provenance",
+              "summary",
+              "observations",
+              "findings",
+              "authority",
+              "grants_execution_authority",
+              "execution_allowed",
+              "auto_import",
+              "acceptance_granted",
+              "production_gate",
+              "report_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "uritime.urireactor/pr-flow-health-report/v1"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "snapshot_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cohort_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "const": "HOLD"
+              },
+              "valid": {
+                "type": "boolean"
+              },
+              "counts_by_state": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "QUEUED",
+                  "RUNNING",
+                  "FAILED",
+                  "REVIEW_PENDING",
+                  "OWNER_DECISION",
+                  "UNKNOWN",
+                  "MERGED_SOURCE",
+                  "ACCEPTED_INDEPENDENT"
+                ],
+                "properties": {
+                  "QUEUED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "RUNNING": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "FAILED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "REVIEW_PENDING": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "OWNER_DECISION": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNKNOWN": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "MERGED_SOURCE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ACCEPTED_INDEPENDENT": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "counts_by_provenance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "autonomous-validator-proof",
+                  "manual-owner-override",
+                  "unknown",
+                  "none"
+                ],
+                "properties": {
+                  "autonomous-validator-proof": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "manual-owner-override": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "none": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "summary": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "total_observations",
+                  "queued_count",
+                  "running_count",
+                  "failed_count",
+                  "review_pending_count",
+                  "owner_decision_count",
+                  "unknown_count",
+                  "merged_source_count",
+                  "accepted_independent_count",
+                  "hygiene_rejected_count",
+                  "max_observed_queued_seconds",
+                  "median_observed_queued_seconds",
+                  "max_review_wait_seconds"
+                ],
+                "properties": {
+                  "total_observations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "queued_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "running_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "failed_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "review_pending_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "owner_decision_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "merged_source_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "accepted_independent_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "hygiene_rejected_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_observed_queued_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "median_observed_queued_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "max_review_wait_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "approval_to_merge_sample_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "median_approval_to_merge_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "max_approval_to_merge_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "repository",
+                    "pr_reference",
+                    "ticket_reference",
+                    "observed_at",
+                    "source_identity",
+                    "head_revision",
+                    "base_revision",
+                    "check_status",
+                    "review_status",
+                    "state",
+                    "merge_provenance",
+                    "evidence_reference",
+                    "unknown_reason",
+                    "hygiene_rejected",
+                    "findings",
+                    "observed_queued_seconds",
+                    "review_wait_seconds",
+                    "time_to_independent_acceptance_seconds",
+                    "merged_at",
+                    "merged_by",
+                    "authority",
+                    "grants_execution_authority",
+                    "execution_allowed",
+                    "auto_import",
+                    "acceptance_granted",
+                    "production_gate",
+                    "observation_digest"
+                  ],
+                  "properties": {
+                    "repository": {
+                      "type": "string"
+                    },
+                    "pr_reference": {
+                      "type": "string"
+                    },
+                    "ticket_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "observed_at": {
+                      "type": "string"
+                    },
+                    "source_identity": {
+                      "type": "string"
+                    },
+                    "head_revision": {
+                      "type": "string"
+                    },
+                    "base_revision": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "check_status": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "QUEUED",
+                        "RUNNING",
+                        "FAILED",
+                        "REVIEW_PENDING",
+                        "OWNER_DECISION",
+                        "UNKNOWN",
+                        "MERGED_SOURCE",
+                        "ACCEPTED_INDEPENDENT"
+                      ]
+                    },
+                    "merge_provenance": {
+                      "type": "string",
+                      "enum": [
+                        "autonomous-validator-proof",
+                        "manual-owner-override",
+                        "unknown",
+                        "none"
+                      ]
+                    },
+                    "evidence_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "unknown_reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hygiene_rejected": {
+                      "type": "boolean"
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "observed_queued_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "review_wait_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "approval_to_merge_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "time_to_independent_acceptance_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "merged_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "merged_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "authority": {
+                      "const": "advisory_only"
+                    },
+                    "grants_execution_authority": {
+                      "const": false
+                    },
+                    "execution_allowed": {
+                      "const": false
+                    },
+                    "auto_import": {
+                      "const": false
+                    },
+                    "acceptance_granted": {
+                      "const": false
+                    },
+                    "production_gate": {
+                      "const": "HOLD"
+                    },
+                    "observation_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "authority": {
+                "const": "advisory_only"
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           },
           "candidate_report": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "as_of",
+              "snapshot_id",
+              "cohort_id",
+              "status",
+              "valid",
+              "counts_by_state",
+              "counts_by_provenance",
+              "summary",
+              "observations",
+              "findings",
+              "authority",
+              "grants_execution_authority",
+              "execution_allowed",
+              "auto_import",
+              "acceptance_granted",
+              "production_gate",
+              "report_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "uritime.urireactor/pr-flow-health-report/v1"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "snapshot_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cohort_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "const": "HOLD"
+              },
+              "valid": {
+                "type": "boolean"
+              },
+              "counts_by_state": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "QUEUED",
+                  "RUNNING",
+                  "FAILED",
+                  "REVIEW_PENDING",
+                  "OWNER_DECISION",
+                  "UNKNOWN",
+                  "MERGED_SOURCE",
+                  "ACCEPTED_INDEPENDENT"
+                ],
+                "properties": {
+                  "QUEUED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "RUNNING": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "FAILED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "REVIEW_PENDING": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "OWNER_DECISION": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNKNOWN": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "MERGED_SOURCE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ACCEPTED_INDEPENDENT": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "counts_by_provenance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "autonomous-validator-proof",
+                  "manual-owner-override",
+                  "unknown",
+                  "none"
+                ],
+                "properties": {
+                  "autonomous-validator-proof": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "manual-owner-override": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "none": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "summary": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "total_observations",
+                  "queued_count",
+                  "running_count",
+                  "failed_count",
+                  "review_pending_count",
+                  "owner_decision_count",
+                  "unknown_count",
+                  "merged_source_count",
+                  "accepted_independent_count",
+                  "hygiene_rejected_count",
+                  "max_observed_queued_seconds",
+                  "median_observed_queued_seconds",
+                  "max_review_wait_seconds"
+                ],
+                "properties": {
+                  "total_observations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "queued_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "running_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "failed_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "review_pending_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "owner_decision_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "merged_source_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "accepted_independent_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "hygiene_rejected_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_observed_queued_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "median_observed_queued_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "max_review_wait_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "approval_to_merge_sample_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "median_approval_to_merge_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "max_approval_to_merge_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "repository",
+                    "pr_reference",
+                    "ticket_reference",
+                    "observed_at",
+                    "source_identity",
+                    "head_revision",
+                    "base_revision",
+                    "check_status",
+                    "review_status",
+                    "state",
+                    "merge_provenance",
+                    "evidence_reference",
+                    "unknown_reason",
+                    "hygiene_rejected",
+                    "findings",
+                    "observed_queued_seconds",
+                    "review_wait_seconds",
+                    "time_to_independent_acceptance_seconds",
+                    "merged_at",
+                    "merged_by",
+                    "authority",
+                    "grants_execution_authority",
+                    "execution_allowed",
+                    "auto_import",
+                    "acceptance_granted",
+                    "production_gate",
+                    "observation_digest"
+                  ],
+                  "properties": {
+                    "repository": {
+                      "type": "string"
+                    },
+                    "pr_reference": {
+                      "type": "string"
+                    },
+                    "ticket_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "observed_at": {
+                      "type": "string"
+                    },
+                    "source_identity": {
+                      "type": "string"
+                    },
+                    "head_revision": {
+                      "type": "string"
+                    },
+                    "base_revision": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "check_status": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "QUEUED",
+                        "RUNNING",
+                        "FAILED",
+                        "REVIEW_PENDING",
+                        "OWNER_DECISION",
+                        "UNKNOWN",
+                        "MERGED_SOURCE",
+                        "ACCEPTED_INDEPENDENT"
+                      ]
+                    },
+                    "merge_provenance": {
+                      "type": "string",
+                      "enum": [
+                        "autonomous-validator-proof",
+                        "manual-owner-override",
+                        "unknown",
+                        "none"
+                      ]
+                    },
+                    "evidence_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "unknown_reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hygiene_rejected": {
+                      "type": "boolean"
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "observed_queued_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "review_wait_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "approval_to_merge_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "time_to_independent_acceptance_seconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "merged_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "merged_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "authority": {
+                      "const": "advisory_only"
+                    },
+                    "grants_execution_authority": {
+                      "const": false
+                    },
+                    "execution_allowed": {
+                      "const": false
+                    },
+                    "auto_import": {
+                      "const": false
+                    },
+                    "acceptance_granted": {
+                      "const": false
+                    },
+                    "production_gate": {
+                      "const": "HOLD"
+                    },
+                    "observation_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "authority": {
+                "const": "advisory_only"
+              },
+              "grants_execution_authority": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
           },
           "independent_labels": {
             "type": [
@@ -3219,7 +5895,39 @@
               "null"
             ],
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "repository",
+                "pr_reference",
+                "label_actor",
+                "label",
+                "evidence_reference"
+              ],
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pr_reference": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "label_actor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_reference": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           },
           "rework_records": {
@@ -3228,7 +5936,34 @@
               "null"
             ],
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "repository",
+                "pr_reference",
+                "rework_kind",
+                "observed_at"
+              ],
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pr_reference": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "rework_kind": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "observed_at": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           },
           "formal_acceptance_records": {
@@ -3237,7 +5972,43 @@
               "null"
             ],
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "repository",
+                "pr_reference",
+                "head_revision",
+                "reviewer_actor",
+                "accepted",
+                "attestation_digest"
+              ],
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pr_reference": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "head_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reviewer_actor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "accepted": {
+                  "type": "boolean"
+                },
+                "attestation_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
             }
           },
           "wait_threshold_multiplier": {
