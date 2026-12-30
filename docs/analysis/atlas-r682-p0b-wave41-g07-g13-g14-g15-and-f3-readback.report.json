@@ -1,0 +1,205 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-p0b-wave41-g07-g13-g14-g15-and-f3-readback/v1",
+  "as_of": "2026-12-30T11:45:29Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G10/F3",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3"
+  ],
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "real_benchmarks": "NOT_RUN",
+  "base_revision": "c47a434dbe2e1dc15f2534b4cdc4c8dec60cc42f",
+  "document": {
+    "path": "docs/analysis/atlas-r682-p0b-wave41-g07-g13-g14-g15-and-f3-readback.md",
+    "sha256": "7adcf557d8dc62ac1fd5b2267f3a340cf53d86c950b796ffa24665c55b2c2026",
+    "bytes": 12766
+  },
+  "merged_prs_autonomous_validator_proof": [
+    {
+      "repo": "semcod/nxdo",
+      "pr": 201,
+      "ticket": "ticket-016",
+      "scope": "G07 tenacity removal (pure-stdlib retry loop)",
+      "head_sha": "dec5f26ef205e40fed3ca208a9f43d856dee214d",
+      "approval_id": "6558561688",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "95098870160005470436fbe04d572774a1610460",
+      "merged_at": "2026-12-30T10:07:57Z",
+      "onedev_local_verify": "SUCCESS"
+    },
+    {
+      "repo": "wellmanifest/report",
+      "pr": 54,
+      "ticket": "ticket-053",
+      "scope": "Wave 41 Part 1 (G21/G23/G24 not_run category)",
+      "head_sha": "da69c29876788b6ddad7c9bc756dfe32589709c8",
+      "approval_id": "6558784074",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "b4ed21214d8be9aed4bf6fcf73c125c646446600",
+      "merged_at": "2026-12-30T10:26:05Z"
+    },
+    {
+      "repo": "wellmanifest/autonomy",
+      "pr": 64,
+      "ticket": "ticket-045",
+      "scope": "P0-B standalone owner input/decision placeholder fix",
+      "head_sha": "792a8919ece867b55c815da812567fd2f98a4d0c",
+      "approval_id": "6559043918",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "6655b4b352ed33dd2aeb5c9bdbb6379b38fbb067",
+      "merged_at": "2026-12-30T10:51:34Z",
+      "onedev_local_verify": "SUCCESS"
+    },
+    {
+      "repo": "wellmanifest/wellman",
+      "pr": 266,
+      "ticket": "ticket-246",
+      "scope": "P0-B Consumer #1",
+      "head_sha": "55d199732c8daa7d61725037f4aa305705f020cd",
+      "approval_id": "6559153652",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "02fa2fc2b21d190097833639b0190a86cc4dfb51",
+      "merged_at": "2026-12-30T11:01:20Z",
+      "onedev_local_verify": "SUCCESS"
+    },
+    {
+      "repo": "semcod/planfile",
+      "pr": 704,
+      "ticket": "ticket-483",
+      "scope": "P0-B Consumer #2",
+      "head_sha": "4d5281b395fe2d3f7986113da754b231892aa4e0",
+      "approval_id": "6559176853",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "1ae95dfc5192b454ec84fa86d8825e564c8618fd",
+      "merged_at": "2026-12-30T11:03:21Z",
+      "onedev_local_verify": "FAILURE (known G06: GOV-BRANCH-FAIL on leftover ticket/478)"
+    },
+    {
+      "repo": "wellmanifest/report",
+      "pr": 55,
+      "ticket": "ticket-054",
+      "scope": "Wave 41 Part 2 (G24 PR Flow Health stage 1)",
+      "head_sha": "295c46aa58e404e754f71a99596dcf9b57ab35d6",
+      "approval_id": "6559307487",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "225664873297dea4ed80731907a7b76d18f2632b",
+      "merged_at": "2026-12-30T11:16:13Z"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 3,
+      "ticket": "ticket-003",
+      "scope": "G14 pure-stdlib DockURI manifest and typed-map contract tests",
+      "head_sha": "3fc160d565a09bfe9293b87e03b171da5bf338d4",
+      "approval_id": "6559703527",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "abd634c83614d0956277a23a386ed144fe2a334f",
+      "merged_at": "2026-12-30T11:45:29Z",
+      "onedev_local_verify": "SUCCESS"
+    }
+  ],
+  "p0b_3way_convergence": {
+    "pinned_revision": "6655b4b352ed33dd2aeb5c9bdbb6379b38fbb067",
+    "rules_sha256": "d17d26d04df067e8b45a272b45161cc6434a935d3a0132be19d27da25edfce22",
+    "fixture_cases_checked": 92,
+    "divergences": 0
+  },
+  "wave41_r682": {
+    "r682_zip_sha256": "9f7b29cb3fa383f205a8dcf6f5520775419ef3904bfb8063bad05609dbb7fbb7",
+    "manifest_files_verified": "404/404",
+    "gate_register_r682": {
+      "valid": true,
+      "status": "HOLD",
+      "gate_count": 26,
+      "counts_by_category": {
+        "pass_source": 3,
+        "pass_accepted": 0,
+        "hold": 12,
+        "fail": 3,
+        "unknown": 4,
+        "deferred": 1,
+        "not_run": 3
+      },
+      "source_register_digest": "sha256:0ad1cc26bee648639175f31c4fd645f978ad08085e9f1b79a4aae949b413da26"
+    },
+    "pr_flow_health": {
+      "raw_r682_valid": false,
+      "raw_r682_findings": 40,
+      "live_cohort_8pr_valid": true,
+      "live_cohort_8pr_status": "HOLD",
+      "accepted_independent_count": 0,
+      "source_snapshot_digest": "sha256:cdde2ae99bcfeec8bedc73dc6a7feabda2e863c7038044420763bacbfdc39f09"
+    }
+  },
+  "g13_twin_bench": {
+    "twin_bench_main": "2550c097401b461dd06105e121b1fef7861df637",
+    "merge_provenance": "manual-owner-override",
+    "unittest_passed": 27,
+    "dockuri_operations": 2,
+    "examples_report_audit": "non_conformant (9 missing)",
+    "adapter_binding_audit": "conformant (compatible=true)",
+    "record_digest": "sha256:b28356c28872454817491b8d6a4ba1ecc3b277658ac6c3ebf3c77211bad17dc4",
+    "real_execution_record": "NOT_RUN"
+  },
+  "g15_twin_graph": {
+    "twin_graph_ref": "291fcc1",
+    "snapshot_id": "r6.82-live-readback-20261230T1130Z",
+    "snapshot_sha256": "81bb50b3b875a30e09fb93694da2cf67454140002c66c94a991eda53d59a607a",
+    "graph_sha256": "8cc494216fd7e4af44f90e5d07ee56f355c3981b9fe280898ceacd8fddc23ca0",
+    "counts": {
+      "PASS": 3,
+      "FAIL": 2,
+      "UNKNOWN": 21
+    },
+    "non_unknown": {
+      "G01": "PASS",
+      "G06": "FAIL",
+      "G07": "PASS",
+      "G11": "PASS",
+      "G18": "FAIL"
+    },
+    "grants_execution_authority": false,
+    "acceptance_granted": false
+  },
+  "f3_runtime_parity": {
+    "status": "DRIFT_HOLD",
+    "auto_upgrade_performed": false,
+    "cotutorial_installed": "0.12.0[wheel]",
+    "cotutorial_source_release": "0.13.0 (#398)",
+    "wellman_installed": "0.29.1",
+    "wellman_source_release": "0.30.0 (#260/#266)",
+    "planfile_installed": "0.1.133",
+    "planfile_source_release": "0.1.133 (#692/#704)"
+  },
+  "g25_host_snapshot": {
+    "observed_at_utc": "2026-12-30T11:45Z",
+    "load_average": [
+      54.12,
+      35.98,
+      29.16
+    ],
+    "ram_total_mib": 62669,
+    "ram_available_mib": 28665,
+    "swap_total_mib": 40959,
+    "swap_free_mib": 3222,
+    "root_disk_avail": "66G",
+    "root_disk_used_pct": 97
+  },
+  "kpi_snapshot": {
+    "formal_acceptances": "0/564",
+    "merge_to_accepted_seconds": "UNKNOWN",
+    "duplicate_recommendations": 0,
+    "pre_merge_mismatches_caught": 3,
+    "unknown_hold_rate": "21/26 (80.8%) UNKNOWN in twin-graph; G18/production_gate=HOLD"
+  }
+}
