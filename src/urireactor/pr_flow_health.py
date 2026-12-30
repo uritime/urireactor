@@ -356,14 +356,26 @@ def classify_pr_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
     merged_by = (
         observation["merged_by"].strip()
         if _is_nonempty_str(observation.get("merged_by"))
-        else None
+        else (
+            observation["merge_actor"].strip()
+            if _is_nonempty_str(observation.get("merge_actor"))
+            else None
+        )
     )
     pr_state = (
         observation["pr_state"].strip().upper()
         if _is_nonempty_str(observation.get("pr_state"))
-        else ""
+        else (
+            observation["flow_state"].strip().upper()
+            if _is_nonempty_str(observation.get("flow_state"))
+            else ""
+        )
     )
-    is_merged = bool(merged_at is not None or review_status == "MERGED_SOURCE" or pr_state == "MERGED")
+    is_merged = bool(
+        merged_at is not None
+        or review_status == "MERGED_SOURCE"
+        or pr_state in {"MERGED", "MERGED_SOURCE"}
+    )
     merge_provenance = _normalize_provenance(observation.get("merge_provenance"), is_merged=is_merged)
 
     if any(f.startswith("MISSING_REQUIRED_FIELD:") or f == "INVALID_OBSERVED_AT" for f in findings):
@@ -435,7 +447,11 @@ def classify_pr_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
         findings=findings,
     )
 
-    review_end = observation.get("reviewed_at")
+    review_end = (
+        observation.get("reviewed_at")
+        if _is_nonempty_str(observation.get("reviewed_at"))
+        else observation.get("validator_approved_at")
+    )
     if not _is_nonempty_str(review_end) and state == "REVIEW_PENDING":
         review_end = observed_at
     review_wait_seconds = _measure_duration(
