@@ -386,7 +386,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                         f"{op_id} accepted forged {key}={bad_val!r}",
                     )
 
-    def test_all_output_schemas_are_recursively_closed(self) -> None:
+    def test_all_schemas_are_recursively_closed(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         issues: list[str] = []
         forbidden_ref_keys = ("$ref", "$recursiveRef", "$dynamicRef")
@@ -413,7 +413,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                     issues.append(f"{path}: open object additionalProperties={additional!r}")
                 for prop_name, prop_schema in (schema.get("properties") or {}).items():
                     _scan(prop_schema, f"{path}.properties.{prop_name}")
-                if isinstance(additional, dict):
+                if isinstance(additional, dict) and additional.get("type") == "object":
                     _scan(additional, f"{path}.additionalProperties")
             if "array" in types:
                 items = schema.get("items")
@@ -426,6 +426,7 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                     _scan(branch, f"{path}.{branch_key}[{idx}]")
 
         for op in manifest["operations"]:
+            _scan(op["inputSchema"], f"{op['id']}.inputSchema")
             _scan(op["outputSchema"], f"{op['id']}.outputSchema")
 
         self.assertEqual(issues, [])

@@ -1,0 +1,73 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-168",
+  "summary": "Add recursive inputSchema and outputSchema closure test for DockURI manifest",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-168/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "d9907636a9472cbb997f6b1c992ec24711f632a2",
+    "targetBranch": "main",
+    "outcome": "Extend recursive DockURI manifest closure test in tests/test_dockuri_manifest.py to scan both inputSchema and outputSchema across all operations for zero unclosed objects and zero $ref/$recursiveRef/$dynamicRef.",
+    "nonGoals": [
+      "Do not modify operations/dockuri.json or src/urireactor runtime modules."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Scan both inputSchema and outputSchema in test_all_schemas_are_recursively_closed, only recursing into dict additionalProperties when additionalProperties.get('type') == 'object'.",
+      "components": [
+        {
+          "name": "dockuri-manifest-tests",
+          "paths": [
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit modifying tests/test_dockuri_manifest.py."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check"
+        ],
+        "evidence": "All unit tests pass including recursive inputSchema+outputSchema closure and zero-$ref guard; GOV-PASS; wellman check 0 errors."
+      }
+    ]
+  }
+}
