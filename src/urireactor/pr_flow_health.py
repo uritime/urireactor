@@ -204,6 +204,7 @@ def _base_entry(
     findings: list[str],
     observed_queued_seconds: float | None,
     review_wait_seconds: float | None,
+    approval_to_merge_seconds: float | None = None,
     time_to_independent_acceptance_seconds: float | None,
     merged_at: str | None,
     merged_by: str | None,
@@ -227,6 +228,7 @@ def _base_entry(
         "findings": dedup_findings,
         "observed_queued_seconds": observed_queued_seconds,
         "review_wait_seconds": review_wait_seconds,
+        "approval_to_merge_seconds": approval_to_merge_seconds,
         "time_to_independent_acceptance_seconds": time_to_independent_acceptance_seconds,
         "merged_at": merged_at,
         "merged_by": merged_by,
@@ -461,6 +463,18 @@ def classify_pr_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
         findings=findings,
     )
 
+    approval_ts = (
+        observation.get("reviewed_at")
+        if _is_nonempty_str(observation.get("reviewed_at"))
+        else observation.get("validator_approved_at")
+    )
+    approval_to_merge_seconds = _measure_duration(
+        approval_ts,
+        merged_at,
+        negative_finding="NEGATIVE_APPROVAL_TO_MERGE_DURATION",
+        findings=findings,
+    )
+
     acceptance_start = (
         observation.get("queued_at")
         if _is_nonempty_str(observation.get("queued_at"))
@@ -493,6 +507,7 @@ def classify_pr_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
         findings=findings,
         observed_queued_seconds=observed_queued_seconds,
         review_wait_seconds=review_wait_seconds,
+        approval_to_merge_seconds=approval_to_merge_seconds,
         time_to_independent_acceptance_seconds=time_to_independent_acceptance_seconds,
         merged_at=merged_at,
         merged_by=merged_by,
@@ -521,6 +536,7 @@ def project_pr_flow_health(
     counts_by_provenance = {prov: 0 for prov in MERGE_PROVENANCE_VALUES}
     queued_durations: list[float] = []
     review_durations: list[float] = []
+    approval_to_merge_durations: list[float] = []
     hygiene_rejected_count = 0
 
     for entry in classified:
@@ -532,6 +548,8 @@ def project_pr_flow_health(
             queued_durations.append(entry["observed_queued_seconds"])
         if entry["review_wait_seconds"] is not None:
             review_durations.append(entry["review_wait_seconds"])
+        if entry["approval_to_merge_seconds"] is not None:
+            approval_to_merge_durations.append(entry["approval_to_merge_seconds"])
         for finding in entry["findings"]:
             report_findings.add(finding)
 
@@ -551,6 +569,15 @@ def project_pr_flow_health(
             round(float(statistics.median(queued_durations)), 3) if queued_durations else None
         ),
         "max_review_wait_seconds": max(review_durations) if review_durations else None,
+        "approval_to_merge_sample_count": len(approval_to_merge_durations),
+        "median_approval_to_merge_seconds": (
+            round(float(statistics.median(approval_to_merge_durations)), 3)
+            if approval_to_merge_durations
+            else None
+        ),
+        "max_approval_to_merge_seconds": (
+            max(approval_to_merge_durations) if approval_to_merge_durations else None
+        ),
     }
     valid = ("INVALID_AS_OF" not in report_findings) and (hygiene_rejected_count == 0)
 
