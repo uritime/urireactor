@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.76 full-tree verification, Twin Bench vs UriBench schema gap, post-autonomy#60 live merges, and 1172-repo / 654-op CoTutorial DockURI fleet audit](analysis/atlas-r676-twin-bench-fleet633-and-autonomy60-readback.md) ([JSON](analysis/atlas-r676-twin-bench-fleet633-and-autonomy60-readback.report.json))
 - [Atlas r6.75 full-tree verification, planfile#696 manual-owner-override, conversation-protocol#35 closure, and 103-repo / 611-op CoTutorial local DockURI fleet audit](analysis/atlas-r675-103repo-611op-fleet-and-planfile696-readback.md) ([JSON](analysis/atlas-r675-103repo-611op-fleet-and-planfile696-readback.report.json))
 - [Atlas r6.75 integrity, Twin Owner Continuous v0.6 outcome qualification, joint-release status, and CoTutorial 62-repo / 413-op readback](analysis/atlas-r675-twin-owner-v06-joint-release-and-fleet-readback.md) ([JSON](analysis/atlas-r675-twin-owner-v06-joint-release-and-fleet-readback.report.json))
 - [Atlas r6.74 integrity, 109 org/repo backlog index, F4 autonomy#57 PASS_SOURCE, and 62-repo / 413-op CoTutorial milestone](analysis/atlas-r674-backlog-f4-autonomy57-and-62repo-413op-readback.md) ([JSON](analysis/atlas-r674-backlog-f4-autonomy57-and-62repo-413op-readback.report.json))
