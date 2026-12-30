@@ -1,0 +1,231 @@
+{
+  "schema": "uritime.urireactor/atlas-r679-uribus-wave1-fleet648-readback/v1",
+  "as_of": "2026-12-30T09:02:36Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "auto_create_tickets": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "f3_installed_runtime": "HOLD",
+  "ur_01": "HOLD",
+  "live_oqllm": "NOT_RUN",
+  "base_revision": "ec0fd9a08c649a652d44c1087ca3656f66fc783a",
+  "document": {
+    "path": "docs/analysis/atlas-r679-uribus-wave1-fleet648-and-autonomy62-readback.md",
+    "sha256": "c618805a79504e36249939b41b7a31fad33a5775faab52322c730589c4e6b81a",
+    "bytes": 11189
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:c618805a79504e36249939b41b7a31fad33a5775faab52322c730589c4e6b81a",
+    "index_digest": "sha256:ecc67f8887b633ffbcc2dcc85ec404fb3e73b82b848e7ea2375924f88bc0c6be",
+    "section_count": 13,
+    "findings": []
+  },
+  "r679_full_tree_verify": {
+    "schema": "atlas.r679-full.tree-verify/v1",
+    "base_release": "r6.78-20261230-083737Z",
+    "base_plan_sha256_untouched": "b74f1aee1e461c6ac85cbbbf14145178f30a949aef19413642a5f7373f0c011b",
+    "delta_files_verified": 357,
+    "delta_old_sha256_verified": 223,
+    "inventory_sha256": "b99dbd029e25fe9967c514cd05628625744f20b097e1299b21327c00dda9fe02",
+    "inventory_count": 8534,
+    "verified_ok": 8534,
+    "missing_count": 0,
+    "mismatch_count": 0,
+    "backlog_json_count": 112,
+    "backlog_md_count": 112,
+    "uribus_review_count": 112,
+    "canonical_projects": 104,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formal_acceptance": 0,
+    "status": "PASS"
+  },
+  "uribus_wave1_audit": {
+    "atlas_static_counts": {
+      "documented_reference_native_unverified": 18,
+      "declared_dependency_native_unverified": 4,
+      "documented_test_or_trial_native_scope_unverified": 3,
+      "explicit_pending_per_readme": 1,
+      "prototype_no_native_bus": 2,
+      "unknown_needs_source_review": 84,
+      "native_coverage": "UNKNOWN"
+    },
+    "wave1_repos": [
+      {
+        "repo": "uritime/uribus",
+        "head": "35fe659",
+        "pyproject_dep": "uritime-urtlog>=0.4.3",
+        "readme_mentions": 12
+      },
+      {
+        "repo": "uritime/urtlog",
+        "head": "d93fdf0",
+        "pyproject_dep": "package uritime-urtlog",
+        "readme_mentions": 20
+      },
+      {
+        "repo": "uritime/urireactor",
+        "head": "ec0fd9a",
+        "pyproject_dep": null,
+        "readme_mentions": 3
+      },
+      {
+        "repo": "semcod/planfile",
+        "head": "1c008e7",
+        "pyproject_dep": "uritime-urtlog>=0.4.2 (optional, git rev 694c4bcf58781347e121747c7e87c1be61ae2261)",
+        "readme_mentions": 0
+      },
+      {
+        "repo": "cotutorial/cotutorial",
+        "head": "29eb3cb",
+        "pyproject_dep": "uribus>=0.1.0, uritime-urtlog>=0.4.3",
+        "readme_mentions": 0
+      },
+      {
+        "repo": "wellmanifest/registry",
+        "head": "00da73e",
+        "pyproject_dep": null,
+        "readme_mentions": 2
+      }
+    ]
+  },
+  "cotutorial_workspace_fleet": {
+    "schema": "cotutorial.repo-registry-partition-result/v1",
+    "generated_at": "2026-12-30T09:00:25+00:00",
+    "repositories": 1174,
+    "partition_count": 11,
+    "operations": 657,
+    "max_operations_per_partition": 64,
+    "complete_union_verified": true,
+    "duplicate_uri_count": 0,
+    "missing_operation_count": 0,
+    "output_schema_summary": {
+      "total": 657,
+      "closed": 648,
+      "open_object": 0,
+      "open_array": 0,
+      "bare_object": 0,
+      "missing": 9
+    },
+    "non_closed_operation_count": 9,
+    "remaining_blocked_repos": [
+      {
+        "repo": "cotutorial/cotutorial",
+        "missing": 9,
+        "reason": "foreign ticket-320 / draft PR #398"
+      }
+    ],
+    "union_uri_digest": "sha256:fc509e07151e5673a08ff2173b98a1b6f8d166e664611d5fe297a15b9c4bfef7",
+    "partition_digest": "sha256:f1be0a55b8311a486962d4302738ec3208eac4c86d007f72ca8c1dd653868eae",
+    "decide_offline": {
+      "prompt": "review r6.79 uribus wave 1 and verify doctor-agent closure read-only",
+      "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+      "status": "proposed",
+      "risk_score": 1,
+      "decision_execution_allowed": false,
+      "outer_execution_allowed": true
+    }
+  },
+  "github_snapshot": {
+    "autonomous_validator_proof": [
+      {
+        "repo": "wellmanifest/autonomy",
+        "pr": 62,
+        "merge_commit_sha": "7858d8812bb4f46acc6c3677f31424e458195f58",
+        "merged_at": "2026-12-30T08:15:52Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "semcod/fixplesk",
+        "pr": 26,
+        "merge_commit_sha": "2e74fecd781d07f759fd647feb238a740d32e90b",
+        "merged_at": "2026-12-30T08:23:47Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "semcod/planfile",
+        "pr": 698,
+        "merge_commit_sha": "fde6fdcab49b3a3fa9a8473a30501ffadf8c4f26",
+        "merged_at": "2026-12-30T08:28:23Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "semcod/nxdo",
+        "pr": 199,
+        "merge_commit_sha": "7bb833a6f45c3f8bebeeece7083a7001c67bb15c",
+        "merged_at": "2026-12-30T08:46:39Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "uritime/urireactor",
+        "pr": 138,
+        "merge_commit_sha": "b467335cae225a3c857b8e230d6df7737d48dd42",
+        "merged_at": "2026-12-30T08:47:59Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "wellmanifest/wellman",
+        "pr": 265,
+        "merge_commit_sha": "740f10a16bc21c30a39ab16f0d76c209e9570232",
+        "merged_at": "2026-12-30T08:53:31Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "semcod/planfile",
+        "pr": 699,
+        "merge_commit_sha": "30717b1b0662741626e28548cabe5012898a19cd",
+        "merged_at": "2026-12-30T08:56:17Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      },
+      {
+        "repo": "uritime/urireactor",
+        "pr": 139,
+        "merge_commit_sha": "ec0fd9a08c649a652d44c1087ca3656f66fc783a",
+        "merged_at": "2026-12-30T08:59:49Z",
+        "merged_by": "ifuri-validator-agent[bot]"
+      }
+    ],
+    "manual_owner_override": [
+      {
+        "repo": "subactor/doctor-agent",
+        "pr": 590,
+        "merge_commit_sha": "4f7ac1137663433fc725fe193413270a40d3673a",
+        "merged_at": "2026-12-30T08:48:34Z",
+        "merged_by": "tom-sapletta-com"
+      },
+      {
+        "repo": "subactor/twin-bench",
+        "pr": 1,
+        "merge_commit_sha": "4db1d97d485ed400fa880923c4be9be4a7b2103b",
+        "merged_at": "2026-12-30T08:48:47Z",
+        "merged_by": "tom-sapletta-com"
+      }
+    ],
+    "open_untouched": [
+      {
+        "repo": "cotutorial/cotutorial",
+        "pr": 398,
+        "draft": true,
+        "state": "open"
+      },
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 1,
+        "draft": false,
+        "state": "open"
+      },
+      {
+        "repo": "subactor/twin-owner",
+        "pr": 1,
+        "draft": false,
+        "state": "open"
+      }
+    ]
+  }
+}
