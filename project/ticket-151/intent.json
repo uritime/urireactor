@@ -1,0 +1,84 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-151",
+  "summary": "Register G24 pr_flow_health callables in DockURI manifest with recursively closed outputSchemas",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-151/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [
+    "ticket-150"
+  ],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ae121463a16825fc6469cdab59a0655c9d863d28",
+    "targetBranch": "main",
+    "outcome": "Register project_pr_flow_health and build_twin_graph_projection from src/urireactor/pr_flow_health.py as pure read-only operations with recursively closed inputSchema and outputSchema contracts in operations/dockuri.json (10 -> 12 ops) without granting execution, acceptance, or production authority.",
+    "nonGoals": [
+      "Modifying src/urireactor/* or tests/* (tests prepared in ticket-150).",
+      "Granting execution, auto-import, LLM, acceptance, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Expose existing pure stdlib G24 PR Flow Health callables through recursively closed Draft 2020-12 inputSchema and outputSchema contracts carrying strict non-authority const bounds.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Expose proc://uritime-urireactor/project-pr-flow-health/v1 and proc://uritime-urireactor/build-twin-graph-projection/v1 in operations/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert operations/dockuri.json."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -m unittest discover -s tests -q"
+        ],
+        "evidence": "Full unittest suite validates all 12/12 live outputs against Draft 2020-12 outputSchemas and rejects extra keys and forged authority flags."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh --actor agent",
+          "wellman check"
+        ],
+        "evidence": "Managed checks report zero errors."
+      }
+    ]
+  }
+}
