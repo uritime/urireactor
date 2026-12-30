@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-154",
+  "summary": "Atlas r6.82 planfile#706-707, wellman#267, twin-owner#4 G23, nxdo G07 lazy init, G12 uribus, G26 hostguard, and coding-agent#575-577 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-154/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r682-planfile706-707-wellman267-twin-owner4-nxdo-g07-g12-g23-g26-readback.md",
+    "docs/analysis/atlas-r682-planfile706-707-wellman267-twin-owner4-nxdo-g07-g12-g23-g26-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
