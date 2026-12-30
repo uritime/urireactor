@@ -1,0 +1,24 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-158",
+  "summary": "Atlas r6.82 G13 twin-bench 6-8, G24 urireactor 155-157, planfile 708, and G25 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-158/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r682-g13-twin-bench6-8-g24-urireactor155-157-and-g25-readback.md",
+    "docs/analysis/atlas-r682-g13-twin-bench6-8-g24-urireactor155-157-and-g25-readback.report.json"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

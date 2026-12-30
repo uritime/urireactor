@@ -1,0 +1,145 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-g13-twin-bench6-8-g24-urireactor155-157-and-g25-readback/v1",
+  "as_of": "2026-12-30T14:26:47Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G06",
+    "G10/F3",
+    "G13",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3",
+    "G25"
+  ],
+  "base_revision": "80b403e7d91d5d5e9174b5b55149ff532c9cb1a6",
+  "document": {
+    "path": "docs/analysis/atlas-r682-g13-twin-bench6-8-g24-urireactor155-157-and-g25-readback.md",
+    "sha256": "fb5ec7c5894586227e1f1cac33bae904fd35ffccd2503fc52f58a47253323dae",
+    "bytes": 10130
+  },
+  "merged_prs_autonomous_validator_proof": [
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 6,
+      "ticket": "ticket-006",
+      "scope": "G13 execution-record and run-bundle adapter",
+      "head_sha": "dabd3d37fa4a3bcd5cd577dd22cb4a0c69c785f0",
+      "approval_id": "6560967122",
+      "merge_commit_sha": "870751e15bc0f61f8519905464556070c2dc2cf6",
+      "merged_at": "2026-12-30T13:37:31Z",
+      "settlement_receipt": "settlement-68e00961dfa42bc23bad5e4e230970064fb3424eeec466683ac9f5aa7694194d.json"
+    },
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 7,
+      "ticket": "ticket-007",
+      "scope": "G13 --uribench-run-bundle CLI option",
+      "head_sha": "3cf643e552a60b149a5c52f9f0c6c14a82109ba6",
+      "approval_id": "6561131136",
+      "merge_commit_sha": "ffc9e99f941965fbbe757c8bfce12471016ea74e",
+      "merged_at": "2026-12-30T13:48:18Z",
+      "settlement_receipt": "settlement-907c271f2847ff7877be1e32f5c299dde7b0b75bc0e81d8c3f329a15990d0caf.json"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 155,
+      "ticket": "ticket-155",
+      "scope": "G24 Stage 3 cohort retrospective evaluator",
+      "head_sha": "018bf5451a87d9f9999dca47df42b97697c30e64",
+      "approval_id": "6560962468",
+      "merge_commit_sha": "aa8856770b1d465cfa874ff1cc598d98e0703cb8",
+      "merged_at": "2026-12-30T13:37:06Z"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 156,
+      "ticket": "ticket-156",
+      "scope": "G24 Stage 3 live output and zero-ref tests",
+      "head_sha": "72f4356c4ec307e1c89097748d40ba9dd355e5c3",
+      "approval_id": "6561133976",
+      "merge_commit_sha": "80f78a9de0b71558e4b4d8e30616ae7269f6af2c",
+      "merged_at": "2026-12-30T13:48:28Z"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 157,
+      "ticket": "ticket-157",
+      "scope": "G24 Stage 3 evaluate_pr_flow_retrospective op #13",
+      "head_sha": "9a02ffd42a9a66e2351fde1656396c462e0fbca0",
+      "approval_id": "6561248291",
+      "merge_commit_sha": "80b403e7d91d5d5e9174b5b55149ff532c9cb1a6",
+      "merged_at": "2026-12-30T13:56:58Z"
+    },
+    {
+      "repo": "semcod/planfile",
+      "pr": 708,
+      "scope": "Adopt wellmanifest/new-project 0.20.189",
+      "head_sha": "a45ba6266acbeacc2d03460282d49cf39e329fd1",
+      "merged_by": "app/ifuri-validator-agent",
+      "merge_commit_sha": "66f591d023e7690ec42b89b7e12ec1d115fc5083",
+      "merged_at": "2026-12-30T13:21:03Z",
+      "onedev_local_verify": "FAILURE"
+    }
+  ],
+  "merged_prs_manual_owner_override": [
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 8,
+      "ticket": "ticket-008",
+      "scope": "G13 DockURI 4-op manifest registration",
+      "head_sha": "0c3add080238ba8392f336591b1b2cad1ccfe128",
+      "merged_by": "tom-sapletta-com",
+      "merge_type": "manual-owner-override",
+      "merge_commit_sha": "06500611acb1665278df0e644a0f95ded1b70670",
+      "merged_at": "2026-12-30T14:26:47Z",
+      "reviews_count": 0,
+      "settlement_receipt": "settlement-726ece6418a25ee16d014d58ada2fdd89bac43fc321303f0bb3b5509acdb9a03.json"
+    }
+  ],
+  "g13_uribench_interop": {
+    "uribench_head_sha": "5f37eb63b34c023c8ce639dcb0e2ef678fa8cb75",
+    "twin_bench_unit_tests": "36 tests OK",
+    "cotutorial_repo_registry_ops": 4,
+    "synthetic_compare_status": "unverified",
+    "imported_external_verifier_status": "eligible",
+    "grants_execution_authority": false,
+    "conformance_status": "conformant",
+    "audit_digest": "sha256:a7e6896ca29183b4d7cf981f06ac7625bbadaea7ccd9f7a4c75b50e4e3184431"
+  },
+  "open_items": {
+    "coding_agent_issue_573": {
+      "state": "OPEN",
+      "updated_at": "2026-12-30T14:10:02Z"
+    },
+    "twinerd_hostguard": {
+      "head_sha": "1b754d2466ab23881109113d86b81d954fc35015",
+      "route": "ASSIST_READ_ONLY"
+    }
+  },
+  "host_resources_g25": {
+    "observed_at": "2026-12-30T14:25Z",
+    "mem_used_mib": 33195,
+    "mem_total_mib": 62669,
+    "mem_available_mib": 29474,
+    "swap_used_mib": 40922,
+    "swap_total_mib": 40959,
+    "swap_free_mib": 37,
+    "root_fs_avail": "56G",
+    "root_fs_use_pct": 98,
+    "loadavg": "47.67 73.20 69.57"
+  },
+  "kpi_snapshot": {
+    "formal_acceptances": "0/564",
+    "merge_to_accepted_seconds": "UNKNOWN",
+    "duplicate_recommendations": 0,
+    "pre_merge_mismatches_caught": 1,
+    "unknown_hold_rate_twin_graph": "21/26 (80.8%)"
+  }
+}
