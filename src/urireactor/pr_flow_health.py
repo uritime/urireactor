@@ -51,7 +51,7 @@ REQUIRED_OBSERVATION_FIELDS: tuple[str, ...] = (
 TWIN_GRAPH_MAX_NODES = 256
 
 _RFC3339_UTC_RE = re.compile(
-    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z$"
+    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
 )
 _HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 _SHA256_PREFIXED_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
@@ -105,9 +105,12 @@ def _parse_utc(value: Any) -> datetime | None:
     if not _RFC3339_UTC_RE.fullmatch(text):
         return None
     try:
-        return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(timezone.utc)
 
 
 def _format_uribus_utc(value: Any) -> str | None:
@@ -397,9 +400,9 @@ def classify_pr_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
     elif is_merged:
         if (
             merge_provenance == "autonomous-validator-proof"
-            and review_status == "APPROVED"
+            and review_status in {"APPROVED", "APPROVED_VALIDATOR"}
             and evidence_reference is not None
-            and check_status == "SUCCESS"
+            and check_status in {"SUCCESS", "PASSED"}
         ):
             state = "ACCEPTED_INDEPENDENT"
         else:
@@ -410,7 +413,7 @@ def classify_pr_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
         state = "QUEUED"
     elif check_status in {"RUNNING", "IN_PROGRESS"}:
         state = "RUNNING"
-    elif check_status == "SUCCESS" and review_status in {
+    elif check_status in {"SUCCESS", "PASSED"} and review_status in {
         "REVIEW_PENDING",
         "REVIEW_REQUIRED",
         "PENDING",
