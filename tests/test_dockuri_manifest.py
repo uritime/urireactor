@@ -224,6 +224,10 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
             adapt_nxdo_plan_to_ranking_report,
             qualify_nxdo_intent_risk_plan,
         )
+        from urireactor.pr_flow_health import (
+            build_twin_graph_projection,
+            project_pr_flow_health,
+        )
         from urireactor.soak_audit import audit_soak_window, build_uribench_signals
         from urireactor.soak_comparability import (
             compare_benchmark_arms,
@@ -274,6 +278,30 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                 ranking_report={},
                 now_utc="2026-12-29T20:00:00Z",
             )
+            pr_flow_report = project_pr_flow_health(
+                [
+                    {
+                        "repository": "uritime/urireactor",
+                        "pr_reference": 149,
+                        "observed_at": "2026-12-30T11:53:16Z",
+                        "source_identity": "github:api",
+                        "head_revision": "a" * 40,
+                        "check_status": "SUCCESS",
+                        "review_status": "APPROVED",
+                        "merged_at": "2026-12-30T11:53:16Z",
+                        "merged_by": "app/ifuri-validator-agent",
+                        "merge_provenance": "autonomous-validator-proof",
+                        "evidence_reference": "review:6559789785",
+                    }
+                ],
+                as_of="2026-12-30T11:55:00Z",
+                snapshot_id="dockuri-test",
+            )
+            tg_proj = build_twin_graph_projection(
+                pr_flow_report,
+                graph_id="pr-flow",
+                revision="r6.82",
+            )
             live_outputs: dict[str, Any] = {
                 "verify_process_graph": verify_process_graph(nodes=(), edges=()),
                 "qualify_evidence": qualify_evidence(claim=claim, proof=None, now_us=1000),
@@ -307,6 +335,8 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                     observed_at="2026-12-29T20:00:00Z",
                     now_utc="2026-12-29T20:05:00Z",
                 ),
+                "project_pr_flow_health": pr_flow_report,
+                "build_twin_graph_projection": tg_proj,
             }
 
         for op in ops:
