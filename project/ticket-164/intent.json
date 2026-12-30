@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-164",
+  "summary": "Add approval_to_merge fields to evaluate_pr_flow_retrospective DockURI schema",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-164/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "2cacd5e6bda2b7502e5199c3c452b7ddc7993ee9",
+    "targetBranch": "main",
+    "outcome": "Add optional closed approval_to_merge p50 summary fields (baseline_summary, candidate_summary) and baseline-derived approval_to_merge wait threshold fields (wait_thresholds) to evaluate_pr_flow_retrospective.outputSchema in operations/dockuri.json without changing required keys, introducing $ref, or relaxing additionalProperties: false.",
+    "nonGoals": [
+      "Do not modify src/** or tests/** in this integration slice.",
+      "Do not grant execution or acceptance authority."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Extend evaluate_pr_flow_retrospective.outputSchema in operations/dockuri.json with additive optional closed numeric/array properties matching the approval_to_merge_seconds telemetry added in #162/#163.",
+      "components": [
+        {
+          "name": "urireactor-dockuri-catalog",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check"
+        ],
+        "evidence": "All 438 existing tests pass, CoTutorial discovers 13/13 closed zero-$ref ops, GOV-PASS, and wellman check reports 0 errors."
+      }
+    ]
+  }
+}
