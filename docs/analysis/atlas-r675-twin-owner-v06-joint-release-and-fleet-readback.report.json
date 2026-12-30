@@ -1,0 +1,419 @@
+{
+  "schema": "uritime.urireactor/atlas-r675-qualification-readback/v1",
+  "as_of": "2026-12-30T07:50:35Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "4cd314915585a00855632b8bbfafc02a16348f5b",
+  "document": {
+    "path": "docs/analysis/atlas-r675-twin-owner-v06-joint-release-and-fleet-readback.md",
+    "sha256": "b451e2a1eb4b302a3e0b8c318feac48bd166acec7cd350c9a9b590199293b722",
+    "bytes": 14517
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:b451e2a1eb4b302a3e0b8c318feac48bd166acec7cd350c9a9b590199293b722",
+    "index_digest": "sha256:ccb41b01c5cb96871691c1c88fe0144084e95d1c6b735e4d6faf0bd83e4e6de7",
+    "section_count": 13,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r675-twin-owner-v06-joint-release-and-fleet-readback",
+    "revision": "4cd314915585a00855632b8bbfafc02a16348f5b",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 13,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "f8de5875ccb89bb62d6f6d97d147a9b6c9ec8245e97a3803ddd279f1fd073df1",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "r675_tree_integrity": {
+    "base_release": "r6.74",
+    "target_release": "r6.75",
+    "base_inventory_sha256": "d396da8545589aca2d4c5f47cb1f270364702bba6306db267f1adea12a814ca4",
+    "base_inventory_count": 8308,
+    "base_missing_count": 0,
+    "base_mismatch_count": 0,
+    "manifest_entries_count": 234,
+    "manifest_removed_count": 0,
+    "delta_missing_count": 0,
+    "delta_old_mismatch_count": 0,
+    "delta_new_mismatch_count": 0,
+    "non_backlog_count": 16,
+    "backlog_carry_forward": {
+      "json_count": 109,
+      "md_count": 109,
+      "unchanged_from_r674": 204,
+      "changed_from_r674": 14,
+      "added_in_r675": 0,
+      "scope_kind_counts": {
+        "canonical": 104,
+        "supplementary_advisory": 5
+      },
+      "unique_task_ids": 256,
+      "criteria_field_total": 564,
+      "accepted_criteria": 0
+    },
+    "r675_inventory_sha256": "5d5cbbf34a39e759bfa9973202dce4852adaf95ecd70cb755c5a72593e697603",
+    "r675_inventory_count": 8323,
+    "r675_inventory_verify_ok": 8323,
+    "delta_zip_sha256": "c27bcf51337c0e482f8a65b1e9b3b7b2ed3c698b238534f022c195d1560c23ef",
+    "delta_zip_size_bytes": 813533,
+    "delta_zip_crc_ok": true,
+    "status": "PASS"
+  },
+  "twin_owner_v06_readback": {
+    "owner_twin_pyz_sha256": "50489e2c0b80ff2153201ddbb5d4d313b95cfef74fd2f74c034c56194b699542",
+    "unittest_rc": 0,
+    "unittest_count": 55,
+    "unittest_ok_count": 55,
+    "unittest_duration_s": 3.91,
+    "advise_rc": 0,
+    "advise_authority": "NONE",
+    "advise_execution_allowed": false,
+    "advise_production_gate": "HOLD",
+    "advise_odt_score_synthetic": 1.1538461538461537,
+    "qualify_demo_agreement": {
+      "count": 3,
+      "denominator": 4,
+      "rate": 0.75
+    },
+    "qualify_demo_false_recommendations": {
+      "count": 1,
+      "denominator": 2,
+      "rate": 0.5
+    },
+    "qualify_demo_false_holds": {
+      "count": 0,
+      "denominator": 1,
+      "rate": 0.0
+    },
+    "replay_atlas_matches": 5,
+    "replay_atlas_cases": 5,
+    "replay_atlas_groups": 2,
+    "replay_atlas_class": "SOURCE_BACKED_DEVELOPMENT_SMOKE",
+    "observation_120s_status": "PASS",
+    "observation_120s_count": 122,
+    "github_repo": {
+      "full_name": "subactor/twin-owner",
+      "private": false,
+      "size": 0,
+      "branches_count": 0,
+      "pushed_at": "2026-12-30T07:29:38Z"
+    },
+    "pypi_status": "NOT_PUBLISHED (owner-reported, unverified externally)",
+    "foreign_validator_enrollment_worktree_present": true,
+    "active_sibling_1h_lab_process_count": 4,
+    "outcome_qualification_metrics": [
+      {
+        "id": "priority_precision",
+        "real_held_out_status": "UNKNOWN",
+        "reason": "0 held-out real adjudicated cases and 0 paired manual-vs-assisted timings; dev smoke fixtures are synthetic/non-held-out",
+        "smoke_note": "qualify.py demo fixture 4 cases only"
+      },
+      {
+        "id": "missed_blocker_rate",
+        "real_held_out_status": "UNKNOWN",
+        "reason": "0 held-out real adjudicated cases and 0 paired manual-vs-assisted timings; dev smoke fixtures are synthetic/non-held-out",
+        "smoke_note": "qualify.py demo fixture 4 cases only"
+      },
+      {
+        "id": "unnecessary_recommendation_rate",
+        "real_held_out_status": "UNKNOWN",
+        "reason": "0 held-out real adjudicated cases and 0 paired manual-vs-assisted timings; dev smoke fixtures are synthetic/non-held-out",
+        "smoke_note": "qualify.py demo fixture 4 cases only"
+      },
+      {
+        "id": "owner_minutes_saved",
+        "real_held_out_status": "UNKNOWN",
+        "reason": "0 held-out real adjudicated cases and 0 paired manual-vs-assisted timings; dev smoke fixtures are synthetic/non-held-out",
+        "smoke_note": "NOT_RUN (no paired owner timing study)"
+      },
+      {
+        "id": "accepted_outcome_rate",
+        "real_held_out_status": "UNKNOWN",
+        "reason": "0 held-out real adjudicated cases and 0 paired manual-vs-assisted timings; dev smoke fixtures are synthetic/non-held-out",
+        "smoke_note": "0/564 formally accepted (Atlas)"
+      },
+      {
+        "id": "evidence_coverage",
+        "real_held_out_status": "UNKNOWN",
+        "reason": "0 held-out real adjudicated cases and 0 paired manual-vs-assisted timings; dev smoke fixtures are synthetic/non-held-out",
+        "smoke_note": "replay_atlas.py 5/5 dev smoke across 2 groups; 0 held-out real labels"
+      }
+    ],
+    "boundaries": {
+      "authority": "NONE",
+      "execution_allowed": false,
+      "acceptance_granted": false,
+      "live_model": "NOT_RUN",
+      "blind_test": "NOT_RUN",
+      "formal_acceptance": "0/564",
+      "production_gate": "HOLD"
+    }
+  },
+  "github_joint_release_snapshot": {
+    "captured_at_utc": "2026-12-30T07:50:35Z",
+    "prs": {
+      "semcod/planfile#696": {
+        "role": "autonomy57_adoption_pr",
+        "state": "OPEN",
+        "isDraft": false,
+        "headRefOid": "a4d5058acf644a6411565904a93d2238f5626b76",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "BLOCKED",
+        "onedev_state": "FAILURE",
+        "approved_by": []
+      },
+      "semcod/planfile#695": {
+        "role": "joint_release_doc_manual_override",
+        "state": "MERGED",
+        "isDraft": false,
+        "headRefOid": "a0af3825bdea9b8f4e658dbb0256ef38ea6c717b",
+        "mergeCommit": "958fd029e8b9a5e352fd778b1ee1ec6cedd5d8ff",
+        "mergedAt": "2026-12-30T07:36:40Z",
+        "mergedBy": "tom-sapletta-com",
+        "provenance_class": "manual-owner-override",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "FAILURE",
+        "approved_by": []
+      },
+      "semcod/planfile#692": {
+        "role": "draft_release_planfile_0133",
+        "state": "OPEN",
+        "isDraft": true,
+        "headRefOid": "5e5e1c60e6d0dfb5cd6d6e8e943c26f7ba778a37",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "BEHIND",
+        "onedev_state": null,
+        "approved_by": []
+      },
+      "wellmanifest/wellman#261": {
+        "role": "adapter_planfile_0132_0133",
+        "state": "MERGED",
+        "isDraft": false,
+        "headRefOid": "99d9229995a50ef78e563ba8b381210282782c83",
+        "mergeCommit": "197e97d1153ce1ed8bb3fe7fb1dbbce871ae19c2",
+        "mergedAt": "2026-12-30T07:04:52Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "wellmanifest/wellman#260": {
+        "role": "draft_release_wellman_0300",
+        "state": "OPEN",
+        "isDraft": true,
+        "headRefOid": "bb8345e0d6103d33f44137491de2d37ffbb39bcc",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "CLEAN",
+        "onedev_state": null,
+        "approved_by": []
+      },
+      "cotutorial/cotutorial#399": {
+        "role": "dockuri_projection_governance",
+        "state": "MERGED",
+        "isDraft": false,
+        "headRefOid": "9fb78001dccaa7ac5be9347ba968732d6df81cf2",
+        "mergeCommit": "e206e76a1a3c0ac904f99b8da0cfbd3cb8ed00a5",
+        "mergedAt": "2026-12-30T07:32:18Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "cotutorial/cotutorial#398": {
+        "role": "draft_release_cotutorial_0130",
+        "state": "OPEN",
+        "isDraft": true,
+        "headRefOid": "94f4f737281825eff7399aa0f9f599e5a954db9b",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "CLEAN",
+        "onedev_state": "SUCCESS",
+        "approved_by": []
+      },
+      "uritime/urireactor#132": {
+        "role": "r674_qualification_readback",
+        "state": "MERGED",
+        "isDraft": false,
+        "headRefOid": "6154c19b26ac4653fac1865ac0c5d303ca329501",
+        "mergeCommit": "4cd314915585a00855632b8bbfafc02a16348f5b",
+        "mergedAt": "2026-12-30T07:44:59Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "wellmanifest/autonomy#57": {
+        "role": "f4_admission_contract",
+        "state": "MERGED",
+        "isDraft": false,
+        "headRefOid": "ea3a767c2b3ad5b3ca3629b54963726d8d1450c3",
+        "mergeCommit": "08d37aac445ef539aa0f2990c851ec10def05a84",
+        "mergedAt": "2026-12-30T07:19:55Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      }
+    },
+    "issues": {
+      "semcod/planfile#694": {
+        "role": "adopt_autonomy57_issue",
+        "state": "open",
+        "title": "Adopt the changed autonomy admission contract (autonomy#57)",
+        "updated_at": "2026-12-30T07:27:46Z"
+      },
+      "wellmanifest/wellman#262": {
+        "role": "adopt_autonomy57_issue",
+        "state": "open",
+        "title": "Adopt the changed autonomy admission contract (autonomy#57)",
+        "updated_at": "2026-12-30T07:27:48Z"
+      }
+    },
+    "host": {
+      "uptime": "08:50:35 up 1 day, 22:07,  1 user,  load average: 28.71, 51.63, 61.77",
+      "free_h": "total        used        free      shared  buff/cache   available\nMem:            61Gi        30Gi       4.6Gi       583Mi        25Gi        30Gi\nSwap:           39Gi        29Gi        10Gi",
+      "df_h_home": "Filesystem                         Size  Used Avail Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv  1.9T  1.8T   58G  97% /"
+    }
+  },
+  "cotutorial_readback": {
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "wellman_gate_probe_plan_rc": {
+      "uritime/urireactor": 0,
+      "semcod/planfile": 0
+    },
+    "runtime_parity_rc": 1,
+    "runtime_parity_verdict": "PARITY_BLOCKED",
+    "runtime_parity_missing_flags": [
+      "--domain-name",
+      "--markdown",
+      "--max-operations-per-partition",
+      "--partitioned"
+    ],
+    "fleet_62repo_413op": {
+      "repo_count": 62,
+      "total_operations": 413,
+      "closed": 405,
+      "pct": 98.1,
+      "repos_100pct": 60,
+      "output_schema_summary": {
+        "total": 413,
+        "closed": 405,
+        "openObject": 3,
+        "openArray": 1,
+        "bareObject": 4,
+        "missing": 0
+      },
+      "partition_count": 7,
+      "partition_ops": [
+        63,
+        58,
+        63,
+        63,
+        63,
+        59,
+        44
+      ],
+      "complete_union_verified": true,
+      "duplicate_uri_count": 0,
+      "missing_operation_count": 0,
+      "union_uri_digest": "sha256:1790acc1885550a7f865ea526f26061d6425a4e53bf50969beeb059cae1a138b",
+      "partition_digest": "sha256:343b9c8d9b277f23a6151451b683a6b42100b1d05a8fbad1f7fef746b14c776e",
+      "non_closed_count": 8,
+      "non_closed_uris": [
+        "proc://wellmanifest-conversation-protocol/calibrate-forecast/v1",
+        "proc://wellmanifest-conversation-protocol/evaluate-exchange-lifecycle/v1",
+        "proc://wellmanifest-conversation-protocol/project-moderation-view/v1",
+        "proc://wellmanifest-conversation-protocol/project-view/v1",
+        "proc://wellmanifest-docs/check-repository/v1",
+        "proc://wellmanifest-docs/complete-delivery/v1",
+        "proc://wellmanifest-docs/prepare-delivery/v1",
+        "proc://wellmanifest-docs/validate-readiness-receipt/v1"
+      ],
+      "non_closed_repos": [
+        "conversation-protocol",
+        "docs"
+      ],
+      "independent_strict_ops_inspected": 413,
+      "independent_strict_exact_match": true,
+      "extra_v1_candidates_beyond_62_count": 41
+    },
+    "decisions": {
+      "total": 3,
+      "rc_zero_count": 3,
+      "results": [
+        {
+          "key": "joint-release-autonomy57-planfile696",
+          "returncode": 0,
+          "selected_uri": "proc://lockerless/projects/share",
+          "status": "proposed",
+          "execution_allowed": false,
+          "risk_score": 2
+        },
+        {
+          "key": "twin-owner-v06-outcome-qualification",
+          "returncode": 0,
+          "selected_uri": "proc://lockerless/secrets/shares",
+          "status": "proposed",
+          "execution_allowed": false,
+          "risk_score": 1
+        },
+        {
+          "key": "f3-runtime-parity-and-ur01-hold",
+          "returncode": 0,
+          "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+          "status": "proposed",
+          "execution_allowed": false,
+          "risk_score": 1
+        }
+      ]
+    }
+  },
+  "invariants": {
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "auto_create_tickets": false,
+    "production_gate": "HOLD",
+    "accepted_criteria": "0/564",
+    "new_atlas_ids": 0,
+    "live_oqllm": "NOT_RUN"
+  }
+}
