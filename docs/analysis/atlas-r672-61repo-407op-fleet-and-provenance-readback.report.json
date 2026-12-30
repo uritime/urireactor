@@ -1,0 +1,708 @@
+{
+  "schema": "uritime.urireactor/atlas-r672-61repo-407op-fleet-readback/v1",
+  "as_of": "2026-12-30T07:30:36Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "1401bb31c13893a27fd7a3d53ffd5ce642ca746a",
+  "document": {
+    "path": "docs/analysis/atlas-r672-61repo-407op-fleet-and-provenance-readback.md",
+    "sha256": "f3390c0023bef20cf98fac02ec39a498f7c226730051288b961e01830172fc41",
+    "bytes": 8490
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:f3390c0023bef20cf98fac02ec39a498f7c226730051288b961e01830172fc41",
+    "index_digest": "sha256:6922cca8b7a2df5e4f743cc03cc66ac7519564929604e8c409a4afe4647eab5f",
+    "section_count": 9,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r672-61repo-407op-fleet-and-provenance-readback",
+    "revision": "1401bb31c13893a27fd7a3d53ffd5ce642ca746a",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 9,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "115ff0ddcf59d89be7715f1c3861189e8ef827262805330d3cbc1646d387582a",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "merged_pull_requests": [
+    {
+      "repository": "semcod/uncrash",
+      "pull_request": 72,
+      "head_sha": "b7857f5b1d32051125d191f934fc634a973ae4ae",
+      "merge_sha": "e7ca1ba42335a85495e9ead2131373fe9d7c4cb1",
+      "merged_at": "2026-12-30T07:21:50Z",
+      "actor": "app/ifuri-validator-agent",
+      "review_id": "PRR_kwDOVCEbC88AAAABhtBsHA",
+      "merge_classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "subactor/calendar",
+      "pull_request": 16,
+      "merge_sha": "b24060977a30269c99a91b9f9a0466f7971ef3d9",
+      "merged_at": "2026-12-30T06:58:44Z",
+      "actor": "app/ifuri-validator-agent",
+      "review_id": "PRR_kwDOUIsRbM8AAAABhs1Mag",
+      "merge_classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "uritime/urireactor",
+      "pull_request": 130,
+      "head_sha": "615317f44b01500e740b3b7437cb94f8414314cc",
+      "merge_sha": "1401bb31c13893a27fd7a3d53ffd5ce642ca746a",
+      "merged_at": "2026-12-30T07:23:59Z",
+      "actor": "app/ifuri-validator-agent",
+      "review_id": "PRR_kwDOWhxujc8AAAABhtDN1Q",
+      "merge_classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "semcod/algitex",
+      "pull_request": 26,
+      "head_sha": "5c99fd74024410d167fa2f9160668ffd791953e5",
+      "merge_sha": "a2db170b42434b015bc76e915700100f73615ee4",
+      "merged_at": "2026-12-30T07:23:31Z",
+      "actor": "tom-sapletta-com",
+      "merge_classification": "manual-owner-override",
+      "autonomous_validator_proof": false
+    },
+    {
+      "repository": "semcod/planfile",
+      "pull_request": 690,
+      "head_sha": "30436174bfdf08cfa1f84874bca5a0b9d6d5f0b6",
+      "merge_sha": "581352fe25b8f77db1baa323555750fb78499f31",
+      "merged_at": "2026-12-29T23:06:05Z",
+      "actor": "tom-sapletta-com",
+      "merge_classification": "manual-owner-override",
+      "autonomous_validator_proof": false
+    }
+  ],
+  "fleet_61repo_407op_audit": {
+    "schema": "uritime.atlas-r672.fleet-61repo-407op-audit/v1",
+    "generated_at": "2026-12-30T07:30:36Z",
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "repo_count": 61,
+    "total_operations": 407,
+    "closed": 399,
+    "pct": 98.0,
+    "repos_100pct": 59,
+    "output_schema_summary": {
+      "total": 407,
+      "closed": 399,
+      "openObject": 3,
+      "openArray": 1,
+      "bareObject": 4,
+      "missing": 0
+    },
+    "partition_count": 7,
+    "max_operations_per_partition": 64,
+    "partition_ops": [
+      63,
+      58,
+      63,
+      63,
+      63,
+      53,
+      44
+    ],
+    "partition_digest": "sha256:60059a4eb0315d62b16cd28df03f65e1f3e5a247db1fd05290bc34571221caba",
+    "union_uri_digest": "sha256:10317a6697ce42f483cd2b5625404582b8d42ddf720ec64a2830cc5cb4a77638",
+    "complete_union_verified": true,
+    "duplicate_uri_count": 0,
+    "missing_operation_count": 0,
+    "non_closed_count": 8,
+    "non_closed_uris": [
+      "proc://wellmanifest-conversation-protocol/calibrate-forecast/v1",
+      "proc://wellmanifest-conversation-protocol/evaluate-exchange-lifecycle/v1",
+      "proc://wellmanifest-conversation-protocol/project-moderation-view/v1",
+      "proc://wellmanifest-conversation-protocol/project-view/v1",
+      "proc://wellmanifest-docs/check-repository/v1",
+      "proc://wellmanifest-docs/complete-delivery/v1",
+      "proc://wellmanifest-docs/prepare-delivery/v1",
+      "proc://wellmanifest-docs/validate-readiness-receipt/v1"
+    ],
+    "non_closed_uri_set_exact_match": true,
+    "ct_only_uris": [],
+    "strict_only_uris": [],
+    "wellman_gate_probe_plan_rc": {
+      "semcod/algitex": 0,
+      "subactor/calendar": 0
+    },
+    "runtime_parity_verdict": "PARITY_BLOCKED",
+    "runtime_parity_rc": 1,
+    "runtime_parity_missing_flags": [
+      "--domain-name",
+      "--markdown",
+      "--max-operations-per-partition",
+      "--partitioned"
+    ],
+    "decisions_total": 3,
+    "decisions_rc_zero": 1,
+    "skipped_foreign_active_reservation": [
+      "subactor/test-agent (ticket-275--close-dockuri-v1-output-schemas)"
+    ],
+    "invariants": {
+      "writes_live_store": false,
+      "grants_execution_authority": false,
+      "acceptance_granted": false,
+      "auto_import": false,
+      "auto_create_tickets": false,
+      "production_gate": "HOLD",
+      "accepted_criteria": "0/564",
+      "new_atlas_ids": 0,
+      "live_oqllm": "NOT_RUN"
+    },
+    "repositories": [
+      {
+        "repository": "uritime/urireactor",
+        "head": "1401bb3",
+        "manifest": "operations/dockuri.json",
+        "ops": 10,
+        "closed": 10,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/apifit",
+        "head": "4de8148",
+        "manifest": "operations/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/bottlenecks",
+        "head": "6c65895",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/diagit",
+        "head": "e390bce",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/planfile",
+        "head": "1c008e7",
+        "manifest": "operations/dockuri.json",
+        "ops": 7,
+        "closed": 7,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/urg",
+        "head": "41dfb7a",
+        "manifest": "operations/dockuri.json",
+        "ops": 22,
+        "closed": 22,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/scope",
+        "head": "83205ea",
+        "manifest": "operations/dockuri.json",
+        "ops": 27,
+        "closed": 27,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/uriprocess",
+        "head": "e9b775f",
+        "manifest": "operations/dockuri.json",
+        "ops": 16,
+        "closed": 16,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/report",
+        "head": "05d0dd7",
+        "manifest": "operations/dockuri.json",
+        "ops": 8,
+        "closed": 8,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/validation-attestation",
+        "head": "7c9b4f6",
+        "manifest": "profiles/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "uritime/uribus",
+        "head": "35fe659",
+        "manifest": "operations/dockuri.json",
+        "ops": 5,
+        "closed": 5,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/lifecycle",
+        "head": "a69d257",
+        "manifest": "profiles/dockuri.json",
+        "ops": 7,
+        "closed": 7,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/reko",
+        "head": "b285077",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/testless",
+        "head": "5010740",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/poa",
+        "head": "bdff6c9",
+        "manifest": "standard/dockuri.json",
+        "ops": 8,
+        "closed": 8,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/autonomy",
+        "head": "08d37aa",
+        "manifest": "profiles/dockuri.json",
+        "ops": 7,
+        "closed": 7,
+        "open_ids": []
+      },
+      {
+        "repository": "subactor/reflex",
+        "head": "e6c5163",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/conversation-protocol",
+        "head": "1d26b2a",
+        "manifest": "operations/dockuri.json",
+        "ops": 12,
+        "closed": 8,
+        "open_ids": [
+          "project_conversation_view",
+          "project_moderation_view",
+          "calibrate_forecast",
+          "evaluate_exchange_lifecycle"
+        ]
+      },
+      {
+        "repository": "wellmanifest/docs",
+        "head": "373a98f",
+        "manifest": "operations/dockuri.json",
+        "ops": 7,
+        "closed": 3,
+        "open_ids": [
+          "check_docs_repository",
+          "prepare_docs_delivery",
+          "complete_docs_delivery",
+          "validate_docs_readiness_receipt"
+        ]
+      },
+      {
+        "repository": "uritime/urtlog",
+        "head": "d93fdf0",
+        "manifest": "operations/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/worktrees",
+        "head": "23b2dfc",
+        "manifest": "operations/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/ssot",
+        "head": "0759f08",
+        "manifest": "operations/dockuri.json",
+        "ops": 5,
+        "closed": 5,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/merge",
+        "head": "713ab5f",
+        "manifest": "standard/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/ticket-lifecycle",
+        "head": "e6e7ab8",
+        "manifest": "standard/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/legal-lifecycle",
+        "head": "74c273f",
+        "manifest": "standard/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/product-lifecycle",
+        "head": "fba6cd6",
+        "manifest": "standard/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/saas-lifecycle",
+        "head": "cd3fb91",
+        "manifest": "standard/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/twin-lifecycle",
+        "head": "1f2264a",
+        "manifest": "standard/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/opportunity-lifecycle",
+        "head": "61c917a",
+        "manifest": "operations/dockuri.json",
+        "ops": 9,
+        "closed": 9,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/hostguard",
+        "head": "1e54261",
+        "manifest": "operations/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/registry",
+        "head": "00da73e",
+        "manifest": "operations/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/policy-dsl",
+        "head": "f14f2df",
+        "manifest": "profiles/dockuri.json",
+        "ops": 5,
+        "closed": 5,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/fixos-native",
+        "head": "b5d0dd1",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/fixusb",
+        "head": "8592dac",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/jsonl",
+        "head": "bcfcf7b",
+        "manifest": "standard/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/status",
+        "head": "c327d70",
+        "manifest": "standard/dockuri.json",
+        "ops": 3,
+        "closed": 3,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/repair-lifecycle",
+        "head": "c4822b5",
+        "manifest": "profiles/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/triz",
+        "head": "1920701",
+        "manifest": "operations/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/polycell",
+        "head": "9a09146",
+        "manifest": "standard/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/fixmem",
+        "head": "747c556",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "personauth/php",
+        "head": "24723f4",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/how-to-use-subactor",
+        "head": "bc7222e",
+        "manifest": "operations/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/modularity",
+        "head": "b0c12f8",
+        "manifest": "src/dockuri.json",
+        "ops": 5,
+        "closed": 5,
+        "open_ids": []
+      },
+      {
+        "repository": "paxlet-com/infraguard",
+        "head": "8e17827",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/redup",
+        "head": "bd0f563",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "subactor/forms",
+        "head": "222b2ce",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "subactor/repository-publisher-agent",
+        "head": "f53ae23",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "subactor/site-generator",
+        "head": "1375718",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "uritime/uribus-mqtt",
+        "head": "05b18a5",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/dsl",
+        "head": "9b888e4",
+        "manifest": "profiles/dockuri.json",
+        "ops": 7,
+        "closed": 7,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/env-dsl",
+        "head": "fa9584e",
+        "manifest": "profiles/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/gui",
+        "head": "3bcf27b",
+        "manifest": "operations/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/llm",
+        "head": "6222a86",
+        "manifest": "operations/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/nl-api-llm",
+        "head": "b4dc838",
+        "manifest": "standard/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/oql",
+        "head": "f91cffd",
+        "manifest": "operations/dockuri.json",
+        "ops": 3,
+        "closed": 3,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/performance",
+        "head": "24825c9",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/skills",
+        "head": "79801bc",
+        "manifest": "standard/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "wellmanifest/uribench",
+        "head": "fc53b07",
+        "manifest": "operations/dockuri.json",
+        "ops": 4,
+        "closed": 4,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/uncrash",
+        "head": "e7ca1ba",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "semcod/algitex",
+        "head": "a2db170",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      },
+      {
+        "repository": "subactor/calendar",
+        "head": "b240609",
+        "manifest": "src/dockuri.json",
+        "ops": 6,
+        "closed": 6,
+        "open_ids": []
+      }
+    ]
+  },
+  "cotutorial_offline_decisions": {
+    "schema": "uritime.atlas-r672.61repo-cotutorial-decisions/v1",
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "total": 3,
+    "rc_zero_count": 1,
+    "results": [
+      {
+        "key": "fleet_61repo_407op_milestone",
+        "returncode": 0,
+        "selected_uri": "proc://lockerless/audit/list",
+        "status": "proposed",
+        "blocked_by_constraint": null
+      },
+      {
+        "key": "respect_foreign_test_agent_ticket275",
+        "returncode": 2,
+        "selected_uri": "proc://lockerless/tokens/catalog-scope",
+        "status": "blocked",
+        "blocked_by_constraint": "POLICY-NOUL-NEGATION-BLOCKS-EXECUTION"
+      },
+      {
+        "key": "r672_p0_gates_hold",
+        "returncode": 2,
+        "selected_uri": "proc://lockerless/shares/open",
+        "status": "blocked",
+        "blocked_by_constraint": "POLICY-AUTONOMY-CONFIRM-GATE"
+      }
+    ]
+  },
+  "invariants": {
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "auto_create_tickets": false,
+    "production_gate": "HOLD",
+    "accepted_criteria": "0/564",
+    "new_atlas_ids": 0,
+    "live_oqllm": "NOT_RUN"
+  }
+}
