@@ -360,6 +360,42 @@ class UrireactorDockuriManifestTests(unittest.TestCase):
                         f"{op_id} accepted forged {key}={bad_val!r}",
                     )
 
+    def test_all_output_schemas_are_recursively_closed(self) -> None:
+        manifest = _load_strict(MANIFEST_PATH)
+        issues: list[str] = []
+
+        def _scan(schema: Any, path: str) -> None:
+            if not isinstance(schema, dict):
+                return
+            raw_type = schema.get("type")
+            if isinstance(raw_type, list):
+                types = [t for t in raw_type if isinstance(t, str)]
+            elif isinstance(raw_type, str):
+                types = [raw_type]
+            else:
+                types = []
+            if "object" in types:
+                additional = schema.get("additionalProperties")
+                typed_map = isinstance(additional, dict) and bool(additional.get("type"))
+                if additional is not False and not typed_map:
+                    issues.append(f"{path}: open object additionalProperties={additional!r}")
+                for prop_name, prop_schema in (schema.get("properties") or {}).items():
+                    _scan(prop_schema, f"{path}.properties.{prop_name}")
+            if "array" in types:
+                items = schema.get("items")
+                if not isinstance(items, dict):
+                    issues.append(f"{path}: array missing items schema")
+                else:
+                    _scan(items, f"{path}.items")
+            for branch_key in ("anyOf", "oneOf", "allOf"):
+                for idx, branch in enumerate(schema.get(branch_key) or []):
+                    _scan(branch, f"{path}.{branch_key}[{idx}]")
+
+        for op in manifest["operations"]:
+            _scan(op["outputSchema"], f"{op['id']}.outputSchema")
+
+        self.assertEqual(issues, [])
+
 
 if __name__ == "__main__":
     unittest.main()
