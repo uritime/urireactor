@@ -381,6 +381,114 @@ class PrFlowHealthTests(unittest.TestCase):
         self.assertIs(retro["valid"], True)
         self.assertEqual(retro["comparability"], "EXACT_MATCH")
 
+    def test_atlas_r683_field_fallbacks_and_self_actor_enforcement(self) -> None:
+        from urireactor.pr_flow_retrospective import evaluate_pr_flow_retrospective
+
+        # Fallback populates merged_by from merge_actor, review_wait_seconds from validator_approved_at,
+        # and classifies flow_state="MERGED_SOURCE" without merged_at conservatively.
+        fallback_entry = classify_pr_observation(
+            _base_obs(
+                repository="subactor/twin-graph",
+                pr_reference=3,
+                observed_at="2026-12-30T12:00:52+00:00",
+                check_status="PASSED",
+                review_status="APPROVED_VALIDATOR",
+                merge_actor="ifuri-validator-agent[bot]",
+                review_requested_at="2026-12-30T11:30:29Z",
+                validator_approved_at="2026-12-30T11:35:29Z",
+                flow_state="MERGED_SOURCE",
+                merge_provenance=None,
+                evidence_reference="https://github.com/subactor/twin-graph/pull/3",
+            )
+        )
+        self.assertEqual(fallback_entry["state"], "MERGED_SOURCE")
+        self.assertEqual(fallback_entry["merge_provenance"], "unknown")
+        self.assertEqual(fallback_entry["merged_by"], "ifuri-validator-agent[bot]")
+        self.assertEqual(fallback_entry["review_wait_seconds"], 300.0)
+        self.assertIs(fallback_entry["acceptance_granted"], False)
+        self.assertEqual(fallback_entry["production_gate"], "HOLD")
+
+        # Canonical fields take precedence over atlas.pr-flow-health/v1 aliases.
+        precedence_entry = classify_pr_observation(
+            _base_obs(
+                repository="subactor/twin-graph",
+                pr_reference=3,
+                observed_at="2026-12-30T12:00:52+00:00",
+                check_status="PASSED",
+                review_status="APPROVED_VALIDATOR",
+                merged_by="canonical-merger",
+                merge_actor="alias-merger",
+                review_requested_at="2026-12-30T11:30:00Z",
+                reviewed_at="2026-12-30T11:31:00Z",
+                validator_approved_at="2026-12-30T11:35:00Z",
+                pr_state="OPEN",
+                flow_state="MERGED_SOURCE",
+            )
+        )
+        self.assertEqual(precedence_entry["merged_by"], "canonical-merger")
+        self.assertEqual(precedence_entry["review_wait_seconds"], 60.0)
+        self.assertEqual(precedence_entry["state"], "UNKNOWN")
+
+        # Stage 3 retrospective catches self-label and self-acceptance via merge_actor -> merged_by.
+        base_rep = project_pr_flow_health(
+            [
+                _base_obs(
+                    repository="subactor/twin-graph",
+                    pr_reference=3,
+                    observed_at="2026-12-30T11:50:00+00:00",
+                    check_status="PASSED",
+                    review_status="APPROVED_VALIDATOR",
+                    merge_actor="ifuri-validator-agent[bot]",
+                    flow_state="MERGED_SOURCE",
+                )
+            ],
+            as_of="2026-12-30T11:55:00+00:00",
+            cohort_id="delivery_review_20261230",
+        )
+        cand_rep = project_pr_flow_health(
+            [
+                _base_obs(
+                    repository="subactor/twin-graph",
+                    pr_reference=3,
+                    observed_at="2026-12-30T12:00:52+00:00",
+                    check_status="PASSED",
+                    review_status="APPROVED_VALIDATOR",
+                    merge_actor="ifuri-validator-agent[bot]",
+                    flow_state="MERGED_SOURCE",
+                )
+            ],
+            as_of="2026-12-30T12:05:00+00:00",
+            cohort_id="delivery_review_20261230",
+        )
+        retro = evaluate_pr_flow_retrospective(
+            base_rep,
+            cand_rep,
+            independent_labels=[
+                {
+                    "repository": "subactor/twin-graph",
+                    "pr_reference": 3,
+                    "label_actor": "ifuri-validator-agent[bot]",
+                    "label": "PASS",
+                    "evidence_reference": "review:1",
+                }
+            ],
+            formal_acceptance_records=[
+                {
+                    "repository": "subactor/twin-graph",
+                    "pr_reference": 3,
+                    "head_revision": SHA_A,
+                    "reviewer_actor": "ifuri-validator-agent[bot]",
+                    "accepted": True,
+                    "attestation_digest": "sha256:" + "d" * 64,
+                }
+            ],
+        )
+        self.assertIn("SELF_LABEL_REJECTED", retro["findings"])
+        self.assertIn("SELF_ACCEPTANCE_REJECTED", retro["findings"])
+        self.assertEqual(retro["labels"]["rejected_label_count"], 1)
+        self.assertEqual(retro["formal_acceptance"]["rejected_acceptance_count"], 1)
+        self.assertEqual(retro["formal_acceptance"]["formal_acceptance_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
