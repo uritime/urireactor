@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-144",
+  "summary": "Atlas r6.81 integrity, G01-G20 gate register, G07 nxdo, apifit#61, Wave 3 18-repo uribus view, and PyPI readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-144/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.md",
+    "docs/analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
