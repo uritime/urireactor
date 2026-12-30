@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-162",
+  "summary": "Add approval_to_merge_seconds fields to project_pr_flow_health DockURI schema",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-162/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "dcabac485f10856c9265f967317bf2c2bce68cb4",
+    "targetBranch": "main",
+    "outcome": "Add optional closed approval_to_merge_seconds observation field and summary sample_count/median/max fields to project_pr_flow_health.outputSchema in operations/dockuri.json without changing required keys, introducing $ref, or relaxing additionalProperties: false.",
+    "nonGoals": [
+      "Do not modify src/** or tests/** in this integration slice.",
+      "Do not grant execution or acceptance authority."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Extend project_pr_flow_health.outputSchema in operations/dockuri.json with additive optional closed numeric properties for non-fabricated approval-to-merge latency telemetry.",
+      "components": [
+        {
+          "name": "urireactor-dockuri-catalog",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check"
+        ],
+        "evidence": "All existing tests pass, CoTutorial discovers 13/13 closed zero-$ref ops, GOV-PASS, and wellman check reports 0 errors."
+      }
+    ]
+  }
+}
