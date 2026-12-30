@@ -1,0 +1,389 @@
+{
+  "schema": "uritime.urireactor/atlas-r678-qualification-readback/v1",
+  "as_of": "2026-12-30T08:43:13Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "1e95490b5b833f03479483026ca82b234173a164",
+  "document": {
+    "path": "docs/analysis/atlas-r678-nxdo198-apifit59-twin-owner1-and-markdown-oql-readback.md",
+    "sha256": "6709200eb67f815c8281950f310515cd11d8e414c6809ba178740bad73848d1d",
+    "bytes": 9879
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:6709200eb67f815c8281950f310515cd11d8e414c6809ba178740bad73848d1d",
+    "index_digest": "sha256:272f32648e4a191ab57633587e7eaeee1a964c9f38b54d74364948d37f3d922c",
+    "section_count": 13,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r678-nxdo198-apifit59-twin-owner1-and-markdown-oql-readback",
+    "revision": "1e95490b5b833f03479483026ca82b234173a164",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 13,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "6880091426e3530bc90a9baa20a881765c4c782c1261e9cb1cad156ecab54076",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "r678_tree_integrity": {
+    "schema": "atlas.r678.tree-integrity/v1",
+    "base_release": "r6.77",
+    "target_release": "r6.78",
+    "base_inventory_sha256_expected": "22eae2af2b76f6a0b817dd2d453bf61a9bc43560e7ec03fb91ac796a5edff2a3",
+    "base_inventory_sha256_actual": "22eae2af2b76f6a0b817dd2d453bf61a9bc43560e7ec03fb91ac796a5edff2a3",
+    "base_inventory_sha256_match": true,
+    "base_inventory_count": 8374,
+    "manifest_entries_count": 249,
+    "manifest_removed_count": 0,
+    "delta_missing_count": 0,
+    "delta_old_mismatch_count": 0,
+    "delta_new_mismatch_count": 0,
+    "non_backlog_count": 27,
+    "backlog_carry_forward": {
+      "json_count": 111,
+      "md_count": 111,
+      "unchanged_from_r677": 198,
+      "changed_from_r677": 24,
+      "added_in_r678": 0,
+      "parse_errors": 0,
+      "scope_kind_counts": {
+        "canonical": 104,
+        "supplementary_advisory": 7
+      },
+      "unique_task_ids": 256,
+      "criteria_total": 564,
+      "all_open_backlog_formal_acceptance": 0,
+      "all_open_backlog_production_gate": "HOLD"
+    },
+    "r678_inventory_sha256": "290290345e22b7488a1e6fbf5741f1b93f15c7483acd2257c025efcb4befbe53",
+    "r678_inventory_count": 8400,
+    "r678_inventory_verify_ok": 8400,
+    "r678_inventory_verify_bad_count": 0,
+    "delta_zip_sha256": "438321f7b894878090cdbb24e452724a373af3a1d06bea46af57563aa6c0d5c5",
+    "delta_zip_size_bytes": 844338,
+    "delta_zip_crc_ok": true,
+    "status": "PASS"
+  },
+  "nxdo198_and_apifit59_verification": {
+    "schema": "atlas.r678.nxdo198-and-apifit59-verification/v1",
+    "nxdo": {
+      "head": "50fe28db002f97120ca0276fb86026eba10bc6ff",
+      "pytest": "265 passed in 5.25s"
+    },
+    "apifit": {
+      "head": "788ff7075e8a21c5816f0589878e2f7c64302281",
+      "evidence_keys": [
+        "documents",
+        "gate_old_to_new",
+        "legacy_names",
+        "new_to_old",
+        "old_to_new",
+        "schema",
+        "sources"
+      ],
+      "evidence_summary": {
+        "schema": "semcod.apifit/contract-version-adaptation/v1",
+        "documents": 80
+      },
+      "unittest": "----------------------------------------------------------------------\nRan 41 tests in 1.064s\n\nOK"
+    }
+  },
+  "github_r678_live_snapshot": {
+    "schema": "atlas.r678.github-live-snapshot/v1",
+    "captured_at_utc": "2026-12-30T08:43:13Z",
+    "prs": {
+      "semcod/nxdo#198": {
+        "state": "MERGED",
+        "isDraft": false,
+        "title": "feat(intent-risk): add fail-closed JSON-dict payload entrypoint (ticket-013)",
+        "headRefOid": "b24c48e0da2d4942471f3e17f4ee44673ad3c2f2",
+        "mergeCommit": "50fe28db002f97120ca0276fb86026eba10bc6ff",
+        "mergedAt": "2026-12-30T08:27:40Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "FAILURE",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "semcod/apifit#59": {
+        "state": "MERGED",
+        "isDraft": false,
+        "title": "docs(analysis): check ApiFit between two contract versions (ticket-058)",
+        "headRefOid": "071072ecb840dff872eec8841366548614e95f2d",
+        "mergeCommit": "788ff7075e8a21c5816f0589878e2f7c64302281",
+        "mergedAt": "2026-12-30T08:29:45Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "semcod/planfile#698": {
+        "state": "MERGED",
+        "isDraft": false,
+        "title": "fix(intake): pin the corrected admission contract (ticket-480)",
+        "headRefOid": "a4802b29b0e2ea22c059fed8cc5388d3ab5825ec",
+        "mergeCommit": "fde6fdcab49b3a3fa9a8473a30501ffadf8c4f26",
+        "mergedAt": "2026-12-30T08:28:23Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "FAILURE",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "wellmanifest/wellman#264": {
+        "state": "MERGED",
+        "isDraft": false,
+        "title": "fix(autonomy): pin the corrected admission contract (ticket-244)",
+        "headRefOid": "79065f87a3159b5bac0671cc87555ba69219c685",
+        "mergeCommit": "d21f17c859d357f2be4a6efcfce9b993474fbb9d",
+        "mergedAt": "2026-12-30T08:20:22Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "wellmanifest/autonomy#62": {
+        "state": "MERGED",
+        "isDraft": false,
+        "title": "fix(intake): hold tickets that state no execution consent (ticket-044)",
+        "headRefOid": "c7b01554729d747f9651fcb6e3f7bb331a9c9c20",
+        "mergeCommit": "7858d8812bb4f46acc6c3677f31424e458195f58",
+        "mergedAt": "2026-12-30T08:15:52Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "uritime/urireactor#137": {
+        "state": "MERGED",
+        "isDraft": false,
+        "title": "docs(analysis): Atlas r6.77 integrity, autonomy#62 consumer drift, uribench#6 audit, and twin-graph v0.1.0 readback (ticket-137)",
+        "headRefOid": "e6a04f0a65fd40bced1dd1b8e83f5e6ad5d08115",
+        "mergeCommit": "1e95490b5b833f03479483026ca82b234173a164",
+        "mergedAt": "2026-12-30T08:32:37Z",
+        "mergedBy": "app/ifuri-validator-agent",
+        "provenance_class": "autonomous-validator-proof",
+        "mergeStateStatus": "UNKNOWN",
+        "onedev_state": "SUCCESS",
+        "approved_by": [
+          "ifuri-validator-agent"
+        ]
+      },
+      "subactor/twin-owner#1": {
+        "state": "OPEN",
+        "isDraft": false,
+        "title": "feat(package, ticket-001): ship Twin Owner with offline advice and resumable SQLite observation",
+        "headRefOid": "c437891dcb37a4016a5fe10704e7c05dda6eabd2",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "BLOCKED",
+        "onedev_state": null,
+        "approved_by": []
+      },
+      "cotutorial/cotutorial#398": {
+        "state": "OPEN",
+        "isDraft": true,
+        "title": "chore(release): propose CoTutorial 0.13.0 (ticket-320)",
+        "headRefOid": "94f4f737281825eff7399aa0f9f599e5a954db9b",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "CLEAN",
+        "onedev_state": "SUCCESS",
+        "approved_by": []
+      },
+      "wellmanifest/wellman#260": {
+        "state": "OPEN",
+        "isDraft": true,
+        "title": "chore(release): propose Wellman 0.30.0 (ticket-241)",
+        "headRefOid": "8700f6d95739bbb22b7c810558089e57200e939f",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "CLEAN",
+        "onedev_state": null,
+        "approved_by": []
+      },
+      "semcod/planfile#692": {
+        "state": "OPEN",
+        "isDraft": true,
+        "title": "chore(release): propose planfile 0.1.133 (ticket-475)",
+        "headRefOid": "3394519e027d4bcc02393684d73bb8a7344bea75",
+        "mergeCommit": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "provenance_class": null,
+        "mergeStateStatus": "CLEAN",
+        "onedev_state": null,
+        "approved_by": []
+      }
+    },
+    "repos_size": {
+      "subactor/twin-owner": {
+        "private": false,
+        "pushed_at": "2026-12-30T08:30:28Z",
+        "size": 0
+      },
+      "subactor/twin-graph": {
+        "private": false,
+        "pushed_at": "2026-12-30T08:42:54Z",
+        "size": 0
+      },
+      "subactor/twin-bench": {
+        "private": false,
+        "pushed_at": "2026-12-30T08:42:50Z",
+        "size": 0
+      }
+    },
+    "issues": {
+      "semcod/planfile#694": {
+        "state": "open",
+        "updated_at": "2026-12-30T08:20:33Z"
+      },
+      "wellmanifest/wellman#262": {
+        "state": "open",
+        "updated_at": "2026-12-30T08:20:35Z"
+      }
+    },
+    "foreign_active_worktrees_untouched": [
+      "wellmanifest/wellman ticket-245--pin-the-autonomy-contract-that-requires-consent",
+      "semcod/planfile ticket-481--pin-the-autonomy-contract-that-requires-consent",
+      "cotutorial/cotutorial ticket-322--markdown-oql"
+    ]
+  },
+  "cotutorial_markdown_oql_handoff_audit": {
+    "schema": "atlas.r678.cotutorial-markdown-oql-handoff-audit/v1",
+    "files_in_zip_count": 11,
+    "files_in_zip": [
+      "MANIFEST.json",
+      "README.md",
+      "docs/DEPENDENCIES-AND-COOPERATION.md",
+      "docs/MARKDOWN-OQL-PLAN.md",
+      "docs/SOURCES.md",
+      "examples/atlas/Atlas-Qualification-CoTutorial.md",
+      "examples/atlas/Atlas-Qualification-CoTutorial.oql",
+      "tests/acceptance-matrix.json",
+      "tests/fixtures/multiple-blocks.md",
+      "tests/fixtures/no-oql.md",
+      "tests/fixtures/unclosed-block.md"
+    ],
+    "manifest_schema": "cotutorial.markdown-import-handoff/v1-proposal",
+    "acceptance_cases_count": 12,
+    "example_oql_block_count": 1,
+    "example_oql_exact_match": true,
+    "negative_fixtures": {
+      "multiple-blocks.md": {
+        "oql_open_count": 2,
+        "total_fence_lines": 4,
+        "closed_oql_blocks": 2,
+        "unclosed_fence_detected": false
+      },
+      "no-oql.md": {
+        "oql_open_count": 0,
+        "total_fence_lines": 2,
+        "closed_oql_blocks": 0,
+        "unclosed_fence_detected": false
+      },
+      "unclosed-block.md": {
+        "oql_open_count": 1,
+        "total_fence_lines": 1,
+        "closed_oql_blocks": 0,
+        "unclosed_fence_detected": true
+      }
+    },
+    "cotutorial_29eb3cb_has_oql_or_markdown_cli": true,
+    "status": "SPEC_AND_FIXTURES_VERIFIED_NO_NATIVE_CLI_YET",
+    "foreign_ticket_note": "Native work reserved in foreign cotutorial/cotutorial ticket-322--markdown-oql (untouched)."
+  },
+  "cotutorial_r678_ops_and_decisions": {
+    "schema": "atlas.r678.cotutorial-ops-and-decisions/v1",
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "wellman_gate_probe_plan_rc": {
+      "uritime/urireactor": 0,
+      "semcod/nxdo": 0,
+      "semcod/apifit": 0
+    },
+    "runtime_parity": {
+      "rc": 1,
+      "verdict": "PARITY_BLOCKED",
+      "missing_flags": [
+        "--domain-name",
+        "--markdown",
+        "--max-operations-per-partition",
+        "--partitioned"
+      ]
+    },
+    "decisions": [
+      {
+        "key": "r678-autonomy62-foreign-tickets-245-481",
+        "returncode": 0,
+        "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+        "status": "proposed",
+        "execution_allowed": false,
+        "reason": null
+      },
+      {
+        "key": "r678-cotutorial-markdown-oql-handoff-readonly",
+        "returncode": 0,
+        "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+        "status": "proposed",
+        "execution_allowed": false,
+        "reason": null
+      },
+      {
+        "key": "r678-nxdo198-apifit59-and-twin-owner-pr1",
+        "returncode": 2,
+        "selected_uri": "proc://lockerless/shares/open",
+        "status": "blocked",
+        "execution_allowed": false,
+        "reason": "POLICY-AUTONOMY-CONFIRM-GATE"
+      }
+    ],
+    "host": {
+      "uptime": "09:43:19 up 1 day, 23:00,  1 user,  load average: 103.23, 96.68, 80.94",
+      "free_h": "total        used        free      shared  buff/cache   available\nMem:            61Gi        37Gi       2.8Gi       3.7Gi        25Gi        23Gi\nSwap:           39Gi        36Gi       3.4Gi",
+      "df_h_home": "Filesystem                         Size  Used Avail Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv  1.9T  1.8T   58G  97% /"
+    }
+  },
+  "invariants": {
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "auto_create_tickets": false,
+    "production_gate": "HOLD",
+    "accepted_criteria": "0/564",
+    "new_atlas_ids": 0,
+    "live_oqllm": "NOT_RUN"
+  }
+}
