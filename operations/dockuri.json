@@ -3157,6 +3157,472 @@
           }
         }
       }
+    },
+    {
+      "id": "evaluate_pr_flow_retrospective",
+      "name": "evaluate_pr_flow_retrospective",
+      "uri": "proc://uritime-urireactor/evaluate-pr-flow-retrospective/v1",
+      "desc": "Evaluate a read-only G24 Stage 3 PR flow cohort retrospective comparing baseline and candidate reports with independent labels, rework, formal acceptance separation, and baseline-gated wait thresholds.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/urireactor/pr_flow_retrospective.py:evaluate_pr_flow_retrospective",
+      "tags": [
+        "urireactor",
+        "g24",
+        "pr-flow-health",
+        "retrospective",
+        "cohort"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "baseline_report",
+          "candidate_report"
+        ],
+        "properties": {
+          "baseline_report": {
+            "type": "object"
+          },
+          "candidate_report": {
+            "type": "object"
+          },
+          "independent_labels": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object"
+            }
+          },
+          "rework_records": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object"
+            }
+          },
+          "formal_acceptance_records": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object"
+            }
+          },
+          "wait_threshold_multiplier": {
+            "type": "number",
+            "minimum": 1
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "status",
+          "comparability",
+          "cohort_id",
+          "baseline_summary",
+          "candidate_summary",
+          "cohort_match",
+          "labels",
+          "rework",
+          "formal_acceptance",
+          "wait_thresholds",
+          "findings",
+          "report_digest",
+          "authority",
+          "grants_execution_authority",
+          "execution_allowed",
+          "auto_import",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {
+            "const": "uritime.urireactor/pr-flow-retrospective/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "const": "HOLD"
+          },
+          "comparability": {
+            "type": "string",
+            "enum": [
+              "EXACT_MATCH",
+              "PARTIAL_MATCH",
+              "COHORT_WINDOW_ONLY",
+              "NOT_COMPARABLE"
+            ]
+          },
+          "cohort_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "baseline_summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "as_of",
+              "report_digest",
+              "observation_count",
+              "queued_sample_count",
+              "review_wait_sample_count",
+              "queued_p50_seconds",
+              "review_wait_p50_seconds"
+            ],
+            "properties": {
+              "as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "report_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "observation_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "queued_sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "review_wait_sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "queued_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "review_wait_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "candidate_summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "as_of",
+              "report_digest",
+              "observation_count",
+              "queued_sample_count",
+              "review_wait_sample_count",
+              "queued_p50_seconds",
+              "review_wait_p50_seconds"
+            ],
+            "properties": {
+              "as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "report_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "observation_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "queued_sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "review_wait_sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "queued_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "review_wait_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "cohort_match": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "matched_keys",
+              "baseline_only_count",
+              "candidate_only_count"
+            ],
+            "properties": {
+              "matched_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "baseline_only_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "candidate_only_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "labels": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label_status",
+              "independent_label_count",
+              "rejected_label_count",
+              "labeled_pr_count",
+              "unlabeled_pr_count",
+              "by_label"
+            ],
+            "properties": {
+              "label_status": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN",
+                  "RECORDED",
+                  "UNLABELED"
+                ]
+              },
+              "independent_label_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rejected_label_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "labeled_pr_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unlabeled_pr_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "by_label": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "rework": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rework_status",
+              "rework_event_count",
+              "reworked_pr_count",
+              "rework_rate",
+              "by_kind"
+            ],
+            "properties": {
+              "rework_status": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN",
+                  "MEASURED"
+                ]
+              },
+              "rework_event_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reworked_pr_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rework_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "by_kind": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "formal_acceptance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "formal_acceptance_status",
+              "candidate_merged_source_count",
+              "candidate_validator_merged_count",
+              "formal_acceptance_count",
+              "rejected_acceptance_count",
+              "formally_accepted_prs"
+            ],
+            "properties": {
+              "formal_acceptance_status": {
+                "type": "string",
+                "enum": [
+                  "NOT_RECORDED",
+                  "NONE_ACCEPTED",
+                  "RECORDED"
+                ]
+              },
+              "candidate_merged_source_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "candidate_validator_merged_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "formal_acceptance_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rejected_acceptance_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "formally_accepted_prs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "wait_thresholds": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "threshold_status",
+              "multiplier",
+              "baseline_queued_p50_seconds",
+              "baseline_review_wait_p50_seconds",
+              "derived_queued_threshold_seconds",
+              "derived_review_wait_threshold_seconds",
+              "exceeding_queued_threshold",
+              "exceeding_review_wait_threshold"
+            ],
+            "properties": {
+              "threshold_status": {
+                "type": "string",
+                "enum": [
+                  "DERIVED_FROM_BASELINE",
+                  "BASELINE_NOT_MEASURED"
+                ]
+              },
+              "multiplier": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "baseline_queued_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "baseline_review_wait_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "derived_queued_threshold_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "derived_review_wait_threshold_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "exceeding_queued_threshold": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "exceeding_review_wait_threshold": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
+        }
+      }
     }
   ]
 }
