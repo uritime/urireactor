@@ -1,0 +1,83 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-remaining-work-summary/v1",
+  "as_of": "2026-12-30T10:02:00Z",
+  "atlas_ref": "r6.82-delta-20261230-095004Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "base_revision": "f4727d3408008f0926ef1f263b0166a3fabe866f",
+  "document": {
+    "path": "docs/analysis/atlas-r682-remaining-work-summary.md",
+    "sha256": "2208f079200a04c18ebdb70db4c0bd5f87f3171b02a63de411005c7cdfe3bd02",
+    "bytes": 12300
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:2208f079200a04c18ebdb70db4c0bd5f87f3171b02a63de411005c7cdfe3bd02",
+    "index_digest": "sha256:d82cb1e8b20ab68ba1135eeec333876d6945f8d31e2a4911c3afa5c26cd2d7d0",
+    "section_count": 12,
+    "findings": []
+  },
+  "remaining_work_buckets": {
+    "owner_decisions": [
+      "G02/D1",
+      "G17/D2/UR-01",
+      "G20/D3",
+      "G18/production_gate"
+    ],
+    "p0": [
+      "G04",
+      "G03",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10/F3",
+      "G16"
+    ],
+    "p1": [
+      "G13",
+      "G14",
+      "G15",
+      "G11",
+      "G12",
+      "G24",
+      "G25",
+      "G26"
+    ],
+    "p2_long_term": [
+      "r6.82-full",
+      "G19",
+      "G21",
+      "G22",
+      "G23"
+    ]
+  },
+  "open_prs_observed": [
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 4,
+      "state": "OPEN",
+      "merge_state": "UNSTABLE"
+    },
+    {
+      "repo": "subactor/twin-graph",
+      "pr": 2,
+      "state": "OPEN",
+      "merge_state": "BLOCKED"
+    },
+    {
+      "repo": "cotutorial/cotutorial",
+      "pr": 398,
+      "state": "OPEN",
+      "draft": true
+    }
+  ],
+  "r682_full_materialized": false
+}
