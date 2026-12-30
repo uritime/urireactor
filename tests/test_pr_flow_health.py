@@ -489,6 +489,85 @@ class PrFlowHealthTests(unittest.TestCase):
         self.assertEqual(retro["formal_acceptance"]["rejected_acceptance_count"], 1)
         self.assertEqual(retro["formal_acceptance"]["formal_acceptance_count"], 0)
 
+    def test_approval_to_merge_seconds_and_summary_metrics(self) -> None:
+        # Measures from validator_approved_at when reviewed_at is absent.
+        via_validator_ts = classify_pr_observation(
+            _base_obs(
+                pr_reference=10,
+                check_status="PASSED",
+                review_status="APPROVED_VALIDATOR",
+                validator_approved_at="2026-12-30T11:35:29Z",
+                merged_at="2026-12-30T11:35:54Z",
+            )
+        )
+        self.assertEqual(via_validator_ts["approval_to_merge_seconds"], 25.0)
+        self.assertIsNone(via_validator_ts["review_wait_seconds"])
+
+        # Canonical reviewed_at takes precedence over validator_approved_at.
+        via_reviewed_ts = classify_pr_observation(
+            _base_obs(
+                pr_reference=11,
+                check_status="PASSED",
+                review_status="APPROVED",
+                reviewed_at="2026-12-30T11:35:30Z",
+                validator_approved_at="2026-12-30T11:35:00Z",
+                merged_at="2026-12-30T11:35:51Z",
+            )
+        )
+        self.assertEqual(via_reviewed_ts["approval_to_merge_seconds"], 21.0)
+
+        # Missing either timestamp returns None (never invents duration from observed_at).
+        missing_approval = classify_pr_observation(
+            _base_obs(pr_reference=12, merged_at="2026-12-30T11:35:54Z")
+        )
+        missing_merge = classify_pr_observation(
+            _base_obs(pr_reference=13, validator_approved_at="2026-12-30T11:35:29Z")
+        )
+        self.assertIsNone(missing_approval["approval_to_merge_seconds"])
+        self.assertIsNone(missing_merge["approval_to_merge_seconds"])
+
+        empty_rep = project_pr_flow_health([missing_approval, missing_merge], as_of=AS_OF)
+        self.assertEqual(empty_rep["summary"]["approval_to_merge_sample_count"], 0)
+        self.assertIsNone(empty_rep["summary"]["median_approval_to_merge_seconds"])
+        self.assertIsNone(empty_rep["summary"]["max_approval_to_merge_seconds"])
+
+        # Negative approval-to-merge duration returns None with explicit finding.
+        negative = classify_pr_observation(
+            _base_obs(
+                pr_reference=14,
+                validator_approved_at="2026-12-30T11:36:00Z",
+                merged_at="2026-12-30T11:35:50Z",
+            )
+        )
+        self.assertIsNone(negative["approval_to_merge_seconds"])
+        self.assertIn("NEGATIVE_APPROVAL_TO_MERGE_DURATION", negative["findings"])
+
+        # Multi-PR cohort computes exact sample count, median, and max.
+        cohort_rep = project_pr_flow_health(
+            [
+                _base_obs(
+                    pr_reference=21,
+                    validator_approved_at="2026-12-30T11:35:00Z",
+                    merged_at="2026-12-30T11:35:21Z",
+                ),
+                _base_obs(
+                    pr_reference=22,
+                    validator_approved_at="2026-12-30T11:35:00Z",
+                    merged_at="2026-12-30T11:35:25Z",
+                ),
+                _base_obs(
+                    pr_reference=23,
+                    validator_approved_at="2026-12-30T11:35:00Z",
+                    merged_at="2026-12-30T11:35:34Z",
+                ),
+                missing_approval,
+            ],
+            as_of=AS_OF,
+        )
+        self.assertEqual(cohort_rep["summary"]["approval_to_merge_sample_count"], 3)
+        self.assertEqual(cohort_rep["summary"]["median_approval_to_merge_seconds"], 25.0)
+        self.assertEqual(cohort_rep["summary"]["max_approval_to_merge_seconds"], 34.0)
+
 
 if __name__ == "__main__":
     unittest.main()
