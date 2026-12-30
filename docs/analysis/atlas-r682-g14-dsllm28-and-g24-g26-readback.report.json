@@ -1,0 +1,215 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-g14-dsllm28-and-g24-g26-readback/v1",
+  "as_of": "2026-12-30T10:22:02Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G10/F3",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3"
+  ],
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "real_benchmarks": "NOT_RUN",
+  "base_revision": "de86f1f58ecd7eea1927ebccdf0b38b7d5255010",
+  "document": {
+    "path": "docs/analysis/atlas-r682-g14-dsllm28-and-g24-g26-readback.md",
+    "sha256": "964a6a497d0a14c0ca4747265dbf606763eff531592f5a3ff6f3d0925c3e6a27",
+    "bytes": 8950
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:964a6a497d0a14c0ca4747265dbf606763eff531592f5a3ff6f3d0925c3e6a27",
+    "index_digest": "sha256:374a7e8dfd5a7611dba0269c9b61596f750a82ea79497c9d05a9f62fde0c7ee9",
+    "section_count": 12,
+    "findings": []
+  },
+  "r682_full_tree_verify": {
+    "schema": "atlas.r682-full.tree-verify/v1",
+    "applied_delta_files": 404,
+    "removed_count": 0,
+    "base_plan_sha256_untouched": "d04964313b2e91336f5e83ca878b1d7382a57388d3611a2256c0a895735bb1eb",
+    "r682_plan_sha256": "47140db27eafcb1126b94ff49a0d23d58cf3fa545446849a87e39c83e47110f0",
+    "inventory_sha256": "59ce3272ce422d5c5225bc297a2e3f29b4e3b3007883dd065174c1e312f25f36",
+    "inventory_count": 8668,
+    "verified_ok": 8668,
+    "missing_count": 0,
+    "mismatch_count": 0,
+    "backlog_json_count": 116,
+    "backlog_md_count": 116,
+    "uribus_review_count": 116,
+    "gate_count": 26,
+    "canonical_projects": 104,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formal_acceptance": 0,
+    "status": "PASS"
+  },
+  "g14_twin_owner_dockuri": {
+    "commit": "46d2cb1cbf803dd601daa777fcfb962470c84414",
+    "closed_count": 3,
+    "total_count": 3,
+    "operations": [
+      {
+        "id": "classify_case",
+        "uri": "proc://subactor-twin-owner/classify-case/v1",
+        "top_level_class": "closed",
+        "open_nested_issues": []
+      },
+      {
+        "id": "predict_history",
+        "uri": "proc://subactor-twin-owner/predict-history/v1",
+        "top_level_class": "closed",
+        "open_nested_issues": []
+      },
+      {
+        "id": "compare_synthetic_pair",
+        "uri": "proc://subactor-twin-owner/compare-synthetic-pair/v1",
+        "top_level_class": "closed",
+        "open_nested_issues": []
+      }
+    ],
+    "outcome_metrics_status": "6/6 UNKNOWN"
+  },
+  "g25_g26_host_advisory_4": {
+    "as_of": "2026-12-30T10:22:02Z",
+    "view_summary": {
+      "schema": "uritime.uribus.evidence-metadata-view/v1",
+      "authority": "observation_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "execution_allowed": false,
+      "auto_import": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "valid": true,
+      "status": "HOLD",
+      "entry_count": 4,
+      "excluded_scope_count": 0,
+      "counts_by_state": {
+        "declared": 2,
+        "source_tested": 0,
+        "native_tested": 0,
+        "unknown_or_not_run": 2,
+        "independent_acceptance": 0
+      },
+      "counts_by_freshness": {
+        "fresh": 4,
+        "stale": 0,
+        "unknown": 0
+      },
+      "ambiguous_mappings": [],
+      "missing_capabilities": [
+        "isolated_host_trial_not_run",
+        "native_uribus_runtime_unverified"
+      ],
+      "findings": [],
+      "view_digest": "sha256:81be15e5cf2180d84d93ce5afb981faab54831f42ec85be785e4a8b0d63c12e3"
+    },
+    "repos": [
+      {
+        "repo": "wellmanifest/hostguard",
+        "exists": true,
+        "head": "1e542611184883fce7dee67cde4866c1e2f7e4c5",
+        "dockuri": true
+      },
+      {
+        "repo": "semcod/fixmem",
+        "exists": true,
+        "head": "747c5567efb51d844fdb35b2c7ea261a8bcb0413",
+        "dockuri": true
+      },
+      {
+        "repo": "semcod/fixswap",
+        "exists": true,
+        "head": "c6b2b2e598f832b4f13c826d49b27c397df5fa1b",
+        "dockuri": false
+      },
+      {
+        "repo": "semcod/fixos",
+        "exists": true,
+        "head": "f942d690ec44ad6b52d484f8a60103162a234e7a",
+        "dockuri": false
+      }
+    ]
+  },
+  "host_snapshot": {
+    "observed_at_local": "2026-12-30T11:22:02+01:00",
+    "root_disk_avail": "61G",
+    "root_disk_used_pct": 97,
+    "ram_total": "61Gi",
+    "ram_used": "28Gi",
+    "ram_available": "33Gi",
+    "swap_used": "38Gi",
+    "swap_total": "39Gi",
+    "load_average": [
+      19.89,
+      43.41,
+      64.5
+    ]
+  },
+  "github_snapshot": {
+    "autonomous_validator_proof": [
+      {
+        "repo": "oqlos/dsllm",
+        "pr": 28,
+        "gate": "G19",
+        "merge_commit_sha": "9f3b4d59776dfc6bfb060d97cb2d10b8d9fec883",
+        "merged_at": "2026-12-30T09:48:59Z"
+      },
+      {
+        "repo": "subactor/twin-owner",
+        "pr": 2,
+        "gate": "G14",
+        "merge_commit_sha": "46d2cb1cbf803dd601daa777fcfb962470c84414",
+        "merged_at": "2026-12-30T09:42:34Z"
+      },
+      {
+        "repo": "uritime/urireactor",
+        "pr": 145,
+        "merge_commit_sha": "de86f1f58ecd7eea1927ebccdf0b38b7d5255010",
+        "merged_at": "2026-12-30T10:06:28Z"
+      }
+    ],
+    "open_prs": [
+      {
+        "repo": "subactor/twin-bench",
+        "pr": 4,
+        "gate": "G13",
+        "state": "OPEN",
+        "checks": {
+          "test": "success",
+          "governance_enforce": "success",
+          "governance_remote_lifecycle": "queued"
+        }
+      },
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 2,
+        "gate": "G15",
+        "state": "OPEN",
+        "merge_state": "BLOCKED"
+      },
+      {
+        "repo": "cotutorial/cotutorial",
+        "pr": 398,
+        "state": "OPEN",
+        "draft": true
+      }
+    ]
+  },
+  "cotutorial_probes": {
+    "decide_offline_selected_uri": "proc://cotutorial/tutorial/verify/v1",
+    "runtime_parity": {
+      "verdict": "PARITY_BLOCKED",
+      "report_digest": "sha256:5a7ff563b1e88bc00990e83c5259753375eae58ba20a07b757c9efe49fb5c116"
+    }
+  }
+}
