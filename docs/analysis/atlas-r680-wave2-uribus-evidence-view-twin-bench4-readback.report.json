@@ -1,0 +1,213 @@
+{
+  "schema": "uritime.urireactor/atlas-r680-wave2-uribus-evidence-view-twin-bench4-readback/v1",
+  "as_of": "2026-12-30T09:41:12Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "f3_installed_runtime": "HOLD",
+  "ur_01": "HOLD",
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "base_revision": "b0477be6ea8aaba7dcf487ea23201a9d223a5df9",
+  "document": {
+    "path": "docs/analysis/atlas-r680-wave2-uribus-evidence-view-twin-bench4-readback.md",
+    "sha256": "6ccb47217f33a7f78d357f7d751014486ad6b1b083bb740cc076c4e1d089f428",
+    "bytes": 11515
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:6ccb47217f33a7f78d357f7d751014486ad6b1b083bb740cc076c4e1d089f428",
+    "index_digest": "sha256:4875555ddf4e56a5a6c2fa407751e985b3dd34058eae6876108d7aebfaa8af34",
+    "section_count": 12,
+    "findings": []
+  },
+  "uribus_evidence_view_wave2_3": {
+    "as_of": "2026-12-30T09:41:12Z",
+    "view_summary": {
+      "schema": "uritime.uribus.evidence-metadata-view/v1",
+      "authority": "observation_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "execution_allowed": false,
+      "auto_import": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "valid": true,
+      "status": "HOLD",
+      "entry_count": 8,
+      "excluded_scope_count": 0,
+      "counts_by_state": {
+        "declared": 2,
+        "source_tested": 5,
+        "native_tested": 0,
+        "unknown_or_not_run": 1,
+        "independent_acceptance": 0
+      },
+      "counts_by_freshness": {
+        "fresh": 8,
+        "stale": 0,
+        "unknown": 0
+      },
+      "ambiguous_mappings": [],
+      "missing_capabilities": [
+        "explicit_pending_per_readme",
+        "native_uribus_runtime_unverified",
+        "outcome_metrics_unknown",
+        "pypi_not_published",
+        "real_benchmark_not_run"
+      ],
+      "findings": [],
+      "view_digest": "sha256:8e56de259cf48c4dbb8c6aa84b1c67401fb3849ae7be9f233ead5d5f86ac10d5"
+    },
+    "negative_probes": {
+      "authority_escalation": {
+        "status": "FAIL",
+        "findings": [
+          "AUTHORITY_ESCALATION_FORBIDDEN"
+        ]
+      },
+      "unverified_acceptance": {
+        "status": "FAIL",
+        "findings": [
+          "UNVERIFIED_ACCEPTANCE_CLAIM"
+        ]
+      },
+      "hygiene_violation": {
+        "status": "FAIL",
+        "findings": [
+          "HYGIENE_VIOLATION"
+        ]
+      },
+      "scope_exclusion": {
+        "excluded_scope_count": 1,
+        "entry_count": 1
+      }
+    }
+  },
+  "wave2_3_source_checks": {
+    "subactor/twin-graph": {
+      "head": "8f6ca0f253706bd70016384f50d5f7f0ec5e9fd2",
+      "tests": "20/20 OK (0.794s)"
+    },
+    "subactor/twin-owner": {
+      "head": "de33ccaf84c56e6af66b69c6b9827ea8dfef4dcf",
+      "tests": "44/44 OK (13.063s)"
+    },
+    "wellmanifest/uribench": {
+      "head": "5f37eb63b34c023c8ce639dcb0e2ef678fa8cb75",
+      "tests": "32 passed, 58 subtests passed (1.39s)"
+    },
+    "uritime/uribus": {
+      "head": "569f3238d6895a9882b944d1b69da17b26547b97",
+      "tests": "8 passed (0.83s, GOV-PASS) on test_evidence_view.py + test_dockuri_manifest.py"
+    },
+    "wellmanifest/conversation-protocol": {
+      "head": "9801688238cff3da8ec955c0320a8cd7793ab716",
+      "readme_uribus_mentions": 2
+    },
+    "wellmanifest/gesture-control": {
+      "head": "1f80602f77214f75633a5eac1a89600e0f8d1a81",
+      "readme_uribus_mentions": 3
+    },
+    "semcod/gitev": {
+      "head": "18ccd75c6f1f2561c4cb51118ec7739fe43e5758",
+      "readme_uribus_mentions": 16
+    }
+  },
+  "twin_bench_pr4": {
+    "repo": "subactor/twin-bench",
+    "ticket": "ticket-004",
+    "pr": 4,
+    "head_sha": "f382a404c8b6ba314abedfb54a8115a758e00117",
+    "state": "OPEN",
+    "unittest": "26/26 OK (1.456s)",
+    "uribench_conformance": {
+      "exit_code": 0,
+      "status": "conformant",
+      "compatible": true,
+      "hold_reasons": [],
+      "audit_digest": "sha256:a7e6896ca29183b4d7cf981f06ac7625bbadaea7ccd9f7a4c75b50e4e3184431",
+      "draft_2020_12": "PASS",
+      "synthetic_assess_status": "model_unknown"
+    },
+    "ci_status": {
+      "test": "success (27s)",
+      "governance_enforce": "queued",
+      "governance_remote_lifecycle": "queued"
+    },
+    "real_benchmarks": "NOT_RUN"
+  },
+  "consent_gate_4_repo_closure": {
+    "autonomous_validator_proof": [
+      {
+        "repo": "wellmanifest/autonomy",
+        "pr": 62,
+        "merge_commit_sha": "7858d8812bb4f46acc6c3677f31424e458195f58"
+      },
+      {
+        "repo": "wellmanifest/wellman",
+        "pr": 265,
+        "merge_commit_sha": "740f10a16bc21c30a39ab16f0d76c209e9570232"
+      },
+      {
+        "repo": "semcod/planfile",
+        "pr": 699,
+        "merge_commit_sha": "30717b1b0662741626e28548cabe5012898a19cd"
+      }
+    ],
+    "manual_owner_override": [
+      {
+        "repo": "subactor/coding-agent",
+        "pr": 571,
+        "merge_commit_sha": "1441e0ca8ddb8a694b501ef9054543d9b8404f54",
+        "merged_at": "2026-12-30T09:35:05Z",
+        "merged_by": "tom-sapletta-com"
+      }
+    ]
+  },
+  "recent_autonomous_merges": [
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 3,
+      "merge_commit_sha": "b7ffbcd881d61a57dccb445124852ddf4f36f814"
+    },
+    {
+      "repo": "uritime/uribus",
+      "pr": 65,
+      "merge_commit_sha": "d9f95bf4be49f7f9281e166b0da23968a865c886"
+    },
+    {
+      "repo": "uritime/uribus",
+      "pr": 66,
+      "merge_commit_sha": "569f3238d6895a9882b944d1b69da17b26547b97"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 141,
+      "merge_commit_sha": "bd3149ffbe784761e66ab1c41e4540f1acbd1658"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 142,
+      "merge_commit_sha": "b0477be6ea8aaba7dcf487ea23201a9d223a5df9"
+    },
+    {
+      "repo": "subactor/twin-graph",
+      "pr": 1,
+      "merge_commit_sha": "8f6ca0f253706bd70016384f50d5f7f0ec5e9fd2"
+    },
+    {
+      "repo": "cotutorial/cotutorial",
+      "pr": 400,
+      "merge_commit_sha": "8cd0b0e165f72237ce9ef45945bee5ea4bcf164b"
+    }
+  ],
+  "cotutorial_findings": {
+    "decide_offline_selected_uri": "proc://cotutorial/tutorial/verify/v1",
+    "oql_bridge_legacy_boilerplate": "src/cotutorial/oql_bridge.py:614-629"
+  }
+}
