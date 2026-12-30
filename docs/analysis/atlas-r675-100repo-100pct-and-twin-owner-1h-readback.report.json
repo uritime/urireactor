@@ -1,0 +1,304 @@
+{
+  "schema": "uritime.urireactor/atlas-r675-100repo-and-twin-owner-1h-readback/v1",
+  "as_of": "2026-12-30T08:16:45Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "88b3967f34e7ed99ab7ba6e6cd09080b1257da49",
+  "document": {
+    "path": "docs/analysis/atlas-r675-100repo-100pct-and-twin-owner-1h-readback.md",
+    "sha256": "9a43fda3314776e3578a4884d0556f9371f55d49a1a2032e111418eda45f0411",
+    "bytes": 9839
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:9a43fda3314776e3578a4884d0556f9371f55d49a1a2032e111418eda45f0411",
+    "index_digest": "sha256:03dd07046677a0a9b9c3f36392069ca3b5cc6be5fcd5d5fd4018c30ec0649fd9",
+    "section_count": 11,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r675-100repo-100pct-and-twin-owner-1h-readback",
+    "revision": "88b3967f34e7ed99ab7ba6e6cd09080b1257da49",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 11,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "74ac74b9e01daf30022fddc4fafa5e55b31853cf6054595b433292bbebdc4b9a",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "merge_provenance": [
+    {
+      "repository": "wellmanifest/goal",
+      "pr": 14,
+      "merge_sha": "b86fc8c56619b84a7c66c632609c4266a74f3dac",
+      "merged_at": "2026-12-30T08:13:46Z",
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "wellmanifest/docs",
+      "pr": 37,
+      "merge_sha": "646a4917d1c9dc58c57310507cfb165e5c9b652f",
+      "merged_at": "2026-12-30T08:03:12Z",
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "subactor/repair-agent",
+      "pr": 89,
+      "merge_sha": "656636868d04376bc3846857d69cc0c4424076a3",
+      "merged_at": "2026-12-30T08:01:53Z",
+      "classification": "autonomous-validator-proof"
+    },
+    {
+      "repository": "anonflow-com/anonflow-handoff",
+      "pr": 19,
+      "merge_sha": "9ce8551a2e9a864b58efe9ba88d6e5b5e482b71c",
+      "merged_at": "2026-12-30T08:03:22Z",
+      "classification": "autonomous-validator-proof"
+    }
+  ],
+  "fleet_103repo_100clean_audit": {
+    "schema": "uritime.atlas-r675.fleet-103repo-100clean-audit/v1",
+    "captured_at_utc": "2026-12-30T08:14:25Z",
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "repo_count": 103,
+    "total_operations": 611,
+    "closed": 599,
+    "pct": 98.0,
+    "repos_100pct": 101,
+    "output_schema_summary": {
+      "total": 611,
+      "closed": 599,
+      "openObject": 0,
+      "openArray": 0,
+      "bareObject": 0,
+      "missing": 12
+    },
+    "partition_count": 10,
+    "partition_ops": [
+      63,
+      60,
+      64,
+      62,
+      61,
+      62,
+      64,
+      61,
+      59,
+      55
+    ],
+    "complete_union_verified": true,
+    "duplicate_uri_count": 0,
+    "missing_operation_count": 0,
+    "union_uri_digest": "sha256:42587dfb467b7d54836c64d9b9a1dd24b1f37aa869566813d969a30efca362f9",
+    "partition_digest": "sha256:73c757f36839eb02bcf03c4ece05167f03990940ccc205e2adc0f3ee3cd41785",
+    "non_closed_count": 12,
+    "non_closed_repos": [
+      {
+        "repository": "semcod/fixplesk",
+        "open_ops": 6,
+        "total_ops": 6
+      },
+      {
+        "repository": "subactor/doctor-agent",
+        "open_ops": 6,
+        "total_ops": 6
+      }
+    ],
+    "independent_strict_ops_inspected": 611,
+    "independent_strict_non_closed_count": 12,
+    "independent_strict_exact_match": true,
+    "ct_only_uris": [],
+    "strict_only_uris": [],
+    "clean_100repo_subset": {
+      "repo_count": 100,
+      "total_operations": 595,
+      "closed": 595,
+      "pct": 100.0,
+      "repos_100pct": 100,
+      "open_ops": 0
+    },
+    "probes": {
+      "wellmanifest/goal": 0,
+      "wellmanifest/docs": 0,
+      "uritime/urireactor": 0
+    },
+    "runtime_parity": {
+      "rc": 1,
+      "verdict": "PARITY_BLOCKED",
+      "missing_flags": [
+        "--domain-name",
+        "--markdown",
+        "--max-operations-per-partition",
+        "--partitioned"
+      ]
+    },
+    "decisions": [
+      {
+        "key": "clean-100repo-595op-milestone",
+        "returncode": 0,
+        "selected_uri": "proc://cotutorial/agent/context",
+        "status": "proposed",
+        "execution_allowed": false,
+        "reason": null
+      },
+      {
+        "key": "remaining-3-dirty-foreign-repos",
+        "returncode": 0,
+        "selected_uri": "proc://cotutorial/agent/context",
+        "status": "proposed",
+        "execution_allowed": false,
+        "reason": null
+      },
+      {
+        "key": "twin-owner-1h-and-f3-hold",
+        "returncode": 0,
+        "selected_uri": "proc://lockerless/projects/members/remove",
+        "status": "proposed",
+        "execution_allowed": false,
+        "reason": null
+      }
+    ],
+    "host": {
+      "uptime": "09:14:31 up 1 day, 22:31,  1 user,  load average: 102.22, 76.08, 61.99",
+      "free_h": "total        used        free      shared  buff/cache   available\nMem:            61Gi        35Gi       2.0Gi       4.1Gi        27Gi        25Gi\nSwap:           39Gi        30Gi       9.3Gi",
+      "df_h_home": "Filesystem                         Size  Used Avail Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv  1.9T  1.8T   59G  97% /",
+      "twin_owner_1h_lab_process_count": 1
+    }
+  },
+  "twin_owner_v06_1h_endurance": {
+    "schema": "atlas.r675.twin-owner-v06-1h-endurance-readback/v1",
+    "read_only_no_writes": true,
+    "audited_at_utc": "2026-12-30T08:16:45Z",
+    "start_utc": "2026-12-30T07:11:19Z",
+    "end_utc": "2026-12-30T08:12:35Z",
+    "observation_exit": 0,
+    "observation": {
+      "observer_seconds": 3600.175,
+      "exercise_seconds": 3613.812,
+      "observations": 3175,
+      "held": 1,
+      "duplicates": 0,
+      "restart_after_commit": "SIGKILL",
+      "recovery_seconds": 0.657,
+      "heartbeat_samples": 3173,
+      "max_sample_gap_s": 8.094,
+      "max_rss_kib": 23672,
+      "min_disk_free_bytes": 57824362496,
+      "revocation_pause": "PASS",
+      "online_restore": "PASS",
+      "commit_during_backup": {
+        "remaining_pages": 351,
+        "total_pages": 367
+      },
+      "consistent_backup_events": 3176,
+      "restored_and_replayed_events": 3176,
+      "prediction_trace": [
+        "ABSTAIN",
+        "ABSTAIN",
+        "RECOMMEND_REVIEW",
+        "ABSTAIN",
+        "HOLD",
+        "ABSTAIN",
+        "RECOMMEND_REVIEW"
+      ],
+      "source": "SYNTHETIC",
+      "gate": "HOLD",
+      "execution_allowed": false,
+      "status": "PASS",
+      "cli_sha256": "50489e2c0b80ff2153201ddbb5d4d313b95cfef74fd2f74c034c56194b699542",
+      "not_run": [
+        "host_restart",
+        "power_loss",
+        "systemd",
+        "Docker",
+        "OQLLM",
+        "blind_test",
+        "independent_real_outcome",
+        "native_integrations"
+      ]
+    },
+    "sampling_summary": {
+      "minute_samples": 61,
+      "errors": 1
+    },
+    "alarms": {
+      "alarm_01": {
+        "exit": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/project/test-alarm.py\", line 23, in <module>\n    initial=changed(changed(0))\n                    ^^^^^^^^^^\n  File \"/project/test-alarm.py\", line 18, in changed\n    assert h['state']=='WAITING' and h['reason']=='NO_SNAPSHOT' and h['execution_allowed'] is F"
+      },
+      "alarm_02": {
+        "exit": 0,
+        "stdout": "{\n  \"source\": \"isolated_synthetic_v06\",\n  \"interval_s\": 1,\n  \"missing_heartbeats\": 3,\n  \"alarm_after_s\": 3.017,\n  \"recovery_after_continue_s\": 0.026,\n  \"alarm_source\": \"external_test_probe\",\n  \"built_in_alarm_proven\": false,\n  \"production_gate\": \"HOLD\",\n  \"execution_allowed\": false,\n  \"normal_stop\":"
+      }
+    },
+    "minute_samples_audit": {
+      "row_count": 61,
+      "checkpoint_ok_count": 61,
+      "execution_disabled_count": 61,
+      "duplicates_zero_count": 61,
+      "heartbeat_age_gt_3_count": 1,
+      "heartbeat_age_gt_3_samples": [
+        {
+          "index": 61,
+          "checked_utc": "2026-12-30T08:12:30.238Z",
+          "monotonic_s": 3611.376,
+          "heartbeat_age_s": 5,
+          "observed": 3175,
+          "wal_bytes": 0
+        }
+      ],
+      "revision_first": 2,
+      "revision_last": 3175,
+      "revisions_strictly_monotonic": true,
+      "observer_rss_kib_min": 20428,
+      "observer_rss_kib_max": 23728,
+      "db_bytes_min": 4096,
+      "db_bytes_max": 1503232,
+      "wal_bytes_min": 0,
+      "wal_bytes_max": 4132392,
+      "disk_free_bytes_min": 57860141056,
+      "host_available_memory_bytes_min": 25889239040,
+      "heartbeat_age_s_min": 0,
+      "heartbeat_age_s_max": 5
+    },
+    "processes": {
+      "persistent_v05_user_service_running": true,
+      "v06_1h_lab_still_running": false
+    },
+    "safety_verdict": "PASS_SYNTHETIC_WITH_1_HEARTBEAT_AGE_ALARM",
+    "boundaries": {
+      "source": "SYNTHETIC",
+      "production_gate": "HOLD",
+      "execution_allowed": false,
+      "acceptance_granted": false,
+      "formal_acceptance": "0/564",
+      "real_held_out_metrics_6_of_6": "UNKNOWN",
+      "github_repo": "public, empty",
+      "pypi": "NOT_PUBLISHED",
+      "live_model": "NOT_RUN"
+    }
+  },
+  "invariants": {
+    "writes_live_store": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "auto_create_tickets": false,
+    "production_gate": "HOLD",
+    "accepted_criteria": "0/564",
+    "new_atlas_ids": 0,
+    "live_oqllm": "NOT_RUN"
+  }
+}
