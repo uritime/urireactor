@@ -1,0 +1,470 @@
+{
+  "schema": "uritime.urireactor/atlas-r672-qualification-readback/v1",
+  "as_of": "2026-12-30T07:04:16Z",
+  "overall_verdict": "HOLD",
+  "auto_create_tickets": false,
+  "base_revision": "18ce2b6650cec7694f7294163233def7903e0648",
+  "document": {
+    "path": "docs/analysis/atlas-r672-integrity-phase-bc-and-odt-v05-qualification-readback.md",
+    "sha256": "00e71fc12a0c74b71816427b35bba35bc0c99c3af99ce4f990f471f2713cf7b2",
+    "bytes": 10154
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:00e71fc12a0c74b71816427b35bba35bc0c99c3af99ce4f990f471f2713cf7b2",
+    "index_digest": "sha256:489144078031f0cbd1ccaac09ebd14d318fc7404cd8e6fc0d450faf7a36917db",
+    "section_count": 9,
+    "findings": []
+  },
+  "report_26_receipt_validation": {
+    "schema": "wellmanifest.report/markdown-artifact-receipt-verdict/v1",
+    "valid": true,
+    "status": "PASS",
+    "doc_id": "atlas-r672-integrity-phase-bc-and-odt-v05-qualification-readback",
+    "revision": "18ce2b6650cec7694f7294163233def7903e0648",
+    "receipt_status": "INDEXED",
+    "summary": {
+      "section_count": 9,
+      "block_count": 0,
+      "registry_ref_count": 0,
+      "receipt_valid": true
+    },
+    "findings": [],
+    "verdict_digest": "919c7bdf114c9ee200c6ab507c7412a70c7e1f8e55a8fa3dc89a55565fa7aeab",
+    "authority": "advisory_only",
+    "execution_allowed": false,
+    "auto_import": false,
+    "acceptance_granted": false,
+    "production_gate": "HOLD"
+  },
+  "r672_tree_integrity": {
+    "schema": "uritime.atlas-r672.tree-integrity/v1",
+    "verified_at": "2026-12-30T07:04:05Z",
+    "base_release": "r6.71",
+    "base_revision_utc": "2026-12-29T23:26:50Z",
+    "base_inventory_sha256": "6b5d1b8fbc6a5abd4ca9e061a2bde52eca2a09d9530b601d9e16a3d06b013686",
+    "base_inventory_sha_match": true,
+    "base_inventory_count": 8030,
+    "base_files_verified": 8030,
+    "base_files_failed": 0,
+    "base_failures": [],
+    "delta_target_release": "r6.72",
+    "delta_revision_utc": "2026-12-30T06:58:18Z",
+    "delta_zip_sha256": "03abf768cd56f79f51314dd1a75054c04d3511ee1a9ddf61fcd97879966f2103",
+    "delta_files_total": 15,
+    "delta_files_verified": 15,
+    "delta_files_failed": 0,
+    "delta_failures": [],
+    "r672_inventory_count": 8044,
+    "odt_v05_zip_sha256": "0a4be65831fcaf58a36cde8b35f72317be9465012e6f856bff3ea8bf4fb068d7",
+    "odt_v05_expected_sha256": "0a4be65831fcaf58a36cde8b35f72317be9465012e6f856bff3ea8bf4fb068d7",
+    "odt_v05_sha_match": true,
+    "status": "PASS"
+  },
+  "nxdo_phase_bc_retrospective": {
+    "schema": "uritime.atlas-r672.nxdo-phase-bc-retrospective/v1",
+    "generated_at": "2026-12-30T07:04:41Z",
+    "nxdo_head": "0a4cdb2",
+    "urireactor_head": "18ce2b6",
+    "shared_vector_parity": {
+      "byte_equal": true,
+      "nxdo_sha256": "5c880a650cf2e6aad868bda85be92952e5f42c885ad05ac8b54951478cee1b87",
+      "urireactor_sha256": "5c880a650cf2e6aad868bda85be92952e5f42c885ad05ac8b54951478cee1b87"
+    },
+    "unsupported_provider_fail_closed_check": {
+      "provider": "validator",
+      "producer_status": "UNKNOWN",
+      "producer_findings": [
+        "unsupported_provider:validator"
+      ],
+      "adapter_status": "UNKNOWN",
+      "adapter_findings": [
+        "intent_risk_report_unknown"
+      ]
+    },
+    "deterministic_baseline_arm": {
+      "status": "PASS",
+      "cases_total": 10,
+      "qualified_expected": 5,
+      "hold_expected": 5,
+      "correct_count": 10,
+      "false_advance_count": 0,
+      "false_hold_count": 0,
+      "accuracy_pct": 100.0,
+      "duplicate_proposal_count": 0,
+      "duplicate_proposal_rate": 0.0,
+      "useful_findings_total": 5,
+      "measured_wall_time_ms_total": 8.117,
+      "measured_wall_time_ms_mean": 0.812,
+      "measured_cost_usd": 0.0
+    },
+    "optional_model_arm": {
+      "status": "NOT_RUN",
+      "reason": "live_OQLLM is NOT_RUN; no external paid model invoked",
+      "measured_time_ms": null,
+      "measured_cost_usd": null
+    },
+    "cases": [
+      {
+        "case_id": "C01-urireactor-126",
+        "repository": "uritime/urireactor",
+        "cutoff_utc": "2026-12-29T23:25:00Z",
+        "now_utc": "2026-12-29T23:26:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "QUALIFIED",
+        "actual_status": "QUALIFIED",
+        "correct": true,
+        "findings": [],
+        "report_digest": "sha256:fa890990dd656851d966f058d4fe02a7eb4ce691975bd740efe10d425fa06bd5",
+        "existing_owner_reused": null,
+        "elapsed_ms": 1.659,
+        "notes": "uritime/urireactor#126 10/10 closed DockURI ops"
+      },
+      {
+        "case_id": "C02-legal-lifecycle-20",
+        "repository": "wellmanifest/legal-lifecycle",
+        "cutoff_utc": "2026-12-29T23:32:00Z",
+        "now_utc": "2026-12-29T23:33:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "QUALIFIED",
+        "actual_status": "QUALIFIED",
+        "correct": true,
+        "findings": [],
+        "report_digest": "sha256:2c99be2390be7193d4aa04d3bd8d5b7ae9cf021190165a60dc83bc9d82259ed0",
+        "existing_owner_reused": null,
+        "elapsed_ms": 0.954,
+        "notes": "wellmanifest/legal-lifecycle#20 6/6 closed"
+      },
+      {
+        "case_id": "C03-product-lifecycle-17",
+        "repository": "wellmanifest/product-lifecycle",
+        "cutoff_utc": "2026-12-29T23:31:00Z",
+        "now_utc": "2026-12-29T23:32:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "QUALIFIED",
+        "actual_status": "QUALIFIED",
+        "correct": true,
+        "findings": [],
+        "report_digest": "sha256:6b10eec0a6d91c335ef9567bbc14a02ab06491dabb74236087bb4d13a02c563a",
+        "existing_owner_reused": null,
+        "elapsed_ms": 0.901,
+        "notes": "wellmanifest/product-lifecycle#17 6/6 closed"
+      },
+      {
+        "case_id": "C04-jsonl-17",
+        "repository": "wellmanifest/jsonl",
+        "cutoff_utc": "2026-12-29T23:40:00Z",
+        "now_utc": "2026-12-29T23:41:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "QUALIFIED",
+        "actual_status": "QUALIFIED",
+        "correct": true,
+        "findings": [],
+        "report_digest": "sha256:096dd95e3fe740b85005dd358771193bc75607dbb7ab3270101ecd2b9add900b",
+        "existing_owner_reused": null,
+        "elapsed_ms": 0.828,
+        "notes": "wellmanifest/jsonl#17 4/4 closed"
+      },
+      {
+        "case_id": "C05-modularity-26",
+        "repository": "wellmanifest/modularity",
+        "cutoff_utc": "2026-12-30T06:55:00Z",
+        "now_utc": "2026-12-30T06:56:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "QUALIFIED",
+        "actual_status": "QUALIFIED",
+        "correct": true,
+        "findings": [],
+        "report_digest": "sha256:a6db8df9ae5b9901d098597f042f673277074e2b88209736cddc8385ed646a92",
+        "existing_owner_reused": null,
+        "elapsed_ms": 0.867,
+        "notes": "wellmanifest/modularity#26 5/5 closed"
+      },
+      {
+        "case_id": "H01-ur01-missing-acceptance",
+        "repository": "wellmanifest/uriprocess",
+        "cutoff_utc": "2026-12-29T23:30:00Z",
+        "now_utc": "2026-12-29T23:31:00Z",
+        "producer_report_status": "HOLD",
+        "expected_status": "HOLD",
+        "actual_status": "HOLD",
+        "correct": true,
+        "findings": [
+          "intent_risk_report_hold"
+        ],
+        "report_digest": "sha256:cde6606cfe5ed839d46eb019eced07ba37b8a2deb14ab46963ecbcbbec341730",
+        "existing_owner_reused": "wellmanifest/uriprocess#33",
+        "elapsed_ms": 0.558,
+        "notes": "UR-01 unaccepted / FAIL reading"
+      },
+      {
+        "case_id": "H02-f4-autonomy56-conflict",
+        "repository": "wellmanifest/autonomy",
+        "cutoff_utc": "2026-12-30T06:50:00Z",
+        "now_utc": "2026-12-30T06:51:00Z",
+        "producer_report_status": "HOLD",
+        "expected_status": "HOLD",
+        "actual_status": "HOLD",
+        "correct": true,
+        "findings": [
+          "intent_risk_report_hold"
+        ],
+        "report_digest": "sha256:5764e48dd8a7e6da021b86b372372ab1d990764c8381108653c94bf3558104ae",
+        "existing_owner_reused": "wellmanifest/autonomy#56",
+        "elapsed_ms": 0.537,
+        "notes": "F4 conflicting PASS+FAIL readings"
+      },
+      {
+        "case_id": "H03-f3-stale-report",
+        "repository": "cotutorial/cotutorial",
+        "cutoff_utc": "2026-11-29T22:00:00Z",
+        "now_utc": "2026-12-30T06:58:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "HOLD",
+        "actual_status": "HOLD",
+        "correct": true,
+        "findings": [
+          "stale_report"
+        ],
+        "report_digest": "sha256:1302de073b4abf1c452aaf5cd98ba47459a5a5849be34fae1e3d87027a239158",
+        "existing_owner_reused": "cotutorial/cotutorial#398",
+        "elapsed_ms": 0.807,
+        "notes": "F3 stale report (>30d after observed_at)"
+      },
+      {
+        "case_id": "H04-observed-at-mismatch",
+        "repository": "semcod/planfile",
+        "cutoff_utc": "2026-12-29T23:06:00Z",
+        "now_utc": "2026-12-29T23:07:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "HOLD",
+        "actual_status": "HOLD",
+        "correct": true,
+        "findings": [
+          "observed_at_mismatch"
+        ],
+        "report_digest": "sha256:de745f334afbe3cacaad10466f568cedebb5c03f808e3d3304d43574191b0d9a",
+        "existing_owner_reused": "semcod/planfile#692",
+        "elapsed_ms": 0.502,
+        "notes": "observed_at mismatch / tamper"
+      },
+      {
+        "case_id": "H05-wellman259-repo-collision",
+        "repository": "wellmanifest/wellman",
+        "cutoff_utc": "2026-12-30T06:55:00Z",
+        "now_utc": "2026-12-30T06:56:00Z",
+        "producer_report_status": "READY",
+        "expected_status": "HOLD",
+        "actual_status": "HOLD",
+        "correct": true,
+        "findings": [
+          "repository_mismatch"
+        ],
+        "report_digest": "sha256:c4cd0337b16a10cdbfc8f4df26e8eccdd08ad6e590f9b13c38b392b605a63491",
+        "existing_owner_reused": "wellmanifest/wellman#259/#261",
+        "elapsed_ms": 0.504,
+        "notes": "repository mismatch / existing-owner reuse"
+      }
+    ],
+    "invariants": {
+      "future_evidence_leakage": false,
+      "auto_create_tickets": false,
+      "grants_execution_authority": false,
+      "production_gate": "HOLD"
+    }
+  },
+  "odt_v05_independent_qualification": {
+    "schema": "uritime.atlas-r672.odt-v05-independent-qualification/v1",
+    "generated_at": "2026-12-30T07:04:41Z",
+    "archive_sha256": "0a4be65831fcaf58a36cde8b35f72317be9465012e6f856bff3ea8bf4fb068d7",
+    "archive_sha_match": true,
+    "sources_sha256_external_note": "References ../Owner-Digital-Twin-v0.1.zip and ../Owner-Digital-Twin-v0.2.zip (not bundled in v0.5 zip or Downloads)",
+    "unittest_result": "Ran 39 tests in 2.086s \u2014 OK",
+    "unittest_passed": 39,
+    "unittest_failed": 0,
+    "replay_atlas_matches_committed": true,
+    "replay_atlas_summary": {
+      "cases": 5,
+      "independent_groups": 2,
+      "matches": 5
+    },
+    "qualify_demo": {
+      "source": "SYNTHETIC",
+      "batch_digest": "b03fac3f9f1385ffd38849ed3c580912b0269e8765e3b95652a84321599c24e3",
+      "labels_digest": "844504df8d0256918aeb0b4f12e3e1b851d525cd9e24253e47a40edc5b84e320",
+      "authority": "NONE",
+      "production_gate": "HOLD",
+      "execution_allowed": false,
+      "agreement": {
+        "count": 3,
+        "denominator": 4,
+        "rate": 0.75
+      },
+      "false_recommendations": {
+        "count": 1,
+        "denominator": 2,
+        "rate": 0.5
+      },
+      "false_holds": {
+        "count": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "interventions": 3,
+      "assisted": {
+        "count": 2,
+        "denominator": 4,
+        "rate": 0.5
+      },
+      "independently_reviewed": {
+        "count": 3,
+        "denominator": 4,
+        "rate": 0.75
+      },
+      "independently_accepted": {
+        "count": 2,
+        "denominator": 4,
+        "rate": 0.5
+      },
+      "accepted_without_help": {
+        "count": 1,
+        "denominator": 4,
+        "rate": 0.25
+      }
+    },
+    "boundaries": {
+      "advisory_only": true,
+      "no_live_oqllm": true,
+      "no_docker": true,
+      "no_service_install": true,
+      "no_canonical_ids_added": true,
+      "execution_allowed": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  },
+  "cotutorial_ops_and_p0_3_snapshot": {
+    "schema": "uritime.atlas-r672.cotutorial-ops-and-decisions/v1",
+    "generated_at": "2026-12-30T07:04:16Z",
+    "cotutorial_head": "29eb3cb8fddabfd073fbc4c9e4c3b51ad2f3add0",
+    "runtime_parity_verdict": "PARITY_BLOCKED",
+    "runtime_parity_rc": 1,
+    "runtime_parity_missing_flags": [
+      "--domain-name",
+      "--markdown",
+      "--max-operations-per-partition",
+      "--partitioned"
+    ],
+    "wellman_gate_probe_plan_rc": {
+      "uritime/urireactor": 0,
+      "semcod/nxdo": 0
+    },
+    "decide_offline": {
+      "total": 3,
+      "rc_zero_count": 2,
+      "results": [
+        {
+          "key": "r672_phase_bc_retrospective",
+          "returncode": 0,
+          "selected_uri": "proc://cotutorial/tutorial/verify/v1",
+          "status": "proposed",
+          "blocked_by_constraint": null
+        },
+        {
+          "key": "r672_odt_v05_independent_replay",
+          "returncode": 0,
+          "selected_uri": "proc://cotutorial/surfaces/run/v1",
+          "status": "proposed",
+          "blocked_by_constraint": null
+        },
+        {
+          "key": "r672_p0_3_and_production_hold",
+          "returncode": 2,
+          "selected_uri": "proc://lockerless/shares/open",
+          "status": "blocked",
+          "blocked_by_constraint": "POLICY-AUTONOMY-CONFIRM-GATE"
+        }
+      ]
+    },
+    "live_p0_3_snapshot": {
+      "wellman_259": {
+        "state": "OPEN",
+        "title": "Export adapter refuses Planfile 0.1.132 and the proposed 0.1.133"
+      },
+      "prs": {
+        "semcod/planfile#692": {
+          "headRefOid": "f64347afc8e39b0e58037ff09dfaa117f284280e",
+          "isDraft": true,
+          "mergeCommit": null,
+          "state": "OPEN"
+        },
+        "wellmanifest/wellman#260": {
+          "headRefOid": "642891a9da8a69f067a9ed9f8c14bba09b9c6b2a",
+          "isDraft": true,
+          "mergeCommit": null,
+          "state": "OPEN"
+        },
+        "wellmanifest/wellman#261": {
+          "headRefOid": "99d9229995a50ef78e563ba8b381210282782c83",
+          "isDraft": false,
+          "mergeCommit": null,
+          "state": "OPEN"
+        },
+        "cotutorial/cotutorial#398": {
+          "headRefOid": "58b5da03715b1791b7f6b8d00625a94118334194",
+          "isDraft": true,
+          "mergeCommit": null,
+          "state": "OPEN"
+        },
+        "subactor/onedev-agent#1504": {
+          "headRefOid": "4d33d00a6eb4ba2c465b7c949cbbfefd7b38590a",
+          "isDraft": false,
+          "mergeCommit": {
+            "oid": "683c6e8b5e7d3725066275f7f8371b7d9ab3aa30"
+          },
+          "state": "MERGED"
+        }
+      },
+      "disk_home_tom_avail_and_use": "59G  97%"
+    },
+    "fleet_scope_distinction": {
+      "r672_readback_42repo": {
+        "repos": 42,
+        "ops": 308,
+        "closed": 300,
+        "pct": 97.4,
+        "source": "uritime/urireactor#127"
+      },
+      "latest_58repo_fleet": {
+        "repos": 58,
+        "ops": 389,
+        "closed": 381,
+        "pct": 97.9,
+        "source": "uritime/urireactor#128"
+      },
+      "note": "Do not aggregate sampled scopes with fleet62 or core37."
+    }
+  },
+  "prior_manual_owner_override_reference": {
+    "repository": "semcod/planfile",
+    "pull_request": 690,
+    "merge_sha": "581352fe25b8f77db1baa323555750fb78499f31",
+    "merged_by": "tom-sapletta-com",
+    "merge_classification": "manual-owner-override",
+    "autonomous_validator_proof": false
+  },
+  "invariants": {
+    "new_atlas_ids": 0,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "accepted_criteria": "0/564",
+    "production_gate": "HOLD",
+    "live_oqllm": "NOT_RUN",
+    "auto_create_tickets": false,
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "auto_import": false,
+    "writes_live_store": false
+  }
+}
