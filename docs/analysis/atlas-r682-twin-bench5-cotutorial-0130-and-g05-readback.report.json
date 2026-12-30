@@ -1,0 +1,212 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-twin-bench5-cotutorial-0130-and-g05-readback/v1",
+  "as_of": "2026-12-30T11:34:24Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G10/F3",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3"
+  ],
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "real_benchmarks": "NOT_RUN",
+  "base_revision": "5ae531559636a120002ed1d4c0398a41ce089ebf",
+  "document": {
+    "path": "docs/analysis/atlas-r682-twin-bench5-cotutorial-0130-and-g05-readback.md",
+    "sha256": "c16c9d0b6cb3b836bc3ecfae57c8806a7a6f3ccb7f020f8f74f743abc5c9b1cb",
+    "bytes": 11171
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:c16c9d0b6cb3b836bc3ecfae57c8806a7a6f3ccb7f020f8f74f743abc5c9b1cb",
+    "index_digest": "sha256:1304a94b5a939d9fc7665147ced0e3985a0dce70d2815875faa14e582a423f49",
+    "section_count": 12,
+    "findings": []
+  },
+  "twin_bench_pr5": {
+    "repository": "subactor/twin-bench",
+    "pull_request": 5,
+    "ticket": "ticket-005",
+    "state": "MERGED",
+    "merge_provenance": "manual-owner-override",
+    "merged_by": "tom-sapletta-com",
+    "merged_at": "2026-12-30T11:19:57Z",
+    "head_commit_sha": "041f350772f189902cd8315b5706f29683e823ce",
+    "merge_commit_sha": "2550c097401b461dd06105e121b1fef7861df637",
+    "unittest_passed": 27,
+    "dockuri_operations": {
+      "total": 2,
+      "closed": 2,
+      "non_closed": 0,
+      "ids": [
+        "score_predictions",
+        "build_uribench_binding"
+      ]
+    },
+    "lease_settled": true,
+    "lease_revision": 3,
+    "fencing_token": 3,
+    "settlement_receipt": "settlement-5cdc15963299ffe5c991e1deebbc2098126f0498f38ba6e2678e0d06ca734c88.json",
+    "worktree_pruned": true,
+    "cotutorial_retire_preview_run_id": "run_wellman-worktree-retire-ticket-005-preview_5efd8ded",
+    "preexisting_dist_untouched": [
+      "dist/twin_bench-0.1.0-py3-none-any.whl",
+      "dist/twin_bench-0.1.0.tar.gz"
+    ]
+  },
+  "workspace_dockuri_fleet": {
+    "generated_at": "2026-12-30T11:34:24+00:00",
+    "repositories": 1174,
+    "operations": 663,
+    "output_schema_summary": {
+      "total": 663,
+      "closed": 654,
+      "openObject": 0,
+      "openArray": 0,
+      "bareObject": 0,
+      "missing": 9
+    },
+    "partition_count": 12,
+    "max_operations_per_partition": 64,
+    "complete_union_verified": true,
+    "duplicate_uri_count": 0,
+    "missing_operation_count": 0,
+    "non_closed_operation_count": 9,
+    "union_uri_digest": "sha256:f9856c3c4d70a3822fe8c92723331a5403b6e7c8e51c9f7b0cb18cde2fab51e2",
+    "partition_digest": "sha256:9690826d5506f83568be72c83ae63ea134ac5eccc5e7f8f8d55be5f631e1d8af",
+    "missing_schema_uris": [
+      "proc://cotutorial/dns/inspect/v1",
+      "proc://cotutorial/health/query",
+      "proc://cotutorial/heyasa/preflight/v1",
+      "proc://cotutorial/heyasa/status/v1",
+      "proc://cotutorial/plans/get",
+      "proc://cotutorial/surfaces/discover/v1",
+      "proc://cotutorial/templates/list",
+      "proc://cotutorial/tutorial/ask/v1",
+      "proc://cotutorial/twinerd/status/v1"
+    ]
+  },
+  "cotutorial_release_0130": {
+    "pull_request": 398,
+    "ticket": "ticket-320",
+    "merge_provenance": "autonomous-validator-proof",
+    "merged_by": "app/ifuri-validator-agent",
+    "merged_at": "2026-12-30T11:02:07Z",
+    "merge_commit_sha": "27d738c482d0159a58ccebc18651b32cbe491823",
+    "preparation_only": true,
+    "trial_wheel_sha256": "3d5f3e19f174bb0f3b6426123986ca6e6d2cf6400335f0dbb24351cf1b29dacd",
+    "suite_summary": "1361 passed, 55 skipped",
+    "installed_version": "0.12.0[wheel]",
+    "pypi_http_status": 404,
+    "runtime_parity": {
+      "verdict": "PARITY_BLOCKED",
+      "report_digest": "sha256:5a7ff563b1e88bc00990e83c5259753375eae58ba20a07b757c9efe49fb5c116"
+    },
+    "decide_offline_selected_uri": "proc://cotutorial/tutorial/verify/v1",
+    "gate_f3_status": "HOLD"
+  },
+  "github_snapshot": {
+    "autonomous_validator_proof": [
+      {
+        "repo": "wellmanifest/new-project",
+        "pr": 864,
+        "gate": "G05",
+        "ticket": "ticket-596",
+        "merge_commit_sha": "4b68d1b7476ab3342b60bd0ea95f6ea465427ded",
+        "merged_at": "2026-12-30T10:09:13Z",
+        "closed_issue": 863,
+        "closed_issue_at": "2026-12-30T10:09:14Z"
+      },
+      {
+        "repo": "cotutorial/cotutorial",
+        "pr": 398,
+        "ticket": "ticket-320",
+        "merge_commit_sha": "27d738c482d0159a58ccebc18651b32cbe491823",
+        "merged_at": "2026-12-30T11:02:07Z"
+      },
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 2,
+        "gate": "G15",
+        "merged_at": "2026-12-30T10:32:17Z"
+      }
+    ],
+    "manual_owner_override": [
+      {
+        "repo": "subactor/twin-bench",
+        "pr": 5,
+        "ticket": "ticket-005",
+        "head_commit_sha": "041f350772f189902cd8315b5706f29683e823ce",
+        "merge_commit_sha": "2550c097401b461dd06105e121b1fef7861df637",
+        "merged_at": "2026-12-30T11:19:57Z",
+        "merged_by": "tom-sapletta-com"
+      },
+      {
+        "repo": "subactor/coding-agent",
+        "pr": 574,
+        "gate": "G03",
+        "ticket": "ticket-497",
+        "head_commit_sha": "460cfa65f21da6f9a53a8deb5c2739b939e3068b",
+        "merge_commit_sha": "20756818da4326068857759cff5c4c15b0d71df3",
+        "merged_at": "2026-12-30T11:20:03Z",
+        "merged_by": "tom-sapletta-com",
+        "related_issue_573_state": "OPEN"
+      }
+    ],
+    "open_items": [
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 3,
+        "ticket": "ticket-003",
+        "merge_state": "BLOCKED",
+        "review_decision": "APPROVED"
+      },
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 4,
+        "ticket": "ticket-004",
+        "merge_state": "BLOCKED",
+        "review_decision": "REVIEW_REQUIRED"
+      },
+      {
+        "repo": "semcod/planfile",
+        "issue": 702,
+        "state": "OPEN",
+        "owner_ticket": "ticket-482"
+      }
+    ]
+  },
+  "pypi_http_status": {
+    "cotutorial": 404,
+    "subactor-twin-graph": 404,
+    "twin-graph": 404,
+    "twin-bench": 200,
+    "twin-owner": 200
+  },
+  "host_snapshot": {
+    "observed_at_local": "2026-12-30T12:31:52+01:00",
+    "root_disk_avail": "66G",
+    "root_disk_used_pct": 97,
+    "ram_total": "61Gi",
+    "ram_used": "33Gi",
+    "ram_available": "27Gi",
+    "swap_used": "36Gi",
+    "swap_total": "39Gi",
+    "load_average": [
+      24.85,
+      21.9,
+      26.75
+    ]
+  },
+  "atlas_downloads_latest": "r6.82-20261230-095004Z",
+  "atlas_r683_present": false
+}

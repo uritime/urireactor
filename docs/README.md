@@ -1,6 +1,7 @@
 # Documentation Index
 
 ## Analyses
+- [Atlas r6.82 post-merge twin-bench#5 (manual-owner-override), CoTutorial 0.13.0, new-project#864 (G05), coding-agent#574, and DockURI fleet readback](analysis/atlas-r682-twin-bench5-cotutorial-0130-and-g05-readback.md) ([JSON](analysis/atlas-r682-twin-bench5-cotutorial-0130-and-g05-readback.report.json))
 - [Atlas r6.82 full-tree verification, G14 twin-owner DockURI (3/3 closed), G19 dsllm#28 merge, and G24-G26 host advisory readback](analysis/atlas-r682-g14-dsllm28-and-g24-g26-readback.md) ([JSON](analysis/atlas-r682-g14-dsllm28-and-g24-g26-readback.report.json))
 - [Podsumowanie pozostałych prac — Scope Ecosystem Atlas r6.82 (bramki G01–G26)](analysis/atlas-r682-remaining-work-summary.md) ([JSON](analysis/atlas-r682-remaining-work-summary.report.json))
 - [Atlas r6.81 full-tree verification, G01-G20 gate register, G07 nxdo, apifit#61, Wave 3 18-repo uribus evidence_view, and live PyPI readback](analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.md) ([JSON](analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.report.json))

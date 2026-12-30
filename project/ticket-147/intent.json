@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-147",
+  "summary": "Atlas r6.82 post-merge twin-bench#5 (manual-owner-override), CoTutorial 0.13.0, new-project#864 (G05), coding-agent#574, and DockURI fleet readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-147/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r682-twin-bench5-cotutorial-0130-and-g05-readback.md",
+    "docs/analysis/atlas-r682-twin-bench5-cotutorial-0130-and-g05-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
