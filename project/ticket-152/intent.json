@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-152",
+  "summary": "Recursively close all 14 legacy nested outputSchema contracts across 12 ops in operations/dockuri.json",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-152/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ed50bc1e258eb209a6cbc8571d7a9644c318d9e8",
+    "targetBranch": "main",
+    "outcome": "Recursively close all 14 legacy nested open objects and untyped arrays in operations/dockuri.json so all 12/12 operations pass strict recursive closure with zero open nested issues.",
+    "nonGoals": [
+      "Modifying src/urireactor/* or tests/* (permanent recursive closure regression test follows in ticket-153).",
+      "Changing runtime behavior or relaxing any non-authority const bounds."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Tighten existing legacy nested objects and arrays in operations/dockuri.json to additionalProperties: false and typed items schemas matching exact source return contracts.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Recursively close nested outputSchema definitions on compare_benchmark_arms, audit_soak_window, qualify_nxdo_advisory_proposal, adapt_nxdo_plan_to_ranking_report, and qualify_nxdo_intent_risk_plan."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert operations/dockuri.json."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=src python3 -m unittest discover -s tests -q"
+        ],
+        "evidence": "All 426 unit tests pass including Draft 2020-12 validation of 12/12 live outputs."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh --actor agent",
+          "wellman check"
+        ],
+        "evidence": "Managed checks report zero errors and recursive nested scan reports zero open nested issues."
+      }
+    ]
+  }
+}
