@@ -3344,6 +3344,17 @@
                   "number",
                   "null"
                 ]
+              },
+              "approval_to_merge_sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "approval_to_merge_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
               }
             }
           },
@@ -3395,6 +3406,17 @@
                   "number",
                   "null"
                 ]
+              },
+              "approval_to_merge_sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "approval_to_merge_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
               }
             }
           },
@@ -3611,6 +3633,26 @@
                 }
               },
               "exceeding_review_wait_threshold": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "baseline_approval_to_merge_p50_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "derived_approval_to_merge_threshold_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "exceeding_approval_to_merge_threshold": {
                 "type": "array",
                 "items": {
                   "type": "string"
