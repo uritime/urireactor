@@ -1,0 +1,84 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-157",
+  "summary": "Register G24 Stage 3 evaluate_pr_flow_retrospective in DockURI manifest",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-157/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "80f78a9de0b71558e4b4d8e30616ae7269f6af2c",
+    "targetBranch": "main",
+    "outcome": "Register proc://uritime-urireactor/evaluate-pr-flow-retrospective/v1 as the 13th pure read-only DockURI operation in operations/dockuri.json with a recursively closed zero-$ref Draft 2020-12 outputSchema and HOLD invariants.",
+    "nonGoals": [
+      "Do not modify src/* or tests/*.",
+      "Do not introduce $ref, $recursiveRef, or $dynamicRef in operations/dockuri.json.",
+      "Do not grant execution, review, merge, or acceptance authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Append evaluate_pr_flow_retrospective (src/urireactor/pr_flow_retrospective.py:evaluate_pr_flow_retrospective) to operations/dockuri.json using inline closed Draft 2020-12 schemas matching the existing test_dockuri_manifest.py live output fixture prepared in ticket-156.",
+      "components": [
+        {
+          "name": "urireactor-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "dockuri-op: proc://uritime-urireactor/evaluate-pr-flow-retrospective/v1 (additive)"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_dockuri_manifest.py' -v"
+        ],
+        "evidence": "6/6 DockURI manifest tests pass with 13/13 recursively closed zero-$ref schemas."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh --actor agent"
+        ],
+        "evidence": "434 unittest OK, wellman 0 errors, CoTutorial 13/13 indexed, GOV-PASS."
+      }
+    ]
+  }
+}
