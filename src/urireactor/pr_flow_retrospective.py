@@ -131,6 +131,8 @@ def _summarize_report(parsed: dict[str, Any] | None) -> dict[str, Any]:
             "review_wait_sample_count": 0,
             "queued_p50_seconds": None,
             "review_wait_p50_seconds": None,
+            "approval_to_merge_sample_count": 0,
+            "approval_to_merge_p50_seconds": None,
         }
     queued_values = [
         float(e["observed_queued_seconds"])
@@ -144,6 +146,13 @@ def _summarize_report(parsed: dict[str, Any] | None) -> dict[str, Any]:
         if type(e.get("review_wait_seconds")) in (int, float)
         and math.isfinite(float(e["review_wait_seconds"]))
     ]
+    approval_values = [
+        float(e["approval_to_merge_seconds"])
+        for e in parsed["entries"]
+        if type(e.get("approval_to_merge_seconds")) in (int, float)
+        and math.isfinite(float(e["approval_to_merge_seconds"]))
+        and float(e["approval_to_merge_seconds"]) >= 0.0
+    ]
     return {
         "as_of": parsed["as_of"],
         "report_digest": parsed["report_digest"],
@@ -152,6 +161,8 @@ def _summarize_report(parsed: dict[str, Any] | None) -> dict[str, Any]:
         "review_wait_sample_count": len(review_values),
         "queued_p50_seconds": _median_or_none(queued_values),
         "review_wait_p50_seconds": _median_or_none(review_values),
+        "approval_to_merge_sample_count": len(approval_values),
+        "approval_to_merge_p50_seconds": _median_or_none(approval_values),
     }
 
 
@@ -391,6 +402,7 @@ def _evaluate_wait_thresholds(
 ) -> dict[str, Any]:
     b_queued = baseline_summary["queued_p50_seconds"]
     b_review = baseline_summary["review_wait_p50_seconds"]
+    b_approval = baseline_summary["approval_to_merge_p50_seconds"]
     can_derive = comparability != "NOT_COMPARABLE" and multiplier is not None
 
     q_threshold = (
@@ -403,8 +415,14 @@ def _evaluate_wait_thresholds(
         if can_derive and b_review is not None
         else None
     )
+    a_threshold = (
+        round(float(b_approval) * multiplier, 3)
+        if can_derive and b_approval is not None
+        else None
+    )
     exceeding_queued: list[str] = []
     exceeding_review: list[str] = []
+    exceeding_approval: list[str] = []
     for (repo, pr_ref), entry in sorted(candidate_index.items()):
         label = f"{repo}#{pr_ref}"
         q_val = entry.get("observed_queued_seconds")
@@ -413,10 +431,18 @@ def _evaluate_wait_thresholds(
         r_val = entry.get("review_wait_seconds")
         if r_threshold is not None and type(r_val) in (int, float) and float(r_val) > r_threshold:
             exceeding_review.append(label)
+        a_val = entry.get("approval_to_merge_seconds")
+        if (
+            a_threshold is not None
+            and type(a_val) in (int, float)
+            and math.isfinite(float(a_val))
+            and float(a_val) > a_threshold
+        ):
+            exceeding_approval.append(label)
 
     threshold_status = (
         "DERIVED_FROM_BASELINE"
-        if (q_threshold is not None or r_threshold is not None)
+        if (q_threshold is not None or r_threshold is not None or a_threshold is not None)
         else "BASELINE_NOT_MEASURED"
     )
     return {
@@ -428,6 +454,9 @@ def _evaluate_wait_thresholds(
         "derived_review_wait_threshold_seconds": r_threshold,
         "exceeding_queued_threshold": exceeding_queued,
         "exceeding_review_wait_threshold": exceeding_review,
+        "baseline_approval_to_merge_p50_seconds": b_approval,
+        "derived_approval_to_merge_threshold_seconds": a_threshold,
+        "exceeding_approval_to_merge_threshold": exceeding_approval,
     }
 
 

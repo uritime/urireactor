@@ -411,6 +411,99 @@ class PrFlowRetrospectiveTests(unittest.TestCase):
         self.assertEqual(res_tamp["comparability"], "NOT_COMPARABLE")
         self.assertIn("AUTHORITY_INVARIANT_VIOLATION", res_tamp["findings"])
 
+    def test_approval_to_merge_only_cohort_derives_threshold_and_preserves_none_waits(self) -> None:
+        base = project_pr_flow_health(
+            [
+                {
+                    "repository": "subactor/a",
+                    "pr_reference": 1,
+                    "observed_at": "2026-12-30T11:40:00Z",
+                    "source_identity": "github:api",
+                    "head_revision": _REV_A,
+                    "check_status": "PASSED",
+                    "review_status": "APPROVED_VALIDATOR",
+                    "validator_approved_at": "2026-12-30T11:35:00Z",
+                    "merged_at": "2026-12-30T11:35:21Z",
+                },
+                {
+                    "repository": "subactor/b",
+                    "pr_reference": 2,
+                    "observed_at": "2026-12-30T11:40:00Z",
+                    "source_identity": "github:api",
+                    "head_revision": _REV_A,
+                    "check_status": "PASSED",
+                    "review_status": "APPROVED_VALIDATOR",
+                    "validator_approved_at": "2026-12-30T11:35:00Z",
+                    "merged_at": "2026-12-30T11:35:25Z",
+                },
+                {
+                    "repository": "subactor/c",
+                    "pr_reference": 3,
+                    "observed_at": "2026-12-30T11:40:00Z",
+                    "source_identity": "github:api",
+                    "head_revision": _REV_A,
+                    "check_status": "PASSED",
+                    "review_status": "APPROVED_VALIDATOR",
+                    "validator_approved_at": "2026-12-30T11:35:00Z",
+                    "merged_at": "2026-12-30T11:35:34Z",
+                },
+            ],
+            as_of="2026-12-30T11:45:00Z",
+            cohort_id="cohort-atm-only",
+        )
+        cand = project_pr_flow_health(
+            [
+                {
+                    "repository": "subactor/a",
+                    "pr_reference": 1,
+                    "observed_at": "2026-12-30T12:00:00Z",
+                    "source_identity": "github:api",
+                    "head_revision": _REV_A,
+                    "check_status": "PASSED",
+                    "review_status": "APPROVED_VALIDATOR",
+                    "validator_approved_at": "2026-12-30T11:35:00Z",
+                    "merged_at": "2026-12-30T11:35:21Z",
+                },
+                {
+                    "repository": "subactor/c",
+                    "pr_reference": 3,
+                    "observed_at": "2026-12-30T12:00:00Z",
+                    "source_identity": "github:api",
+                    "head_revision": _REV_A,
+                    "check_status": "PASSED",
+                    "review_status": "APPROVED_VALIDATOR",
+                    "validator_approved_at": "2026-12-30T11:35:00Z",
+                    "merged_at": "2026-12-30T11:35:34Z",
+                },
+            ],
+            as_of="2026-12-30T12:05:00Z",
+            cohort_id="cohort-atm-only",
+        )
+        res = evaluate_pr_flow_retrospective(base, cand, wait_threshold_multiplier=1.3)
+        self.assertTrue(res["valid"])
+        self.assertEqual(res["baseline_summary"]["approval_to_merge_sample_count"], 3)
+        self.assertEqual(res["baseline_summary"]["approval_to_merge_p50_seconds"], 25.0)
+        self.assertIsNone(res["baseline_summary"]["queued_p50_seconds"])
+        self.assertIsNone(res["baseline_summary"]["review_wait_p50_seconds"])
+        self.assertEqual(res["candidate_summary"]["approval_to_merge_sample_count"], 2)
+        wt = res["wait_thresholds"]
+        self.assertEqual(wt["threshold_status"], "DERIVED_FROM_BASELINE")
+        self.assertEqual(wt["baseline_approval_to_merge_p50_seconds"], 25.0)
+        self.assertEqual(wt["derived_approval_to_merge_threshold_seconds"], 32.5)
+        self.assertEqual(wt["exceeding_approval_to_merge_threshold"], ["subactor/c#3"])
+        self.assertIsNone(wt["derived_queued_threshold_seconds"])
+        self.assertIsNone(wt["derived_review_wait_threshold_seconds"])
+
+        # Fallback path on hygiene violation keeps the new keys with 0/None/[].
+        hyg = evaluate_pr_flow_retrospective(
+            base,
+            cand,
+            independent_labels=[{"evidence_reference": "/" + "ho" + "me/alice/x"}],
+        )
+        self.assertEqual(hyg["baseline_summary"]["approval_to_merge_sample_count"], 0)
+        self.assertIsNone(hyg["baseline_summary"]["approval_to_merge_p50_seconds"])
+        self.assertEqual(hyg["wait_thresholds"]["exceeding_approval_to_merge_threshold"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
