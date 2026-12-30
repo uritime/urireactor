@@ -1,0 +1,161 @@
+{
+  "schema": "uritime.urireactor/atlas-r683-g06-planfile711-onedev-pass-twin-suite-and-coding-agent580-582-readback/v1",
+  "as_of": "2026-12-30T15:58:21Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "atlas_r683_delta_sha256": "de8508a5eca985c690456e0c9626b5e5a4d60ee8e5b99e3d46af65aabafc5ba0",
+  "gates_hold": [
+    "G02/D1",
+    "G03",
+    "G06",
+    "G10/F3",
+    "G13",
+    "G14/G22",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3",
+    "G25"
+  ],
+  "base_revision": "0989945e27604ec2d3077b88e43f0587379b00b1",
+  "document": {
+    "path": "docs/analysis/atlas-r683-g06-planfile711-onedev-pass-twin-suite-and-coding-agent580-582-readback.md",
+    "sha256": "39088404afd939b0fe10e6c2ea25de1c7341577c32c086ec425e09fdc22c43b3",
+    "bytes": 10413
+  },
+  "merged_prs_autonomous_validator_proof": [
+    {
+      "repo": "semcod/planfile",
+      "pr": 711,
+      "ticket": "ticket-489",
+      "scope": "G06 intake gate post-478 retirement",
+      "head_sha": "005ba971b966761e8cf0aa0604c7c8757fe871a2",
+      "approval_id": "6562557036",
+      "merge_commit_sha": "7682e055b8ec657efa1b8ce23a1e9a450a0a6c64",
+      "merged_at": "2026-12-30T15:34:43Z",
+      "onedev_local_verify": "SUCCESS",
+      "onedev_at": "2026-12-30T15:33:46Z"
+    },
+    {
+      "repo": "subactor/twin-bench",
+      "pr": 9,
+      "ticket": "ticket-009",
+      "scope": "G13-G15 fail-closed twin_graph_adapter",
+      "head_sha": "0e9e57fa3951b28292c7e9a0fe421522ab984da7",
+      "approval_id": "6562231880",
+      "merge_commit_sha": "bd22acc4b2ec3d7c03a6ff8e381eb612de48d437",
+      "merged_at": "2026-12-30T15:07:59Z",
+      "settlement_receipt": "settlement-07bc80cbeb50e8fda4e267c3d0702546a1acc628640d9bf68f6716b769325538.json"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 5,
+      "ticket": "ticket-005",
+      "scope": "G14/G22 evaluate_cohort 6-metric evaluator",
+      "head_sha": "016525958257ab22f4633aac96a87e112bc80509",
+      "approval_id": "6561826056",
+      "merge_commit_sha": "8a41185569ca48f8c6564f7c7f88609f647c8320",
+      "merged_at": "2026-12-30T14:41:59Z",
+      "settlement_receipt": "settlement-376d09acc0d020c79ac0e6e1cd68122d5b60254934ec3aa09e88303a8aaffc18.json"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 6,
+      "ticket": "ticket-006",
+      "scope": "DockURI manifest tests prep for evaluate_cohort",
+      "approval_id": "6561985310",
+      "merge_commit_sha": "c767f93dcf1be9ef224342e2b2bc3676c7a4e3fb",
+      "merged_at": "2026-12-30T14:51:56Z"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 7,
+      "ticket": "ticket-007",
+      "scope": "Register evaluate_cohort in operations/dockuri.json",
+      "head_sha": "d7678d9335e8945e6da38574474174bf96392eca",
+      "approval_id": "6562126923",
+      "merge_commit_sha": "7bff196f4e7004278cc1aa6be7c7aff5aacdbd6e",
+      "merged_at": "2026-12-30T15:00:13Z"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 8,
+      "ticket": "ticket-008",
+      "scope": "G14/G22 evaluate-cohort CLI subcommand",
+      "head_sha": "746e0fd5705f9867befa4ddbcb1ed85c63859aa5",
+      "approval_id": "6562310543",
+      "merge_commit_sha": "b254fec2d1994bc13193c9cfd5f061933d396ca5",
+      "merged_at": "2026-12-30T15:14:07Z",
+      "onedev_local_verify": "SUCCESS",
+      "settlement_receipt": "settlement-101fd4324a1250a99aa9e2126a9026604ccb6b77828f02e48816eb1b20024053.json"
+    },
+    {
+      "repo": "uritime/urireactor",
+      "pr": 160,
+      "ticket": "ticket-160",
+      "scope": "G24 merge_actor, validator_approved_at, flow_state",
+      "head_sha": "7acd851f603d2258b000faa52b0cd70d5717ed28",
+      "approval_id": "6562010793",
+      "merge_commit_sha": "0989945e27604ec2d3077b88e43f0587379b00b1",
+      "merged_at": "2026-12-30T14:53:44Z"
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "pr": 580,
+      "head_sha": "1eaf40dbaa33755fd0e2cc3025bba0dbb65b6fa0",
+      "approval_id": "6562085992",
+      "merge_commit_sha": "60b82bd02e874091420d95fc5ee8eeaeba1d0a73",
+      "merged_at": "2026-12-30T14:58:01Z"
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "pr": 581,
+      "head_sha": "1d9ffaa64f96297f3a551a3b64548bd60342fd01",
+      "approval_id": "6562454730",
+      "merge_commit_sha": "5290c5baf3a1b63c463876775abe7dc2e47e75cf",
+      "merged_at": "2026-12-30T15:26:01Z"
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "pr": 582,
+      "head_sha": "36629d6337908d9d49cea73f30c60ca901cbd948",
+      "approval_id": "6562611382",
+      "merge_commit_sha": "e465a9ded9e63692d8e634c7339ca29a58f40ad0",
+      "merged_at": "2026-12-30T15:39:16Z"
+    }
+  ],
+  "open_items": {
+    "coding_agent_issue_573": {
+      "state": "OPEN",
+      "updated_at": "2026-12-30T15:27:07Z"
+    },
+    "twin_bench_sibling_ticket_010": {
+      "state": "IN_PROGRESS",
+      "workstream": "integration",
+      "scope": "0.1.1 wheel parity bump"
+    }
+  },
+  "host_resources_g25": {
+    "observed_at": "2026-12-30T15:58Z",
+    "mem_used_mib": 29504,
+    "mem_total_mib": 62669,
+    "mem_available_mib": 33165,
+    "swap_used_mib": 36262,
+    "swap_total_mib": 40959,
+    "swap_free_mib": 4697,
+    "root_fs_avail": "46G",
+    "root_fs_use_pct": 98,
+    "loadavg": "13.33 13.52 19.58"
+  },
+  "kpi_snapshot": {
+    "formal_acceptances": "0/564",
+    "merge_to_accepted_seconds": "UNKNOWN",
+    "duplicate_recommendations": 0,
+    "pre_merge_mismatches_caught": 0,
+    "unknown_hold_rate_twin_graph": "21/26 (80.8%)"
+  }
+}

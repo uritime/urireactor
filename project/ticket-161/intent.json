@@ -1,0 +1,24 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-161",
+  "summary": "Atlas r6.83 G06 planfile 711 OneDev PASS, twin-bench 9, twin-owner 5-8, coding-agent 580-582, and G25 readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-161/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r683-g06-planfile711-onedev-pass-twin-suite-and-coding-agent580-582-readback.md",
+    "docs/analysis/atlas-r683-g06-planfile711-onedev-pass-twin-suite-and-coding-agent580-582-readback.report.json"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
