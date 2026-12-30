@@ -1,0 +1,368 @@
+{
+  "schema": "uritime.urireactor/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback/v1",
+  "as_of": "2026-12-30T09:51:43Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G10/F3",
+    "G17/UR-01",
+    "G18/production_gate",
+    "G20/D3"
+  ],
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "real_benchmarks": "NOT_RUN",
+  "base_revision": "ee6f74008eca24199ea0ce5a1a9007010c68f9b4",
+  "document": {
+    "path": "docs/analysis/atlas-r681-gate-register-g07-apifit61-wave3-and-pypi-readback.md",
+    "sha256": "0484e3139bab78b9619b24ded90026764521113d8140783fc29915cb91821a2f",
+    "bytes": 10621
+  },
+  "markdown_artifact_index": {
+    "schema": "wellmanifest.conversation-protocol/markdown-artifact-index/v1",
+    "status": "INDEXED",
+    "doc_raw_sha256": "sha256:0484e3139bab78b9619b24ded90026764521113d8140783fc29915cb91821a2f",
+    "index_digest": "sha256:4f819d0ad2334013c134fbf8c1e4c0c2c08ac5b0124615ae55dc6b3ee4d553e3",
+    "section_count": 12,
+    "findings": []
+  },
+  "r681_full_tree_verify": {
+    "schema": "atlas.r681-full.tree-verify/v1",
+    "r680_plan_sha256_untouched": "4496ebcbc9a4f00cd0cc2c2002aad24db48c07ed0da181672a96b8732a507d4a",
+    "r681_plan_sha256": "d04964313b2e91336f5e83ca878b1d7382a57388d3611a2256c0a895735bb1eb",
+    "inventory_sha256": "40c77db86ca8b2917e19ebcd4d057344b591a768ee18b0bf9c650d01eba5e282",
+    "inventory_count": 8613,
+    "verified_ok": 8613,
+    "missing_count": 0,
+    "mismatch_count": 0,
+    "backlog_json_count": 112,
+    "backlog_md_count": 112,
+    "uribus_review_count": 112,
+    "gate_count": 20,
+    "canonical_projects": 104,
+    "canonical_tasks": 256,
+    "canonical_criteria": 564,
+    "formal_acceptance": 0,
+    "status": "PASS"
+  },
+  "source_qualifications": {
+    "g07_semcod_nxdo": {
+      "head": "11c62dcb1f8322f59ca3b9f4079c484791f9278a",
+      "tests": "35 passed in 0.99s (test_ticket_generator.py + test_dockuri_manifest.py)",
+      "governance": "GOV-PASS (0 errors, 1 warnings)",
+      "note": "Local source pass does not diagnose remote OneDev runner failure without OneDev logs"
+    },
+    "semcod_apifit_61": {
+      "head": "06549e9b6187e9c99c0f25cb60093068286fc8fc",
+      "tests": "383 passed, 62 subtests passed in 25.50s (PYTHONPATH=.)",
+      "governance": "GOV-PASS (0 errors, 0 warnings)"
+    },
+    "twin_owner_2_dockuri": {
+      "merge_commit_sha": "46d2cb1cbf803dd601daa777fcfb962470c84414",
+      "schema": "wellmanifest.dockuri/manifest/v1",
+      "operations": 3
+    }
+  },
+  "g12_wave3_18_uribus_evidence_view": {
+    "as_of": "2026-12-30T09:51:43Z",
+    "view_summary": {
+      "schema": "uritime.uribus.evidence-metadata-view/v1",
+      "authority": "observation_only_no_execution_grant",
+      "grants_execution_authority": false,
+      "execution_allowed": false,
+      "auto_import": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD",
+      "valid": true,
+      "status": "HOLD",
+      "entry_count": 18,
+      "excluded_scope_count": 0,
+      "counts_by_state": {
+        "declared": 2,
+        "source_tested": 0,
+        "native_tested": 0,
+        "unknown_or_not_run": 16,
+        "independent_acceptance": 0
+      },
+      "counts_by_freshness": {
+        "fresh": 18,
+        "stale": 0,
+        "unknown": 0
+      },
+      "ambiguous_mappings": [],
+      "missing_capabilities": [
+        "native_uribus_runtime_unverified",
+        "no_pyproject_uribus_dependency"
+      ],
+      "findings": [],
+      "view_digest": "sha256:7a522e861451819e724c252ef6aa50aaa62d003fd4f58471e2610d88eb27f429"
+    },
+    "repos": [
+      {
+        "repo": "anonflow-com/anonflow-handoff",
+        "head": "9ce8551a2e9a864b58efe9ba88d6e5b5e482b71c",
+        "dockuri": true,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "cotutorial/docs",
+        "head": "84d37d58cf2f32212a0e26df3e5fc5e995b52b1f",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "onmykey/atlas-pi-audio",
+        "head": "d85ca5c0a140a527b86d63eb30b283b1b06f8fec",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "personauth/docs",
+        "head": "24a7973d2dd2947aac4172324e84aff6cb6a10fd",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "prototypowanie/artifact-resolver",
+        "head": "2c93911a8557f2a90287fa9a45b743824d1793cb",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "prototypowanie/atlas-agent",
+        "head": "122dc10d8745709259cae9b6f99107b966f6eb97",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "prototypowanie/fabless",
+        "head": "1a63fa4e81b5704726c7c29f3ba8734cca9cc56b",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "prototypowanie/serwis-maszynowy",
+        "head": "947f25b922c2c0f19f1ded77791ae303c0cbf6b6",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "semcod/agent-telemetry",
+        "head": "7ae25774c52ee7d968d70383ebc4f4d5383e84f3",
+        "dockuri": false,
+        "pyproject": true,
+        "uribus_dep_lines": [
+          "journal = [\"uritime-urtlog>=0.4.3\"]",
+          "test = [\"pytest>=8\", \"uritime-urtlog>=0.4.3\"]"
+        ],
+        "readme_hits": 0,
+        "state": "declared"
+      },
+      {
+        "repo": "taskinity/python",
+        "head": "d97b4519b1d5f61269f222cf60c39d0665245dc1",
+        "dockuri": false,
+        "pyproject": true,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "tellmesh/uriresolver",
+        "head": "7b0c829390464be0c9f6bbc97267bcb11025d081",
+        "dockuri": false,
+        "pyproject": true,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "tellmesh/uritransport",
+        "head": "741e64381108ba41a78a89bcd2a853a0b0f122f5",
+        "dockuri": false,
+        "pyproject": true,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "uritime/uribus-mqtt",
+        "head": "05b18a5627b6f2cce352690407dc135a3de86739",
+        "dockuri": true,
+        "pyproject": true,
+        "uribus_dep_lines": [
+          "name = \"uribus-mqtt\"",
+          "# PyPI uribus 0.2.0 has no uribus.enterprise_events yet, so the revision is pinned.",
+          "\"uribus @ git+https://github.com/uritime/uribus@92b6514a971e1b45a025267cc0d5a304189bf9cb\","
+        ],
+        "readme_hits": 3,
+        "state": "declared"
+      },
+      {
+        "repo": "wellmanifest/docs",
+        "head": "646a4917d1c9dc58c57310507cfb165e5c9b652f",
+        "dockuri": true,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "wellmanifest/registry",
+        "head": "00da73ed342ac0867870249e81623167cbdc17df",
+        "dockuri": true,
+        "pyproject": true,
+        "uribus_dep_lines": [],
+        "readme_hits": 2,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "wellmanifest/scope",
+        "head": "83205ea2110987087a07d18a19b0b5b20087d03c",
+        "dockuri": true,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "wellmanifest/urg",
+        "head": "41dfb7a86b710bca68f48363b525510a48d46492",
+        "dockuri": true,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      },
+      {
+        "repo": "wellmanifest/www",
+        "head": "9c6c004b07f7b4a2dfe33eecee4cecd6b7d7fee8",
+        "dockuri": false,
+        "pyproject": false,
+        "uribus_dep_lines": [],
+        "readme_hits": 0,
+        "state": "unknown_or_not_run"
+      }
+    ]
+  },
+  "pypi_live": {
+    "twin-bench": {
+      "http_status": 200,
+      "version": "0.1.0"
+    },
+    "twin-owner": {
+      "http_status": 200,
+      "version": "0.6.0"
+    },
+    "twin-graph": {
+      "http_status": 404,
+      "status": "NOT_FOUND"
+    },
+    "owner-digital-twin": {
+      "http_status": 404,
+      "status": "NOT_FOUND"
+    }
+  },
+  "github_snapshot": {
+    "autonomous_validator_proof": [
+      {
+        "repo": "subactor/validator-agent",
+        "pr": 1162,
+        "gate": "G16",
+        "merge_commit_sha": "402bfeeea5a6d1773d354677ba499f4174e09f8a",
+        "merged_at": "2026-12-30T09:33:46Z"
+      },
+      {
+        "repo": "subactor/twin-owner",
+        "pr": 2,
+        "merge_commit_sha": "46d2cb1cbf803dd601daa777fcfb962470c84414",
+        "merged_at": "2026-12-30T09:42:34Z"
+      },
+      {
+        "repo": "uritime/urireactor",
+        "pr": 143,
+        "merge_commit_sha": "ee6f74008eca24199ea0ce5a1a9007010c68f9b4",
+        "merged_at": "2026-12-30T09:47:42Z"
+      }
+    ],
+    "manual_owner_override": [
+      {
+        "repo": "subactor/coding-agent",
+        "pr": 571,
+        "merge_commit_sha": "1441e0ca8ddb8a694b501ef9054543d9b8404f54",
+        "merged_at": "2026-12-30T09:35:05Z",
+        "merged_by": "tom-sapletta-com"
+      },
+      {
+        "repo": "subactor/coding-agent",
+        "pr": 572,
+        "merge_commit_sha": "f12a5f6d122673c3c7613b9abeafd6ce3d4685cf",
+        "merged_at": "2026-12-30T09:44:35Z",
+        "merged_by": "tom-sapletta-com"
+      }
+    ],
+    "open_refs": [
+      {
+        "repo": "subactor/coding-agent",
+        "issue": 573,
+        "gate": "G03",
+        "state": "OPEN"
+      },
+      {
+        "repo": "wellmanifest/new-project",
+        "issue": 863,
+        "gate": "G05",
+        "state": "OPEN"
+      },
+      {
+        "repo": "subactor/twin-bench",
+        "pr": 4,
+        "gate": "G13",
+        "state": "OPEN"
+      },
+      {
+        "repo": "subactor/twin-graph",
+        "pr": 2,
+        "gate": "G15",
+        "state": "OPEN"
+      }
+    ]
+  },
+  "cotutorial_probes": {
+    "decide_offline_selected_uri": "proc://cotutorial/tutorial/verify/v1",
+    "runtime_parity": {
+      "verdict": "PARITY_BLOCKED",
+      "report_digest": "sha256:5a7ff563b1e88bc00990e83c5259753375eae58ba20a07b757c9efe49fb5c116"
+    }
+  }
+}
