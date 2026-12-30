@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-142",
+  "summary": "Atlas r6.80 uribus#65 interop, Twin trifecta, apifit#61, nxdo#200, and 615-op DockURI fleet readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-142/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/atlas-r680-uribus65-interop-twin-trifecta-apifit61-and-615op-fleet-readback.md",
+    "docs/analysis/atlas-r680-uribus65-interop-twin-trifecta-apifit61-and-615op-fleet-readback.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
