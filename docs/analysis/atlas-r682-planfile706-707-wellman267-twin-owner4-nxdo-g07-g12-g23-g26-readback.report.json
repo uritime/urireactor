@@ -1,0 +1,155 @@
+{
+  "schema": "uritime.urireactor/atlas-r682-planfile706-707-wellman267-twin-owner4-nxdo-g07-g12-g23-g26-readback/v1",
+  "as_of": "2026-12-30T13:21:32Z",
+  "overall_verdict": "HOLD",
+  "authority": "advisory_only",
+  "execution_allowed": false,
+  "auto_import": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD",
+  "formal_acceptance": "0/564",
+  "gates_hold": [
+    "G02/D1",
+    "G10/F3",
+    "G17/D2/UR-01",
+    "G18/production_gate",
+    "G20/D3",
+    "G06"
+  ],
+  "native_coverage": "UNKNOWN",
+  "live_oqllm": "NOT_RUN",
+  "real_benchmarks": "NOT_RUN",
+  "base_revision": "71f2fdaafa03fad974570f0c20ab46c47fc97001",
+  "document": {
+    "path": "docs/analysis/atlas-r682-planfile706-707-wellman267-twin-owner4-nxdo-g07-g12-g23-g26-readback.md",
+    "sha256": "fbc6fd078df764e1cf0fadd0fa16aa6accb8c4be7a380fee721c188f74c5e0fe",
+    "bytes": 11749
+  },
+  "merged_prs_autonomous_validator_proof": [
+    {
+      "repo": "semcod/planfile",
+      "pr": 706,
+      "ticket": "ticket-485",
+      "closes_issue": 702,
+      "head_sha": "18062989be1bcd11b92d01f7d643b2153cc04d3b",
+      "approval_id": "6560013570",
+      "merge_commit_sha": "74aa855fe2d37434cbc26793d8226f2039cb7c2a",
+      "merged_at": "2026-12-30T12:14:54Z"
+    },
+    {
+      "repo": "wellmanifest/wellman",
+      "pr": 267,
+      "ticket": "ticket-247",
+      "scope": "P0.3 --at",
+      "head_sha": "b8016f4dd445dc2db88ec344ccc2ef3269ec8afc",
+      "approval_id": "6560365074",
+      "merge_commit_sha": "fc35571ab5e651ce40f6876d04a21821f9d8f544",
+      "merged_at": "2026-12-30T12:46:05Z"
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "pr": 4,
+      "ticket": "ticket-004",
+      "scope": "G23 resilience tests",
+      "head_sha": "764b95f778b413ae8d94382d7df7d89673e03971",
+      "approval_id": "6560532423",
+      "merge_commit_sha": "55345206b612ec4b47f1d0ba8f8518f6134c7de8",
+      "merged_at": "2026-12-30T13:00:19Z"
+    },
+    {
+      "repo": "semcod/planfile",
+      "pr": 707,
+      "ticket": "ticket-486",
+      "scope": "TestQL portability",
+      "head_sha": "70450309b3ca4b1465ceb0faa701ef5c7cb939dd",
+      "approval_id": "6560654468",
+      "merge_commit_sha": "81c8f83a1094033ca57d3585f21f2aac61aefa0b",
+      "merged_at": "2026-12-30T13:11:12Z"
+    },
+    {
+      "repo": "semcod/nxdo",
+      "pr": 202,
+      "ticket": "ticket-017",
+      "scope": "G07 PEP 562 lazy init",
+      "head_sha": "e5411c8d6468b3ad2a1d2a95abb15d7257a14e11",
+      "approval_id": "6560768064",
+      "merge_commit_sha": "eb3e90406cfbec36826d1693c3ca33fdd80741d8",
+      "merged_at": "2026-12-30T13:21:32Z"
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "pr": 575,
+      "head_sha": "5ec7ee55f65d1b8dd7fa6e35978b4d3fb41d928f",
+      "approval_id": "6559818469",
+      "merge_commit_sha": "d94f734d42d969008ca45373f385e1d963f76dfc",
+      "merged_at": "2026-12-30T11:56:20Z"
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "pr": 576,
+      "head_sha": "66a8a8c300f08063da70d4119e68cc6d90f28bd8",
+      "approval_id": "6560160227",
+      "merge_commit_sha": "e2fd725e64d336e44b8b5227d1e2acbd36358de4",
+      "merged_at": "2026-12-30T12:29:08Z"
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "pr": 577,
+      "head_sha": "9d62692556f7eb275e806ed20e2a0310abddeadb",
+      "approval_id": "6560632575",
+      "merge_commit_sha": "bdc9411977df6a7cfd452706a8edab60595c596d",
+      "merged_at": "2026-12-30T13:09:21Z"
+    }
+  ],
+  "g12_uribus": {
+    "head": "75b77ea",
+    "tests": "217 passed, 8 skipped, 39 subtests passed in 15.53s",
+    "view_digest": "sha256:d09a063bcf3371ecd08345e01ce4c593ab4dde8012c34a5e891c91b66e510332",
+    "authority": "observation_only_no_execution_grant"
+  },
+  "g26_hostguard": {
+    "head": "1e54261",
+    "tests": "27 passed in 0.19s",
+    "dockuri_operations": 6,
+    "uribus_mentions": false
+  },
+  "g15_twin_graph_v010": {
+    "head": "708f45b181c84bae613a30227ed3167d3f4272ed",
+    "tests": "24 tests in 0.437s OK",
+    "counts": {
+      "PASS": 3,
+      "FAIL": 2,
+      "UNKNOWN": 21
+    },
+    "grants_execution_authority": false,
+    "acceptance_granted": false
+  },
+  "g25_host_snapshot": {
+    "observed_at_utc": "2026-12-30T13:14:58Z",
+    "load_average": [
+      95.71,
+      69.0,
+      55.43
+    ],
+    "ram_total_mib": 62669,
+    "ram_available_mib": 25698,
+    "swap_total_mib": 40959,
+    "swap_free_mib": 0,
+    "root_disk_avail": "74G",
+    "root_disk_used_pct": 97
+  },
+  "open_external_items": {
+    "coding_agent_issue_573": "OPEN",
+    "planfile_pr_708": {
+      "state": "OPEN",
+      "head": "a45ba6266acbeacc2d03460282d49cf39e329fd1"
+    }
+  },
+  "kpi_snapshot": {
+    "formal_acceptances": "0/564",
+    "merge_to_accepted_seconds": "UNKNOWN",
+    "duplicate_recommendations": 0,
+    "pre_merge_mismatches_caught": 3,
+    "unknown_hold_rate": "21/26 (80.8%) UNKNOWN in twin-graph@708f45b1"
+  }
+}
