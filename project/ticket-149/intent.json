@@ -1,0 +1,27 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-149",
+  "summary": "feat(pr-flow-health): add G24 read-only PR flow health projection, tests, and Twin Graph / URI Bus interop readback",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-149/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/analysis/atlas-r682-g24-pr-flow-health-and-twin-graph3-readback.md",
+    "docs/analysis/atlas-r682-g24-pr-flow-health-and-twin-graph3-readback.report.json",
+    "src/urireactor/pr_flow_health.py",
+    "tests/test_pr_flow_health.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
