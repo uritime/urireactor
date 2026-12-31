@@ -19,6 +19,9 @@ class Observation:
     remote_changed: bool = False
     managed: bool = False
     busy: bool = False
+    # The adapter verified the same managed issue, priority and generated
+    # title/body against the last open baseline. Older callers have no proof.
+    terminal_projection_matches: bool = False
 
 
 def decide(item: Observation) -> str:
@@ -39,7 +42,14 @@ def decide(item: Observation) -> str:
         return "hold_state"
     if not item.bound:
         return "bind" if item.pending_create and item.managed else "hold_binding"
-    if item.status not in {"open", "in_progress", "review", "blocked", "done", "canceled"}:
+    if item.status not in {
+        "open",
+        "in_progress",
+        "review",
+        "blocked",
+        "done",
+        "canceled",
+    }:
         return "hold_state"
     expected = {"done": "completed", "canceled": "not_planned"}.get(item.status, "open")
     if item.shared:
@@ -49,6 +59,15 @@ def decide(item: Observation) -> str:
     if not item.previous:
         return "hold_baseline"
     if item.local_changed and item.remote_changed:
+        if (
+            expected == item.remote
+            and expected in {"completed", "not_planned"}
+            and item.terminal_projection_matches is True
+            and item.managed
+            and not item.busy
+            and not item.pending_create
+        ):
+            return "observe"
         return "hold_conflict"
     if item.busy:
         return "retry_busy"
