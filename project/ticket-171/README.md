@@ -12,7 +12,7 @@ SESSION_EXECUTION_AUTHORIZATION from the owner’s 2026-12-31 request to impleme
 
 ## Acceptance criteria
 
-- [x] AC-01: Measure p50/p95, costs and verified completions separately from bookings. Passed 49 tests and 47 subtests plus replay from URI Bus through Bottlenecks.
+- [x] AC-01: Measure p50/p95, costs and verified completions separately from bookings. Passed 33 tests and 66 subtests, plus unittest discovery (9 method groups) plus replay from URI Bus through Bottlenecks.
 
 ## Tracking boundary
 
