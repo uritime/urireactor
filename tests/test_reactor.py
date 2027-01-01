@@ -520,7 +520,10 @@ class AdapterTests(Base):
         for receipt in ({"status": "ok", "executed": None}, {"status": "other", "executed": True}):
             self.assertEqual(self.binding(receipt)[0]["status"], "unclear")
 
-    @unittest.skipUnless(_has("uri_control"), "uri_control is not installed")
+    @unittest.skipUnless(
+        _has("uri_control.capability_binding"),
+        "uri_control.capability_binding is not installed",
+    )
     def test_real_binding_registry(self):
         from uri_control.capability_binding import CapabilityBinding, CapabilityBindingRegistry
 
