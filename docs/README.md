@@ -86,6 +86,7 @@
 - [Atlas r6.32 R01–R09 local readback and addendum](analysis/atlas-r632-readback.md) ([JSON](analysis/atlas-r632-readback.report.json))
 
 ## Reference and Operations
+- [Kontrakt pilotażu rozproszonego 2 węzłów (`nvidia` ↔ `heyasa-mini-pc`, `PLF-44696`)](information/pilot-2n-contract.md) — warstwy `Registry → URI2Flow → URI Bus → URTLog → Reactor`, stany wykonania, reuse `ticket-174` / `PLF-26016` / `PLF-26017` / `PLF-26059`, zależności i bramki `CoTutorial`.
 - [SPEC.md](SPEC.md)
 - [BENCHMARK.md](BENCHMARK.md)
 - [CALIBRATION_READBACK.md](CALIBRATION_READBACK.md)
